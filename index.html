@@ -7,11 +7,10 @@
   <meta name="description" content="Technisches Portfolio von Daniil Anhurets (Region Zürich) - PC-Systemtechnik, Windows-Optimierung, 3D-CAD (Fusion 360), strukturierte Datenverwaltung und lokale KI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Layered atmospheric backgrounds -->
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
   <div class="dot-grid" aria-hidden="true"></div>
@@ -103,10 +102,10 @@
             <span class="arrow-circle" aria-hidden="true">→</span>
           </div>
           <h2 data-i18n="home.card1Title">Praxisnahe Technik &amp; 3D-CAD</h2>
-          <p data-i18n="home.card1Desc">Interaktive 3D-Ansicht eigener Fusion-360-Teile (Stream Deck Halterung, Maus-Bauteil), GitHub-Debugging (DPI &amp; OCR), Hardware-Telemetrie und lokale LLMs.</p>
+          <p data-i18n="home.card1Desc">Interaktive 3D-Ansicht eigener Fusion-360-Teile, echte Afterburner VF-Kurven (3007 MHz @ 950 mV), GitHub-Debugging (DPI &amp; OCR), 300-GB-Archiv und lokale LLMs.</p>
           <div class="pill-row">
             <span class="pill">Fusion 360 · 3D</span>
-            <span class="pill">3DMark / CapFrameX</span>
+            <span class="pill">RTX 5080 / 950 mV</span>
             <span class="pill">Python / GitHub</span>
             <span class="pill">llama.cpp</span>
           </div>
@@ -118,7 +117,7 @@
             <span class="arrow-circle" aria-hidden="true">→</span>
           </div>
           <h2 data-i18n="home.card2Title">System- &amp; Tool-Stack</h2>
-          <p data-i18n="home.card2Desc">Workstation-Montage und Troubleshooting, Windows 11 (inkl. Enterprise LTSC), Netzwerkgrundlagen, FDM-3D-Druck sowie strukturierte Datenhaltung.</p>
+          <p data-i18n="home.card2Desc">Workstation-Montage und Troubleshooting, Windows 11 Enterprise LTSC, Netzwerkgrundlagen, FDM-3D-Druck sowie strukturierte Datenhaltung.</p>
           <div class="pill-row">
             <span class="pill">Windows 11 LTSC</span>
             <span class="pill">Bambu Studio</span>
@@ -161,11 +160,11 @@
           <span class="mono-tag accent-tag" data-i18n="projects.eyebrow">AUSGEWÄHLTE ARBEITEN · 01 - 05</span>
           <h2 class="page-title" data-i18n="projects.title">Projekte &amp; Technische Umsetzung</h2>
         </div>
-        <p class="page-desc" data-i18n="projects.desc">Dokumentierte Eigenprojekte aus 3D-Konstruktion, Debugging, Systemtechnik und Daten-Automatisierung.</p>
+        <p class="page-desc" data-i18n="projects.desc">Dokumentierte Eigenprojekte mit echten Messdaten, 3D-Modellen und vollständigen technischen Details pro Karte.</p>
       </div>
 
       <div class="projects-grid">
-        <!-- Card 1 (Featured Large): Interactive 3D CAD Viewer with BOTH real models -->
+        <!-- Card 1 (Featured Large): Interactive 3D CAD Viewer -->
         <article class="project-card span-3 interactive-card featured-cad">
           <div class="media-frame viewer-frame" id="cad-dropzone">
             <canvas id="cad-canvas" aria-label="Interaktive 3D-CAD Ansicht"></canvas>
@@ -193,115 +192,132 @@
             <span class="card-tag" data-i18n="p1.tag">3D-CAD · Prototyping · FDM-Druck</span>
             <h3 data-i18n="p1.title">Parametrische 3D-Konstruktion (Autodesk Fusion 360)</h3>
             <p data-i18n="p1.desc">
-              Entwicklung funktionaler Bauteile und Halterungen für Peripherie von Grund auf (u. a. Monitor-Halterung für Elgato Stream Deck MK.2 und Maus-Komponenten). Massgenaue parametrische Konstruktion sowie Vorbereitung und Slicing für den FDM-3D-Druck (Bambu Lab).
+              Funktionale Bauteile von Grund auf konstruiert (Monitor-Halterung für Elgato Stream Deck MK.2, 142×125×41 mm, sowie passgenaue Maus-Komponenten). Parametrische Historie, FDM-Toleranzen und Slicing für Bambu Lab.
             </p>
             <div class="card-meta-strip">
               <span class="pill">StreamDeck_Mk2.3mf</span>
               <span class="pill">Maus_0.4.3mf</span>
               <span class="pill">Bambu Studio</span>
             </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="cad">
+                <span data-i18n="btn.details">Details &amp; Specs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </article>
 
-        <!-- Card 2 (Featured Large): GitHub Fork -->
+        <!-- Card 2 (Featured Large): Real Hardware Screenshots (VF Curve + MSI Afterburner) -->
         <article class="project-card span-3 interactive-card">
+          <div class="media-frame hw-gallery-frame">
+            <img id="hw-preview-img" src="assets/shot-hardware-curve.png" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" />
+            <div class="viewer-hud-top">
+              <div class="model-switcher glass-pill" role="group" aria-label="Hardware Screenshot wählen">
+                <button type="button" class="hw-tab active" data-hw-src="assets/shot-hardware-curve.png" data-hw-fit="cover">VF-Curve (950 mV)</button>
+                <button type="button" class="hw-tab" data-hw-src="assets/shot-hardware-afterburner.png" data-hw-fit="contain">MSI Afterburner</button>
+              </div>
+              <button type="button" class="hud-btn glass-pill" id="btn-zoom-hw" data-i18n="viewer.zoom">Zoom ⤢</button>
+            </div>
+            <div class="viewer-hud-bottom hw-metrics-hud">
+              <span class="hud-chip glass-pill">3007 MHz @ 950 mV</span>
+              <span class="hud-chip glass-pill">+1450 VRAM</span>
+              <span class="hud-chip glass-pill">98.8% (20 Loops)</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <span class="card-tag" data-i18n="p3.tag">Hardware · Telemetrie · Windows 11 LTSC</span>
+            <h3 data-i18n="p3.title">PC-Systemtechnik, Undervolting &amp; Stabilitätsanalyse</h3>
+            <p data-i18n="p3.desc">
+              Eigenbau-Workstation (Ryzen 7 7800X3D, RTX 5080, 64 GB DDR5-6000 CL30). Manuelle VF-Kurve auf 3007 MHz bei 950 mV (~290 W statt ~400 W Stock), verifiziert mit 98.8 % Stabilität in 20 Loops 3DMark Steel Nomad und CapFrameX.
+            </p>
+            <div class="card-meta-strip">
+              <span class="pill">MSI Afterburner</span>
+              <span class="pill">3DMark / CapFrameX</span>
+              <span class="pill">Win 11 LTSC</span>
+              <span class="pill">ICC / XML Routing</span>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="hardware">
+                <span data-i18n="btn.details">Details &amp; Specs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: GitHub Fork -->
+        <article class="project-card span-2 interactive-card">
           <div class="media-frame">
             <div class="media-visual visual-code">
               <div class="vis-topbar">
                 <span class="vis-dot"></span><span class="vis-dot"></span><span class="vis-dot"></span>
-                <span class="vis-title">kami-koto / flea-tooltip · ocr_dpi_fix</span>
+                <span class="vis-title">kami-koto / flea-tooltip</span>
               </div>
               <div class="vis-code-body">
-                <div class="code-line dim">// Fix Windows 150% DPI coordinate drift</div>
-                <div class="code-line"><span class="kw">const</span> scale = screen.<span class="fn">getScaleFactor</span>(); <span class="cm">// 1.5x</span></div>
-                <div class="code-line del">- rect = { x: cursor.x, y: cursor.y };</div>
-                <div class="code-line add">+ rect = { x: Math.round(cursor.x * scale), y: Math.round(cursor.y * scale) };</div>
-                <div class="code-line"><span class="kw">const</span> lang = config.<span class="fn">getOcrProfile</span>([<span class="str">"en"</span>, <span class="str">"ru"</span>]);</div>
+                <div class="code-line dim">// Fix Windows 150% DPI drift</div>
+                <div class="code-line"><span class="kw">const</span> scale = <span class="fn">getDpiScale</span>(); <span class="cm">// 1.5x</span></div>
+                <div class="code-line del">- box = { x: cx, y: cy };</div>
+                <div class="code-line add">+ box = { x: cx * scale, y: cy * scale };</div>
+                <div class="code-line"><span class="fn">setOcrLang</span>([<span class="str">"en"</span>, <span class="str">"ru"</span>]);</div>
               </div>
               <div class="vis-badges">
                 <span class="hud-chip glass-pill">GITHUB FORK</span>
-                <span class="hud-chip glass-pill">150% DPI FIX</span>
-                <span class="hud-chip glass-pill">OCR RU / EN</span>
+                <span class="hud-chip glass-pill">150% DPI</span>
+                <span class="hud-chip glass-pill">OCR RU/EN</span>
               </div>
             </div>
             <img src="assets/shot-github.png" alt="Flea-Tooltip GitHub Fork" onerror="this.style.display='none'" />
           </div>
           <div class="card-body">
             <span class="card-tag" data-i18n="p2.tag">Open-Source Fork · Debugging &amp; OCR</span>
-            <h3 data-i18n="p2.title">Flea-Tooltip - DPI-Skalierung &amp; Mehrsprachigkeit (GitHub)</h3>
+            <h3 data-i18n="p2.title">Flea-Tooltip - DPI-Skalierung &amp; Mehrsprachigkeit</h3>
             <p data-i18n="p2.desc">
-              Anpassung und Fehlerbehebung eines bestehenden Overlay-Tools auf GitHub. Korrektur der Bildschirmkoordinaten-Berechnung bei 150 % Windows-DPI-Skalierung sowie Erweiterung der Texterkennung (OCR) um mehrsprachige Zeichensätze.
+              Analyse und Bugfix eines bestehenden Overlay-Tools (Fork von sammereye/flea-tooltip). Korrektur der Koordinaten-Berechnung bei 150 % Windows-DPI sowie Erweiterung der OCR-Erkennung für RU/EN.
             </p>
-            <div class="card-footer">
-              <a class="btn btn-secondary btn-md glass-btn" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="p2.cta">GitHub Profil öffnen</span>
-                <span aria-hidden="true">↗</span>
+            <div class="card-footer card-footer-row">
+              <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="github">
+                <span data-i18n="btn.details">Details &amp; Specs</span>
+              </button>
+              <a class="btn btn-ghost btn-md" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
+                <span>GitHub ↗</span>
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: PC Hardware -->
-        <article class="project-card span-2 interactive-card">
-          <div class="media-frame">
-            <div class="media-visual visual-telemetry">
-              <svg class="telemetry-svg" viewBox="0 0 360 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="telGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="var(--accent-strong)" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="var(--accent-strong)" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0 132 L30 128 L60 130 L90 126 L120 129 L150 125 L180 127 L210 126 L240 128 L270 125 L300 127 L330 126 L360 125 L360 180 L0 180 Z" fill="url(#telGrad)"/>
-                <path d="M0 132 L30 128 L60 130 L90 126 L120 129 L150 125 L180 127 L210 126 L240 128 L270 125 L300 127 L330 126 L360 125" stroke="var(--accent-strong)" stroke-width="2.5"/>
-                <path d="M0 95 L40 82 L80 108 L120 74 L160 101 L200 79 L240 105 L280 86 L320 98 L360 88" stroke="var(--text-dim)" stroke-width="1.3" stroke-dasharray="4 4"/>
-              </svg>
-              <div class="vis-metrics-row">
-                <div class="metric-tile"><span>STABILITY</span><strong>98.8%</strong></div>
-                <div class="metric-tile"><span>UNDERVOLT</span><strong>950 mV</strong></div>
-                <div class="metric-tile"><span>POWER</span><strong>290 W</strong></div>
-              </div>
-              <div class="vis-badges">
-                <span class="hud-chip glass-pill">3DMARK</span>
-                <span class="hud-chip glass-pill">CAPFRAMEX</span>
-                <span class="hud-chip glass-pill">WIN 11 LTSC</span>
-              </div>
-            </div>
-            <img src="assets/shot-hardware.png" alt="CapFrameX und 3DMark Stabilitätsanalyse" onerror="this.style.display='none'" />
-          </div>
-          <div class="card-body">
-            <span class="card-tag" data-i18n="p3.tag">Hardware · Telemetrie · Windows</span>
-            <h3 data-i18n="p3.title">PC-Systemtechnik, Undervolting &amp; Stabilitätsanalyse</h3>
-            <p data-i18n="p3.desc">
-              Aufbau von Workstations von Grund auf, Komponentendiagnose und thermische Optimierung. Spannungs- und Taktoptimierung (GPU/CPU) sowie Verifizierung der Systemstabilität und Frametime-Konstanz mittels 3DMark und CapFrameX. Konfiguration von Windows 11 Enterprise LTSC und Heimnetzwerken.
-            </p>
-          </div>
-        </article>
-
-        <!-- Card 4: Obsidian & Scripting -->
+        <!-- Card 4: Obsidian & 300 GB Audio Archive -->
         <article class="project-card span-2 interactive-card">
           <div class="media-frame">
             <div class="media-visual visual-data">
               <div class="vis-table-mock">
-                <div class="vt-row vt-head"><span>ENTRY</span><span>SCHEMA</span><span>STATUS</span></div>
-                <div class="vt-row"><span>_GDatabase</span><span>YAML + Dataview</span><span class="ok">SYNC</span></div>
-                <div class="vt-row"><span>_BDatabase</span><span>ISO / Translit</span><span class="ok">SYNC</span></div>
-                <div class="vt-row"><span>mega_exporter.py</span><span>CLI Batch</span><span class="ok">OK</span></div>
+                <div class="vt-row vt-head"><span>MODULE</span><span>SCOPE</span><span>STATE</span></div>
+                <div class="vt-row"><span>5 Obsidian DBs</span><span>YAML + Dataview</span><span class="ok">SYNC</span></div>
+                <div class="vt-row"><span>mega_exporter.py</span><span>Shell Trigger</span><span class="ok">AUTO</span></div>
+                <div class="vt-row"><span>FLAC Archive</span><span>9'157 Tracks / 300 GB</span><span class="ok">VERIFIED</span></div>
+                <div class="vt-row"><span>Opus Mirror</span><span>GDrive -> Mobile</span><span class="ok">OK</span></div>
               </div>
               <div class="vis-badges">
                 <span class="hud-chip glass-pill">OBSIDIAN</span>
                 <span class="hud-chip glass-pill">PYTHON</span>
-                <span class="hud-chip glass-pill">POWERSHELL</span>
+                <span class="hud-chip glass-pill">FLAC / OPUS</span>
               </div>
             </div>
             <img src="assets/shot-obsidian.png" alt="Obsidian Dataview Datenbank" onerror="this.style.display='none'" />
           </div>
           <div class="card-body">
-            <span class="card-tag" data-i18n="p4.tag">Datenbanken · Automation · Archive</span>
-            <h3 data-i18n="p4.title">Strukturierte Datenverwaltung &amp; Scripting</h3>
+            <span class="card-tag" data-i18n="p4.tag">Datenbanken · Scripting · 300-GB-Archiv</span>
+            <h3 data-i18n="p4.title">Strukturierte Datenverwaltung &amp; Medien-Pipeline</h3>
             <p data-i18n="p4.desc">
-              Aufbau und Pflege strukturierter Wissens- und Mediendatenbanken in Obsidian (hunderte Einträge, YAML-Metadaten, Dataview-Abfragen). Automatisierung von Export- und Dateiprozessen mit Python und PowerShell sowie Integritätsprüfung grosser digitaler Archive.
+              5 strukturierte Obsidian-Datenbanken mit YAML-Schemas, Dataview und Python-Export (mega_exporter.py) plus ein 300-GB-FLAC-Archiv (9'157 Tracks) mit Spektralprüfung, VGMdb-Tagging und Opus-Mirroring.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="data">
+                <span data-i18n="btn.details">Details &amp; Specs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </article>
 
@@ -311,28 +327,34 @@
             <div class="media-visual visual-code">
               <div class="vis-topbar">
                 <span class="vis-dot"></span><span class="vis-dot"></span><span class="vis-dot"></span>
-                <span class="vis-title">llama-server · CUDA 12</span>
+                <span class="vis-title">llama-server · CUDA 12 · RTX 5080</span>
               </div>
               <div class="vis-code-body">
                 <div class="code-line"><span class="fn">$</span> llama-server -m model-Q6_K.gguf -ngl 99</div>
-                <div class="code-line dim">ggml_cuda_init: found 1 CUDA device</div>
-                <div class="code-line add">offloaded 48/48 layers to GPU · ctx 32768</div>
-                <div class="code-line">http://127.0.0.1:8080 · <span class="str">READY</span></div>
+                <div class="code-line dim">ggml_cuda_init: 1 CUDA device (16 GB VRAM)</div>
+                <div class="code-line add">offloaded 48/48 layers · flash-attn ON</div>
+                <div class="code-line">endpoint 127.0.0.1:8080 · <span class="str">READY</span></div>
               </div>
               <div class="vis-badges">
                 <span class="hud-chip glass-pill">LLAMA.CPP</span>
                 <span class="hud-chip glass-pill">CUDA</span>
-                <span class="hud-chip glass-pill">LOCAL AI</span>
+                <span class="hud-chip glass-pill">OLLAMA</span>
               </div>
             </div>
             <img src="assets/shot-ai.png" alt="Lokale LLM Inferenz mit llama.cpp" onerror="this.style.display='none'" />
           </div>
           <div class="card-body">
-            <span class="card-tag" data-i18n="p5.tag">Lokale KI · GPU-Inferenz</span>
+            <span class="card-tag" data-i18n="p5.tag">Lokale KI · GPU-Inferenz · Workflows</span>
             <h3 data-i18n="p5.title">Lokaler Betrieb von Open-Source-Sprachmodellen</h3>
             <p data-i18n="p5.desc">
-              Installation, Konfiguration und Optimierung lokaler LLMs auf eigener GPU-Hardware (llama.cpp, CUDA). Strukturierte Prompt-Workflows zur Unterstützung technischer Analysen und Dokumentation.
+              Lokales Deployment und Optimierung quantisierter Open-Source-LLMs (GGUF) via llama.cpp und Ollama auf eigener CUDA-Hardware inkl. VRAM-Budgeting, Flash-Attention und lokalem API-Betrieb.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="ai">
+                <span data-i18n="btn.details">Details &amp; Specs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -371,10 +393,11 @@
           </div>
           <ul class="skill-list">
             <li data-i18n="skills.c1i1">Workstation-Montage &amp; Troubleshooting</li>
-            <li data-i18n="skills.c1i2">Windows 11 (inkl. Enterprise LTSC)</li>
-            <li data-i18n="skills.c1i3">Netzwerkgrundlagen &amp; Router-Konfiguration</li>
+            <li data-i18n="skills.c1i2">Windows 11 (inkl. Enterprise LTSC IoT)</li>
+            <li data-i18n="skills.c1i3">Netzwerke (FRITZ!Box, Router, IoT-Subnetz)</li>
             <li data-i18n="skills.c1i4">3DMark &amp; CapFrameX (Telemetrie / Frametimes)</li>
-            <li data-i18n="skills.c1i5">MSI Afterburner (Undervolting &amp; Lüfterkurven)</li>
+            <li data-i18n="skills.c1i5">MSI Afterburner (VF-Kurven &amp; Lüftersteuerung)</li>
+            <li data-i18n="skills.c1i6">FIDO2 / YubiKey &amp; ICC-Farbkalibrierung</li>
           </ul>
         </article>
 
@@ -384,9 +407,9 @@
             <h3 data-i18n="skills.c2Title">3D-CAD &amp; Fertigung</h3>
           </div>
           <ul class="skill-list">
-            <li data-i18n="skills.c2i1">Autodesk Fusion 360 (parametrisch)</li>
+            <li data-i18n="skills.c2i1">Autodesk Fusion 360 (parametrische Konstruktion)</li>
             <li data-i18n="skills.c2i2">FDM 3D-Druck (Bambu Lab)</li>
-            <li data-i18n="skills.c2i3">Bambu Studio (Slicing &amp; Materialprofile)</li>
+            <li data-i18n="skills.c2i3">Bambu Studio (Slicing, Stützen &amp; Toleranzen)</li>
             <li data-i18n="skills.c2i4">Funktionales Prototyping &amp; Halterungen</li>
             <li data-i18n="skills.c2i5">Export-Workflows (STEP, 3MF, GLB, STL)</li>
           </ul>
@@ -398,11 +421,11 @@
             <h3 data-i18n="skills.c3Title">Daten, Scripting &amp; KI</h3>
           </div>
           <ul class="skill-list">
-            <li data-i18n="skills.c3i1">Obsidian (Dataview, YAML-Metadaten)</li>
+            <li data-i18n="skills.c3i1">Obsidian (Dataview, YAML-Schemas, CSS)</li>
             <li data-i18n="skills.c3i2">Python &amp; PowerShell (Grundlagen / Automation)</li>
-            <li data-i18n="skills.c3i3">llama.cpp / CUDA (lokale LLM-Inferenz)</li>
+            <li data-i18n="skills.c3i3">llama.cpp, Ollama &amp; CUDA (lokale LLMs)</li>
             <li data-i18n="skills.c3i4">HTML5 &amp; CSS3 (Grundlagen)</li>
-            <li data-i18n="skills.c3i5">GitHub &amp; strukturierte Dokumentation</li>
+            <li data-i18n="skills.c3i5">GitHub, foobar2000 &amp; Mp3tag (Batch-Workflows)</li>
           </ul>
         </article>
 
@@ -412,8 +435,8 @@
             <h3 data-i18n="skills.c4Title">Sprachen</h3>
           </div>
           <ul class="skill-list">
-            <li data-i18n="skills.c4i1">Deutsch B1.2 (Abendkurs, sicheres technisches Verständnis)</li>
-            <li data-i18n="skills.c4i2">Englisch B2.2 Lesen / B1.1 Sprechen</li>
+            <li data-i18n="skills.c4i1">Deutsch B1.2 (Abendkurs, Hör-/Leseverständnis B2)</li>
+            <li data-i18n="skills.c4i2">Englisch B2.2 Lesen &amp; Hören / B1.1 Sprechen</li>
             <li data-i18n="skills.c4i3">Ukrainisch (Muttersprache)</li>
             <li data-i18n="skills.c4i4">Russisch (Muttersprache)</li>
           </ul>
@@ -437,7 +460,7 @@
           <span class="mono-tag accent-tag" data-i18n="timeline.eyebrow">AUSBILDUNG &amp; SCHNUPPERTAGE</span>
           <h2 class="page-title" data-i18n="timeline.title">Werdegang &amp; Praxiseinblicke</h2>
         </div>
-        <p class="page-desc" data-i18n="timeline.desc">Schulische Vorbildung in Automatisierungstechnik und IT sowie praktische Einblicke in Schweizer Unternehmen.</p>
+        <p class="page-desc" data-i18n="timeline.desc">Vollständiger Bildungsweg in der Ukraine und der Schweiz sowie dokumentierte ICT-Praxiseinblicke.</p>
       </div>
 
       <div class="timeline">
@@ -451,20 +474,29 @@
         </div>
 
         <div class="timeline-item">
-          <div class="timeline-date">11.2026</div>
+          <div class="timeline-date">23.11 - 27.11.2026</div>
           <div class="timeline-content">
-            <h3 data-i18n="t2.title">Website Development Kurs (15 Stunden)</h3>
+            <h3 data-i18n="t2.title">Website Development Kurs (15 Stunden, mit Zertifikat)</h3>
             <p class="timeline-org" data-i18n="t2.org">Futurecoders, Zürich</p>
-            <p data-i18n="t2.desc">Aufbau einer eigenen statischen Website mit HTML5, CSS3 und Grundlagen in JavaScript in Replit; logische Ordnerstruktur und Navigation.</p>
+            <p data-i18n="t2.desc">Aufbau einer eigenen statischen Website mit HTML5, CSS3 und Grundlagen in JavaScript in Replit; logische Ordnerstruktur, Navigation und Einbindung externer Medien.</p>
           </div>
         </div>
 
         <div class="timeline-item">
-          <div class="timeline-date">11.2026</div>
+          <div class="timeline-date">25.11.2026</div>
           <div class="timeline-content">
-            <h3 data-i18n="t3.title">ICT-Schnuppertage (Applikations- &amp; Plattformentwicklung)</h3>
-            <p class="timeline-org" data-i18n="t3.org">UBS Zürich (25.11.2026) &amp; PwC Zürich (19.11.2026)</p>
-            <p data-i18n="t3.desc">Praktische Aufgaben aus dem ICT-Lehralltag: Code-Debugging, Testen von Applikationen, Behebung von Netzwerkproblemen und Hardware-Analyse.</p>
+            <h3 data-i18n="t3a.title">ICT-Schnuppertag (Applikations- &amp; Plattformentwicklung)</h3>
+            <p class="timeline-org" data-i18n="t3a.org">UBS Zürich (in Zusammenarbeit mit Futurecoders)</p>
+            <p data-i18n="t3a.desc">Praktische Einzelaufgaben am eigenen PC: Fehleranalyse und Debugging von Code, Testen von Applikationen, Behebung von Netzwerkproblemen sowie Kennenlernen von Hardware.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">19.11.2026</div>
+          <div class="timeline-content">
+            <h3 data-i18n="t3b.title">ICT-Schnuppertag</h3>
+            <p class="timeline-org" data-i18n="t3b.org">PwC Zürich (in Zusammenarbeit mit Futurecoders)</p>
+            <p data-i18n="t3b.desc">Lösen von Praxisaufgaben aus dem ICT-Lehralltag gemeinsam mit Lernenden, Einblick in IT-Ausbildungswege sowie Austausch mit Berufsbildnern und HR.</p>
           </div>
         </div>
 
@@ -473,16 +505,7 @@
           <div class="timeline-content">
             <h3 data-i18n="t4.title">Programm START! Berufsbildung</h3>
             <p class="timeline-org" data-i18n="t4.org">EB Zürich, Kantonale Schule für Berufsbildung</p>
-            <p data-i18n="t4.desc">Bewertung Q4/2025: «sehr gut erreicht» in ICT, Arbeiten in der Schweiz, Lernwerkstatt sowie Lern- und Arbeitstechniken; Mathematik Level 2-3.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">12.2024</div>
-          <div class="timeline-content">
-            <h3 data-i18n="t5.title">Schnupperlehre Printmedienpraktiker EBA</h3>
-            <p class="timeline-org" data-i18n="t5.org">IDEEL AG, Stäfa</p>
-            <p data-i18n="t5.desc">Praktischer Einblick in betriebliche Abläufe; Gesamtbewertung «gut geeignet» mit Rückmeldung zu schneller Auffassungsgabe und sauberer Arbeitsweise.</p>
+            <p data-i18n="t4.desc">Bewertung Q4/2025: «sehr gut erreicht» in ICT, Arbeiten in der Schweiz, Lernwerkstatt sowie Lern- und Arbeitstechniken; Deutsch B1.1 bestätigt, Mathematik Level 2-3.</p>
           </div>
         </div>
 
@@ -491,18 +514,49 @@
           <div class="timeline-content">
             <h3 data-i18n="t6.title">Praktisches Berufsvorbereitungsjahr (Profil GHH)</h3>
             <p class="timeline-org" data-i18n="t6.org">Berufswahlschule Uster (BWS Uster)</p>
-            <p data-i18n="t6.desc">Mathematik Niveau e (Note 6), Englisch Niveau B1, Berufspraxis sowie Berufskurs Verkauf, Medien und Logistik.</p>
+            <p data-i18n="t6.desc">Mathematik Niveau e (Note 6), Englisch Niveau B1 bestätigt, Berufspraxis (Note 5) sowie Berufskurs Verkauf, Medien und Logistik.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">05.12.2024</div>
+          <div class="timeline-content">
+            <h3 data-i18n="t5.title">Schnupperlehre Printmedienpraktiker EBA (1 Tag)</h3>
+            <p class="timeline-org" data-i18n="t5.org">IDEEL AG, Stäfa</p>
+            <p data-i18n="t5.desc">Praktischer Einblick in betriebliche Abläufe; Gesamtbewertung «gut geeignet» mit Rückmeldung zu schneller Auffassungsgabe sowie ruhiger, zügiger und sauberer Arbeitsweise.</p>
           </div>
         </div>
 
         <div class="timeline-item">
           <div class="timeline-date">09.2022 - 06.2024</div>
           <div class="timeline-content">
-            <h3 data-i18n="t7.title">Allgemeine mittlere Bildung (Automatisierungstechnik &amp; IT)</h3>
+            <h3 data-i18n="t7.title">Vollständige allgemeine mittlere Bildung (Automatisierungstechnik &amp; IT)</h3>
             <p class="timeline-org" data-i18n="t7.org">Fachschule für Verkehrsinfrastruktur, Mykolajiw (UA)</p>
-            <p data-i18n="t7.desc">Schwerpunkte: Informatik, Computertechnik und Programmierung, Elektrotechnik, Physik sowie Technische und Computergrafik.</p>
+            <p data-i18n="t7.desc">Relevante Fächer: Informatik, Computertechnik und Programmierung, Physik und Astronomie, Technologien, Elektrotechnik sowie Technische und Computergrafik (Abschluss 30.06.2024).</p>
           </div>
         </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">09.2013 - 06.2022</div>
+          <div class="timeline-content">
+            <h3 data-i18n="t8.title">Grund- und Sekundarschulbildung (Schulabschluss)</h3>
+            <p class="timeline-org" data-i18n="t8.org">Gymnasium Nr. 13, Mykolajiw (UA)</p>
+            <p data-i18n="t8.desc">Allgemeinbildender Abschluss mit Schwerpunkten in Informatik, Technologien, Mathematik und Sprachen.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Documents & Reference Summary -->
+      <div class="dossier-summary interactive-card">
+        <div>
+          <span class="mono-tag accent-tag" data-i18n="dossier.tag">NACHWEISE &amp; REFERENZ (AUF ANFRAGE)</span>
+          <h3 data-i18n="dossier.title">Vollständiges Bewerbungsdossier verfügbar</h3>
+          <p data-i18n="dossier.desc">Zeugnisse und Berichte (EB Zürich Q4/2025, BWS Uster, übersetzte ukrainische Schulzeugnisse), Zertifikat Futurecoders, Teilnahmebestätigungen UBS &amp; PwC, Schnupperbericht IDEEL AG sowie Referenz der Klassenlehrperson (EB Zürich).</p>
+        </div>
+        <button class="btn btn-secondary btn-md glass-btn" data-target="kontakt">
+          <span data-i18n="dossier.btn">Dossier anfragen</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </div>
 
       <div class="page-pager">
@@ -598,6 +652,30 @@
         <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-modal" data-i18n="viewer.close">Schliessen ✕</button>
       </div>
       <div class="modal-canvas-slot" id="modal-canvas-slot"></div>
+    </div>
+  </div>
+
+  <!-- Project Technical Case-Study Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="detail-shell glass-surface">
+      <div class="modal-header">
+        <span class="mono-tag accent-tag" id="detail-eyebrow">TECHNICAL DETAILS</span>
+        <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-detail" data-i18n="viewer.close">Schliessen ✕</button>
+      </div>
+      <div class="detail-scroll" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-shell glass-surface">
+      <div class="modal-header">
+        <span class="mono-tag accent-tag" id="lightbox-caption">SCREENSHOT</span>
+        <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-lightbox" data-i18n="viewer.close">Schliessen ✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Screenshot Zoom" />
+      </div>
     </div>
   </div>
 

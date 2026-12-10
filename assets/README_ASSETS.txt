@@ -1,11 +1,12 @@
-ПАПКА ASSETS
+ПАПКА ASSETS (V3)
 
-Твои реальные 3D-модели из Fusion 360 уже сконвертированы и вшиты сюда:
-- streamdeck.glb (из StreamDeck_Mk2.3mf)
-- maus.glb (из Maus_0.4.3mf)
+Уже вшито и работает прямо сейчас:
+- streamdeck.glb               (3D-модель крепления Elgato Stream Deck MK.2 из Fusion 360)
+- maus.glb                     (3D-модель Maus_0.4 из Fusion 360)
+- shot-hardware-curve.png      (реальный график MSI Afterburner VF-Curve 3007 MHz @ 950 mV)
+- shot-hardware-afterburner.png (реальный профиль MSI Afterburner RTX 5080 +1450 VRAM)
 
-На Этапе 2 просто докинь сюда скриншоты с этими именами — они автоматически заменят встроенные превью на карточках:
-1. shot-github.png   -> форк flea-tooltip на GitHub / OCR-калибровка
-2. shot-hardware.png -> график CapFrameX или 3DMark
-3. shot-obsidian.png -> таблица Dataview / YAML в Obsidian
-4. shot-ai.png       -> терминал с llama.cpp / CUDA
+Опционально докинешь сюда позже (подхватятся сами без правки кода):
+- shot-github.png   -> скриншот готового форка flea-tooltip на GitHub
+- shot-obsidian.png -> скриншот таблицы Dataview / свойств YAML в Obsidian
+- shot-ai.png       -> скриншот терминала с llama-server / CUDA
