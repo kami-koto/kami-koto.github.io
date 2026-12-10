@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniil Anhurets - Systemtechnik, 3D-CAD & Daten-Workflows</title>
+  <meta name="description" content="Technisches Portfolio von Daniil Anhurets (Region Zürich) - PC-Systemtechnik, Windows-Optimierung, 3D-CAD (Fusion 360), strukturierte Datenverwaltung und lokale KI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="dot-grid" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <button class="brand" data-target="home" aria-label="Zur Übersicht">
+        <span class="brand-mark">DA</span>
+        <span class="brand-name">Daniil Anhurets</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <div class="nav-indicator" id="nav-indicator" aria-hidden="true"></div>
+        <button class="nav-btn active" data-target="home" data-index="0">Übersicht</button>
+        <button class="nav-btn" data-target="projekte" data-index="1">Projekte</button>
+        <button class="nav-btn" data-target="kompetenzen" data-index="2">Kompetenzen</button>
+        <button class="nav-btn" data-target="werdegang" data-index="3">Werdegang</button>
+        <button class="nav-btn" data-target="kontakt" data-index="4">Kontakt</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stage-wrapper">
+    <!-- PAGE 0: ÜBERSICHT -->
+    <section class="page active" id="page-home" data-route="home" data-index="0">
+      <div class="hero">
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Verfügbar für Einstieg, Praktikum &amp; Lehrstelle Informatiker EFZ · Schutzstatus S (Arbeitsbewilligung CH)</span>
+        </div>
+
+        <h1 class="hero-title">Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows</h1>
+
+        <p class="hero-subtitle">
+          Technischer Allrounder in der Region Zürich mit praktischem Fokus auf PC-Hardware, Windows-Systemoptimierung, parametrische 3D-CAD-Konstruktion (Fusion 360) und strukturierte Datenverarbeitung.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-target="projekte">
+            <span>Projekte ansehen</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <a class="btn btn-secondary" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <button class="btn btn-ghost" data-target="kontakt">Kontakt &amp; Dossier</button>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card" data-target="projekte" tabindex="0" role="button">
+          <div class="card-top-meta">
+            <span class="mono-tag">01 - PROJEKTE</span>
+            <span class="arrow-icon" aria-hidden="true">-&gt;</span>
+          </div>
+          <h2>Praxisnahe Technik-Projekte</h2>
+          <p>GitHub-Debugging (DPI &amp; OCR), Workstation-Telemetrie, parametrische 3D-CAD-Bauteile mit interaktiver 3D-Vorschau, Obsidian-Datenbanken und lokale LLMs.</p>
+          <div class="pill-row">
+            <span class="pill">Fusion 360</span>
+            <span class="pill">3DMark / CapFrameX</span>
+            <span class="pill">Python / GitHub</span>
+            <span class="pill">llama.cpp</span>
+          </div>
+        </article>
+
+        <article class="overview-card" data-target="kompetenzen" tabindex="0" role="button">
+          <div class="card-top-meta">
+            <span class="mono-tag">02 - KOMPETENZEN</span>
+            <span class="arrow-icon" aria-hidden="true">-&gt;</span>
+          </div>
+          <h2>System- &amp; Tool-Stack</h2>
+          <p>Hardware-Montage und Troubleshooting, Windows 11 (inkl. LTSC), Netzwerkgrundlagen, FDM-3D-Druck sowie strukturierte Datenhaltung und Automatisierung.</p>
+          <div class="pill-row">
+            <span class="pill">Windows 11 LTSC</span>
+            <span class="pill">Bambu Studio</span>
+            <span class="pill">Obsidian / YAML</span>
+            <span class="pill">DE B1.2 / EN B2.2</span>
+          </div>
+        </article>
+
+        <article class="overview-card" data-target="werdegang" tabindex="0" role="button">
+          <div class="card-top-meta">
+            <span class="mono-tag">03 - WERDEGANG</span>
+            <span class="arrow-icon" aria-hidden="true">-&gt;</span>
+          </div>
+          <h2>Ausbildung &amp; Schnuppertage</h2>
+          <p>ICT-Schnuppertage bei UBS und PwC Zürich, Futurecoders Web-Kurs, START! Berufsbildung an der EB Zürich («sehr gut erreicht» in ICT) sowie BVJ in Uster.</p>
+          <div class="pill-row">
+            <span class="pill">UBS &amp; PwC Zürich</span>
+            <span class="pill">EB Zürich</span>
+            <span class="pill">BWS Uster (Mathe 6)</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="bottom-cta-bar">
+        <div>
+          <span class="mono-tag">REGION ZÜRICH · 8127 FORCH</span>
+          <p class="cta-bar-text">Offen für 1st Level Support, Hardware-Rollout, Technik &amp; Montage, 3D-CAD sowie Lehrstelle Informatiker EFZ.</p>
+        </div>
+        <button class="btn btn-primary" data-target="kontakt">Direkt kontaktieren</button>
+      </div>
+    </section>
+
+    <!-- PAGE 1: PROJEKTE -->
+    <section class="page" id="page-projekte" data-route="projekte" data-index="1">
+      <div class="page-header">
+        <div>
+          <span class="mono-tag">AUSGEWÄHLTE ARBEITEN · 01 - 05</span>
+          <h2 class="page-title">Projekte &amp; Technische Umsetzung</h2>
+        </div>
+        <p class="page-desc">Dokumentierte Eigenprojekte aus Systemtechnik, Debugging, 3D-Konstruktion und Daten-Automatisierung.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Card 1 -->
+        <article class="project-card span-3">
+          <div class="media-frame">
+            <div class="media-fallback">
+              <div class="fallback-grid-lines"></div>
+              <div class="fallback-hud">
+                <span class="hud-chip">GITHUB REPOSITORY</span>
+                <span class="hud-chip">150% DPI SCALING</span>
+                <span class="hud-chip">MULTI-LANG OCR</span>
+              </div>
+              <div class="fallback-center">
+                <span class="fallback-code">kami-koto / flea-tooltip</span>
+                <span class="fallback-sub">Screenshot-Platzhalter · assets/shot-github.png</span>
+              </div>
+            </div>
+            <img src="assets/shot-github.png" alt="Flea-Tooltip GitHub Fork und OCR Kalibrierung" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Open-Source Fork · Debugging &amp; OCR</span>
+            <h3>Flea-Tooltip - DPI-Skalierung &amp; Mehrsprachigkeit (GitHub)</h3>
+            <p>
+              Anpassung und Fehlerbehebung eines bestehenden Overlay-Tools auf GitHub. Korrektur der Bildschirmkoordinaten-Berechnung bei 150 % Windows-DPI-Skalierung sowie Erweiterung der Texterkennung (OCR) um mehrsprachige Zeichensätze.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Profil öffnen</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="project-card span-3">
+          <div class="media-frame">
+            <div class="media-fallback">
+              <div class="fallback-grid-lines"></div>
+              <div class="fallback-hud">
+                <span class="hud-chip">3DMARK</span>
+                <span class="hud-chip">CAPFRAMEX</span>
+                <span class="hud-chip">950 mV UNDERVOLT</span>
+              </div>
+              <div class="fallback-center">
+                <span class="fallback-code">FRAMETIME &amp; THERMAL TELEMETRY</span>
+                <span class="fallback-sub">Screenshot-Platzhalter · assets/shot-hardware.png</span>
+              </div>
+            </div>
+            <img src="assets/shot-hardware.png" alt="CapFrameX und 3DMark Stabilitätsanalyse" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hardware · Telemetrie · Windows</span>
+            <h3>PC-Systemtechnik, Undervolting &amp; Stabilitätsanalyse</h3>
+            <p>
+              Aufbau von Workstations von Grund auf, Komponentendiagnose und thermische Optimierung. Spannungs- und Taktoptimierung (GPU/CPU) sowie Verifizierung der Systemstabilität und Frametime-Konstanz mittels 3DMark und CapFrameX. Konfiguration von Windows 11 Enterprise LTSC und Heimnetzwerken.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Interactive 3D CAD Viewer -->
+        <article class="project-card span-2">
+          <div class="media-frame viewer-frame" id="cad-dropzone">
+            <canvas id="cad-canvas" aria-label="Interaktive 3D-CAD Ansicht"></canvas>
+            <div class="viewer-hud-top">
+              <span class="hud-chip" id="viewer-source-label">3D-VORSCHAU · MAUS ZUM DREHEN</span>
+            </div>
+            <div class="viewer-hud-bottom">
+              <button type="button" class="hud-btn" id="btn-wireframe">Wireframe</button>
+              <button type="button" class="hud-btn" id="btn-reset-cam">Reset</button>
+              <label class="hud-btn" title="Eigene .glb Datei lokal testen">
+                <span>.GLB laden</span>
+                <input type="file" id="glb-file-input" accept=".glb,.gltf" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">3D-CAD · Prototyping · FDM-Druck</span>
+            <h3>Parametrische 3D-Konstruktion (Autodesk Fusion 360)</h3>
+            <p>
+              Entwicklung funktionaler Bauteile und Halterungen für Peripherie und Hardware von Grund auf. Massgenaue Konstruktion mit parametrischer Historie sowie Vorbereitung und Slicing für den FDM-3D-Druck (Bambu Lab).
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="project-card span-2">
+          <div class="media-frame">
+            <div class="media-fallback">
+              <div class="fallback-grid-lines"></div>
+              <div class="fallback-hud">
+                <span class="hud-chip">OBSIDIAN</span>
+                <span class="hud-chip">DATAVIEW / YAML</span>
+                <span class="hud-chip">PYTHON</span>
+              </div>
+              <div class="fallback-center">
+                <span class="fallback-code">STRUCTURED METADATA &amp; SCRIPTS</span>
+                <span class="fallback-sub">Screenshot-Platzhalter · assets/shot-obsidian.png</span>
+              </div>
+            </div>
+            <img src="assets/shot-obsidian.png" alt="Obsidian Dataview Datenbank und Metadaten" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Datenbanken · Automation · Archive</span>
+            <h3>Strukturierte Datenverwaltung &amp; Scripting</h3>
+            <p>
+              Aufbau und Pflege strukturierter Wissens- und Mediendatenbanken in Obsidian (hunderte Einträge, YAML-Metadaten, Dataview-Abfragen). Automatisierung von Export- und Dateiprozessen mit Python und PowerShell sowie Integritätsprüfung grosser digitaler Archive.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="project-card span-2">
+          <div class="media-frame">
+            <div class="media-fallback">
+              <div class="fallback-grid-lines"></div>
+              <div class="fallback-hud">
+                <span class="hud-chip">LLAMA.CPP</span>
+                <span class="hud-chip">CUDA</span>
+                <span class="hud-chip">LOCAL INFERENCE</span>
+              </div>
+              <div class="fallback-center">
+                <span class="fallback-code">LOCAL OPEN-SOURCE LLMS</span>
+                <span class="fallback-sub">Screenshot-Platzhalter · assets/shot-ai.png</span>
+              </div>
+            </div>
+            <img src="assets/shot-ai.png" alt="Lokale LLM Inferenz mit llama.cpp und CUDA" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Lokale KI · GPU-Inferenz</span>
+            <h3>Lokaler Betrieb von Open-Source-Sprachmodellen</h3>
+            <p>
+              Installation, Konfiguration und Optimierung lokaler LLMs auf eigener GPU-Hardware (llama.cpp, CUDA). Strukturierte Prompt-Workflows zur Unterstützung technischer Analysen und Dokumentation.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 2: KOMPETENZEN -->
+    <section class="page" id="page-kompetenzen" data-route="kompetenzen" data-index="2">
+      <div class="page-header">
+        <div>
+          <span class="mono-tag">TECHNISCHES PROFIL</span>
+          <h2 class="page-title">Kompetenzen &amp; Tools</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Kompetenzen filtern">
+          <button class="filter-btn active" data-filter="all">Alle</button>
+          <button class="filter-btn" data-filter="hardware">Hardware</button>
+          <button class="filter-btn" data-filter="cad">3D-CAD</button>
+          <button class="filter-btn" data-filter="data">Daten &amp; KI</button>
+          <button class="filter-btn" data-filter="lang">Sprachen</button>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card" data-category="hardware">
+          <div class="skill-header">
+            <span class="mono-tag">01</span>
+            <h3>Hardware &amp; Systeme</h3>
+          </div>
+          <ul class="skill-list">
+            <li>Workstation-Montage &amp; Troubleshooting</li>
+            <li>Windows 11 (inkl. Enterprise LTSC)</li>
+            <li>Netzwerkgrundlagen &amp; Router-Konfiguration</li>
+            <li>3DMark &amp; CapFrameX (Telemetrie / Frametimes)</li>
+            <li>MSI Afterburner (Undervolting &amp; Lüfterkurven)</li>
+          </ul>
+        </article>
+
+        <article class="skill-card" data-category="cad">
+          <div class="skill-header">
+            <span class="mono-tag">02</span>
+            <h3>3D-CAD &amp; Fertigung</h3>
+          </div>
+          <ul class="skill-list">
+            <li>Autodesk Fusion 360 (parametrisch)</li>
+            <li>FDM 3D-Druck (Bambu Lab)</li>
+            <li>Bambu Studio (Slicing &amp; Materialprofile)</li>
+            <li>Funktionales Prototyping &amp; Halterungen</li>
+            <li>Export-Workflows (STEP, 3MF, GLB, STL)</li>
+          </ul>
+        </article>
+
+        <article class="skill-card" data-category="data">
+          <div class="skill-header">
+            <span class="mono-tag">03</span>
+            <h3>Daten, Scripting &amp; KI</h3>
+          </div>
+          <ul class="skill-list">
+            <li>Obsidian (Dataview, YAML-Metadaten)</li>
+            <li>Python &amp; PowerShell (Grundlagen / Automation)</li>
+            <li>llama.cpp / CUDA (lokale LLM-Inferenz)</li>
+            <li>HTML5 &amp; CSS3 (Grundlagen)</li>
+            <li>GitHub &amp; strukturierte Dokumentation</li>
+          </ul>
+        </article>
+
+        <article class="skill-card" data-category="lang">
+          <div class="skill-header">
+            <span class="mono-tag">04</span>
+            <h3>Sprachen</h3>
+          </div>
+          <ul class="skill-list">
+            <li>Deutsch B1.2 (Abendkurs, sicheres technisches Verständnis)</li>
+            <li>Englisch B2.2 Lesen / B1.1 Sprechen</li>
+            <li>Ukrainisch (Muttersprache)</li>
+            <li>Russisch (Muttersprache)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 3: WERDEGANG -->
+    <section class="page" id="page-werdegang" data-route="werdegang" data-index="3">
+      <div class="page-header">
+        <div>
+          <span class="mono-tag">AUSBILDUNG &amp; SCHNUPPERTAGE</span>
+          <h2 class="page-title">Werdegang &amp; Praxiseinblicke</h2>
+        </div>
+        <p class="page-desc">Schulische Vorbildung in Automatisierungstechnik und IT sowie praktische Einblicke in Schweizer Unternehmen.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">10.2026 - aktuell</div>
+          <div class="timeline-content">
+            <h3>Intensiv-Abendkurs Deutsch (Niveau B1.2)</h3>
+            <p class="timeline-org">Italk Sprachschule, Zürich</p>
+            <p>Gezielter Ausbau von Grammatik, schriftlichem Ausdruck und mündlicher Kommunikation im beruflichen Umfeld.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">11.2026</div>
+          <div class="timeline-content">
+            <h3>Website Development Kurs (15 Stunden)</h3>
+            <p class="timeline-org">Futurecoders, Zürich</p>
+            <p>Aufbau einer eigenen statischen Website mit HTML5, CSS3 und Grundlagen in JavaScript in Replit; logische Ordnerstruktur und Navigation.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">11.2026</div>
+          <div class="timeline-content">
+            <h3>ICT-Schnuppertage (Applikations- &amp; Plattformentwicklung)</h3>
+            <p class="timeline-org">UBS Zürich (25.11.2026) &amp; PwC Zürich (19.11.2026)</p>
+            <p>Praktische Aufgaben aus dem ICT-Lehralltag: Code-Debugging, Testen von Applikationen, Behebung von Netzwerkproblemen und Hardware-Analyse.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">07.2025 - 12.2025</div>
+          <div class="timeline-content">
+            <h3>Programm START! Berufsbildung</h3>
+            <p class="timeline-org">EB Zürich, Kantonale Schule für Berufsbildung</p>
+            <p>Bewertung Q4/2025: «sehr gut erreicht» in ICT, Arbeiten in der Schweiz, Lernwerkstatt sowie Lern- und Arbeitstechniken; Mathematik Level 2-3.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">12.2024</div>
+          <div class="timeline-content">
+            <h3>Schnupperlehre Printmedienpraktiker EBA</h3>
+            <p class="timeline-org">IDEEL AG, Stäfa</p>
+            <p>Praktischer Einblick in betriebliche Abläufe; Gesamtbewertung «gut geeignet» mit Rückmeldung zu schneller Auffassungsgabe und sauberer Arbeitsweise.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">08.2024 - 07.2025</div>
+          <div class="timeline-content">
+            <h3>Praktisches Berufsvorbereitungsjahr (Profil GHH)</h3>
+            <p class="timeline-org">Berufswahlschule Uster (BWS Uster)</p>
+            <p>Mathematik Niveau e (Note 6), Englisch Niveau B1, Berufspraxis sowie Berufskurs Verkauf, Medien und Logistik.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">09.2022 - 06.2024</div>
+          <div class="timeline-content">
+            <h3>Allgemeine mittlere Bildung (Automatisierungstechnik &amp; IT)</h3>
+            <p class="timeline-org">Fachschule für Verkehrsinfrastruktur, Mykolajiw (UA)</p>
+            <p>Schwerpunkte: Informatik, Computertechnik und Programmierung, Elektrotechnik, Physik sowie Technische und Computergrafik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: KONTAKT -->
+    <section class="page" id="page-kontakt" data-route="kontakt" data-index="4">
+      <div class="page-header">
+        <div>
+          <span class="mono-tag">DIREKTKONTAKT &amp; DOSSIER</span>
+          <h2 class="page-title">Kontakt &amp; Unterlagen</h2>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <p class="contact-lead">
+          Offen für Positionen im Bereich IT 1st Level Support, Hardware-Rollout, Technik &amp; Montage, 3D-CAD sowie für eine Lehrstelle als Informatiker EFZ im Raum Zürich. Vollständige Zeugnisse, Teilnahmebestätigungen und Referenzen sende ich gerne auf Anfrage zu.
+        </p>
+
+        <div class="contact-meta-grid">
+          <div class="meta-box">
+            <span class="meta-label">NAME</span>
+            <span class="meta-value">Daniil Anhurets</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">STANDORT</span>
+            <span class="meta-value">8127 Forch (Region Zürich)</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">E-MAIL</span>
+            <span class="meta-value">daniil.anhurets@gmail.com</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">ARBEITSBEWILLIGUNG</span>
+            <span class="meta-value">Schutzstatus S (ohne Kontingente, Online-Meldung)</span>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:daniil.anhurets@gmail.com">
+            <span>E-Mail senden</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="btn-copy-email" data-email="daniil.anhurets@gmail.com">
+            <span>E-Mail kopieren</span>
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
+            <span>GitHub (kami-koto) ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Daniil Anhurets · Region Zürich</span>
+      <span class="mono-tag">Systemtechnik · 3D-CAD · Daten-Workflows</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
