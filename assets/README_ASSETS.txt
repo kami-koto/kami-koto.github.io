@@ -1,19 +1,11 @@
-ПАПКА ASSETS — ЧТО СЮДА ПОЛОЖИТЬ НА ЭТАПЕ 2
+ПАПКА ASSETS
 
-Сайт уже полностью работает из коробки. Когда будешь готов добавить реальные скриншоты и 3D-модель из Fusion 360, просто закинь файлы в эту папку (assets/) с указанными ниже именами — они подхватятся автоматически без правки кода:
+Твои реальные 3D-модели из Fusion 360 уже сконвертированы и вшиты сюда:
+- streamdeck.glb (из StreamDeck_Mk2.3mf)
+- maus.glb (из Maus_0.4.3mf)
 
-1. model.glb
-   -> Экспорт твоей детали из Autodesk Fusion 360 (File -> Export -> GL Transmission Format *.glb).
-   -> Автоматически заменит стартовую 3D-деталь в карточке "Parametrische 3D-Konstruktion".
-
-2. shot-github.png
-   -> Скриншот твоего форка flea-tooltip на GitHub или результата работы калибровки OCR.
-
-3. shot-hardware.png
-   -> Скриншот графика фреймтайма в CapFrameX или пройденного стресс-теста 3DMark.
-
-4. shot-obsidian.png
-   -> Скриншот таблицы Dataview / свойств YAML в Obsidian.
-
-5. shot-ai.png
-   -> Скриншот окна терминала с работой llama.cpp / Python-скрипта.
+На Этапе 2 просто докинь сюда скриншоты с этими именами — они автоматически заменят встроенные превью на карточках:
+1. shot-github.png   -> форк flea-tooltip на GitHub / OCR-калибровка
+2. shot-hardware.png -> график CapFrameX или 3DMark
+3. shot-obsidian.png -> таблица Dataview / YAML в Obsidian
+4. shot-ai.png       -> терминал с llama.cpp / CUDA
