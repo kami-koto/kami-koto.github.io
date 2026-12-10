@@ -778,23 +778,27 @@
   const routes = ["home", "projekte", "kompetenzen", "werdegang", "kontakt"];
   let currentIndex = 0;
 
-  const navBar = document.getElementById("main-nav");
-  const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
-  const indicator = document.getElementById("nav-indicator");
+  const navContainers = [
+    document.getElementById("desktop-nav"),
+    document.getElementById("mobile-nav")
+  ].filter(Boolean);
+
   const pages = Array.from(document.querySelectorAll(".page"));
   const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = document.getElementById("theme-label");
 
   // -------------------------------------------------------
-  // Global 1:1 GPU Cursor Backlight (Zero Lag, Shines Behind & Between Cards)
+  // Two-Layer 1:1 GPU Cursor Light (Backlight Behind + Soft Top Glow Over Cards)
   // -------------------------------------------------------
-  function initCursorBacklight() {
-    const glow = document.getElementById("cursor-backlight");
-    if (!glow) return;
+  function initCursorLightSystem() {
+    const backGlow = document.getElementById("cursor-backlight");
+    const topGlow = document.getElementById("cursor-topglow");
+    if (!backGlow && !topGlow) return;
     if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
 
-    const half = 340; // half of 680px glow element
+    const backHalf = 340; // 680px / 2
+    const topHalf = 190;  // 380px / 2
     let px = -999;
     let py = -999;
     let rafPending = false;
@@ -802,7 +806,12 @@
 
     function flush() {
       rafPending = false;
-      glow.style.transform = `translate3d(${(px - half).toFixed(1)}px, ${(py - half).toFixed(1)}px, 0)`;
+      if (backGlow) {
+        backGlow.style.transform = `translate3d(${(px - backHalf).toFixed(1)}px, ${(py - backHalf).toFixed(1)}px, 0)`;
+      }
+      if (topGlow) {
+        topGlow.style.transform = `translate3d(${(px - topHalf).toFixed(1)}px, ${(py - topHalf).toFixed(1)}px, 0)`;
+      }
     }
 
     window.addEventListener(
@@ -813,7 +822,8 @@
         py = e.clientY;
         if (!isVisible) {
           isVisible = true;
-          glow.classList.add("visible");
+          if (backGlow) backGlow.classList.add("visible");
+          if (topGlow) topGlow.classList.add("visible");
         }
         if (!rafPending) {
           rafPending = true;
@@ -825,54 +835,49 @@
 
     document.documentElement.addEventListener("pointerleave", () => {
       isVisible = false;
-      glow.classList.remove("visible");
+      if (backGlow) backGlow.classList.remove("visible");
+      if (topGlow) topGlow.classList.remove("visible");
     });
   }
 
   // -------------------------------------------------------
-  // 3D Spinning Kirby in Header (2D Canvas 3D Projection, Pauses when Tab Hidden)
+  // Kirby Renderer Helper (Reusable for Header + Flying Smash Projectile)
   // -------------------------------------------------------
-  function initSpinningKirby() {
-    const canvas = document.getElementById("kirby-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  function drawKirby3D(ctx, size, angle, bobAmp, glowAlpha, dizzy) {
+    ctx.clearRect(0, 0, size, size);
+    const scale = size / 44;
+    ctx.save();
+    ctx.scale(scale, scale);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const size = 44;
-    canvas.width = Math.round(size * dpr);
-    canvas.height = Math.round(size * dpr);
-    ctx.scale(dpr, dpr);
+    const cx = 22;
+    const bob = Math.sin(angle * 2) * bobAmp;
+    const cy = 21.5 + bob;
+    const R = 12.2;
 
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let angle = 0;
-    let spinVel = 0.028;
-    const baseVel = 0.028;
-    let rafId = null;
-    const brandBtn = canvas.closest(".brand");
-
-    if (brandBtn) {
-      brandBtn.addEventListener("pointerenter", () => {
-        spinVel = Math.max(spinVel, 0.13);
-      });
-      brandBtn.addEventListener("click", () => {
-        spinVel = 0.24;
-      });
+    // Subtle built-in shadow/charge aura (no CSS filter on canvas wrapper)
+    const auraR = glowAlpha > 0 ? R * (1.45 + glowAlpha * 0.4) : R * 1.15;
+    const aura = ctx.createRadialGradient(cx, cy + 2, 2, cx, cy + 2, auraR);
+    if (glowAlpha > 0) {
+      aura.addColorStop(0, `rgba(255, 110, 165, ${(0.42 * glowAlpha).toFixed(3)})`);
+      aura.addColorStop(1, "rgba(255, 110, 165, 0)");
+    } else {
+      aura.addColorStop(0, "rgba(217, 56, 85, 0.22)");
+      aura.addColorStop(1, "rgba(217, 56, 85, 0)");
     }
+    ctx.beginPath();
+    ctx.arc(cx, cy + 2, auraR, 0, Math.PI * 2);
+    ctx.fillStyle = aura;
+    ctx.fill();
 
     function rotY(x, y, z, a) {
       const c = Math.cos(a);
       const s = Math.sin(a);
-      return {
-        x: x * c + z * s,
-        y: y,
-        z: -x * s + z * c
-      };
+      return { x: x * c + z * s, y, z: -x * s + z * c };
     }
 
-    function drawOval(cx, cy, rx, ry, rot, fill, stroke) {
+    function drawOval(ox, oy, rx, ry, rot, fill, stroke) {
       ctx.save();
-      ctx.translate(cx, cy);
+      ctx.translate(ox, oy);
       ctx.rotate(rot);
       ctx.beginPath();
       ctx.ellipse(0, 0, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
@@ -886,98 +891,486 @@
       ctx.restore();
     }
 
-    function drawFrame() {
-      rafId = null;
-      ctx.clearRect(0, 0, size, size);
-      const cx = size * 0.5;
-      const bob = reducedMotion ? 0 : Math.sin(angle * 2) * 1.15;
-      const cy = size * 0.49 + bob;
-      const R = 12.2;
+    const armSwing = Math.sin(angle * 2) * (bobAmp > 0 ? 1.35 : 0);
+    const parts = [];
 
-      const armSwing = reducedMotion ? 0 : Math.sin(angle * 2) * 1.25;
-      const parts = [];
+    const fL = rotY(-5.4, 10.6, 2.1, angle);
+    const fR = rotY(5.4, 10.6, 2.1, angle);
+    parts.push({
+      z: fL.z,
+      draw: () => drawOval(cx + fL.x, cy + fL.y, 5.2, 3.0, -0.14, "#cc294b", "#8a1630")
+    });
+    parts.push({
+      z: fR.z,
+      draw: () => drawOval(cx + fR.x, cy + fR.y, 5.2, 3.0, 0.14, "#cc294b", "#8a1630")
+    });
 
-      const fL = rotY(-5.4, 10.6, 2.1, angle);
-      const fR = rotY(5.4, 10.6, 2.1, angle);
-      parts.push({
-        z: fL.z,
-        draw: () => drawOval(cx + fL.x, cy + fL.y, 5.2, 3.0, -0.14, "#cc294b", "#8a1630")
-      });
-      parts.push({
-        z: fR.z,
-        draw: () => drawOval(cx + fR.x, cy + fR.y, 5.2, 3.0, 0.14, "#cc294b", "#8a1630")
-      });
+    const aL = rotY(-12.2, -0.6 + armSwing, 0.8, angle);
+    const aR = rotY(12.2, -0.6 - armSwing, 0.8, angle);
+    parts.push({
+      z: aL.z,
+      draw: () => drawOval(cx + aL.x, cy + aL.y, 4.1, 3.1, -0.35, "#f7a2c6", "#d16c96")
+    });
+    parts.push({
+      z: aR.z,
+      draw: () => drawOval(cx + aR.x, cy + aR.y, 4.1, 3.1, 0.35, "#f7a2c6", "#d16c96")
+    });
 
-      const aL = rotY(-12.2, -0.6 + armSwing, 0.8, angle);
-      const aR = rotY(12.2, -0.6 - armSwing, 0.8, angle);
-      parts.push({
-        z: aL.z,
-        draw: () => drawOval(cx + aL.x, cy + aL.y, 4.1, 3.1, -0.35, "#f7a2c6", "#d16c96")
-      });
-      parts.push({
-        z: aR.z,
-        draw: () => drawOval(cx + aR.x, cy + aR.y, 4.1, 3.1, 0.35, "#f7a2c6", "#d16c96")
-      });
-
-      parts.push({
-        z: 0,
-        draw: () => {
-          const grad = ctx.createRadialGradient(cx - 4.2, cy - 4.8, 1.8, cx, cy, R * 1.15);
-          grad.addColorStop(0, "#ffe0ee");
-          grad.addColorStop(0.45, "#faa8cb");
-          grad.addColorStop(1, "#d9739d");
-          ctx.beginPath();
-          ctx.arc(cx, cy, R, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.strokeStyle = "rgba(176, 86, 125, 0.45)";
-          ctx.lineWidth = 0.85;
-          ctx.stroke();
-        }
-      });
-
-      parts.sort((p1, p2) => p1.z - p2.z);
-      parts.forEach((p) => p.draw());
-
-      function projectFace(yaw, pitch) {
-        const a = yaw + angle;
-        const nz = Math.cos(pitch) * Math.cos(a);
-        const nx = Math.cos(pitch) * Math.sin(a);
-        const ny = Math.sin(pitch);
-        return {
-          x: cx + nx * (R - 0.6),
-          y: cy + ny * (R - 0.6),
-          z: nz
-        };
+    parts.push({
+      z: 0,
+      draw: () => {
+        const grad = ctx.createRadialGradient(cx - 4.2, cy - 4.8, 1.8, cx, cy, R * 1.15);
+        grad.addColorStop(0, glowAlpha > 0.5 ? "#fff0f6" : "#ffe0ee");
+        grad.addColorStop(0.45, glowAlpha > 0.5 ? "#ff92be" : "#faa8cb");
+        grad.addColorStop(1, glowAlpha > 0.5 ? "#e64e88" : "#d9739d");
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(176, 86, 125, 0.45)";
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
       }
+    });
 
-      [-0.64, 0.64].forEach((yaw) => {
-        const pt = projectFace(yaw, 0.14);
-        if (pt.z > 0.14) {
-          drawOval(pt.x, pt.y, 2.35 * Math.max(0.28, pt.z), 1.35, 0, "rgba(235, 94, 146, 0.78)");
-        }
-      });
+    parts.sort((p1, p2) => p1.z - p2.z);
+    parts.forEach((p) => p.draw());
 
-      [-0.31, 0.31].forEach((yaw) => {
-        const pt = projectFace(yaw, -0.14);
-        if (pt.z > 0.16) {
-          const wScale = Math.max(0.26, pt.z);
+    function projectFace(yaw, pitch) {
+      const a = yaw + angle;
+      const nz = Math.cos(pitch) * Math.cos(a);
+      const nx = Math.cos(pitch) * Math.sin(a);
+      const ny = Math.sin(pitch);
+      return {
+        x: cx + nx * (R - 0.6),
+        y: cy + ny * (R - 0.6),
+        z: nz
+      };
+    }
+
+    [-0.64, 0.64].forEach((yaw) => {
+      const pt = projectFace(yaw, 0.14);
+      if (pt.z > 0.14) {
+        drawOval(pt.x, pt.y, 2.35 * Math.max(0.28, pt.z), 1.35, 0, "rgba(235, 94, 146, 0.78)");
+      }
+    });
+
+    [-0.31, 0.31].forEach((yaw) => {
+      const pt = projectFace(yaw, -0.14);
+      if (pt.z > 0.16) {
+        const wScale = Math.max(0.26, pt.z);
+        if (dizzy) {
+          // > < dizzy impact eyes
+          ctx.save();
+          ctx.strokeStyle = "#141628";
+          ctx.lineWidth = 1.4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          const dir = yaw < 0 ? 1 : -1;
+          ctx.moveTo(pt.x - 1.5 * dir * wScale, pt.y - 2.0);
+          ctx.lineTo(pt.x + 1.5 * dir * wScale, pt.y);
+          ctx.lineTo(pt.x - 1.5 * dir * wScale, pt.y + 2.0);
+          ctx.stroke();
+          ctx.restore();
+        } else {
           drawOval(pt.x, pt.y, 1.55 * wScale, 3.2, 0, "#141628");
           drawOval(pt.x, pt.y + 1.35, 1.05 * wScale, 1.15, 0, "#2f7ef7");
           drawOval(pt.x - 0.15 * wScale, pt.y - 1.3, 0.72 * wScale, 1.05, 0, "#ffffff");
         }
-      });
+      }
+    });
 
-      const mouth = projectFace(0, 0.18);
-      if (mouth.z > 0.18) {
-        const wScale = Math.max(0.3, mouth.z);
+    const mouth = projectFace(0, 0.18);
+    if (mouth.z > 0.18) {
+      const wScale = Math.max(0.3, mouth.z);
+      if (dizzy) {
+        drawOval(mouth.x, mouth.y + 0.3, 2.3 * wScale, 2.1, 0, "#9e1d36");
+      } else {
         drawOval(mouth.x, mouth.y, 1.55 * wScale, 1.25, 0, "#9e1d36");
         drawOval(mouth.x, mouth.y + 0.45, 0.95 * wScale, 0.55, 0, "#ff92b6");
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // -------------------------------------------------------
+  // Easter Egg #2: Kirby 20-Click Super-Spin -> Detach -> UI Panel Smash!
+  // -------------------------------------------------------
+  let isKirbyRampage = false;
+  let cancelKirbyRampageNow = null;
+
+  function initSpinningKirby() {
+    const canvas = document.getElementById("kirby-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const size = 44;
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.scale(dpr, dpr);
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const brandBtn = canvas.closest(".brand");
+    const kirbyWrap = canvas.closest(".kirby-wrap");
+
+    let angle = 0;
+    let spinVel = 0.028;
+    const baseVel = 0.028;
+    let rafId = null;
+
+    // 20-click charge tracker
+    const SMASH_CLICKS = 20;
+    let chargeCount = 0;
+    let lastClickTs = 0;
+    let decayTimer = null;
+
+    function resetCharge() {
+      chargeCount = 0;
+      if (kirbyWrap) {
+        kirbyWrap.classList.remove("charging");
+        kirbyWrap.style.removeProperty("--k-scale");
+        kirbyWrap.style.removeProperty("--k-shake");
+      }
+    }
+
+    function launchKirbySmash() {
+      if (isKirbyRampage) return;
+      // Don't smash if a modal is covering the page
+      if (document.querySelector(".modal-backdrop.open")) {
+        resetCharge();
+        return;
+      }
+
+      isKirbyRampage = true;
+      resetCharge();
+
+      const startRect = canvas.getBoundingClientRect();
+      canvas.style.opacity = "0";
+
+      // Create flying projectile Kirby canvas
+      const projSize = 84;
+      const proj = document.createElement("canvas");
+      proj.className = "kirby-projectile";
+      proj.width = Math.round(projSize * dpr);
+      proj.height = Math.round(projSize * dpr);
+      const pCtx = proj.getContext("2d");
+      pCtx.scale(dpr, dpr);
+      document.body.appendChild(proj);
+
+      // Collect visible UI panels on the active page (no nested duplicates)
+      const activePage = document.querySelector(".page.active");
+      const rawCandidates = activePage
+        ? Array.from(
+            activePage.querySelectorAll(
+              ".status-badge, .hero-title, .hero-subtitle, .hero-actions .btn, .overview-card, .bottom-cta-bar, .page-header, .project-card, .skill-card, .timeline-item, .dossier-summary, .contact-lead, .meta-box, .contact-actions .btn, .page-pager .btn"
+            )
+          )
+        : [];
+
+      const candidates = rawCandidates.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return false;
+        if (r.bottom < -40 || r.top > window.innerHeight + 160) return false;
+        // Skip if an ancestor is already in the list
+        return !rawCandidates.some((other) => other !== el && other.contains(el));
+      });
+
+      // Impact target: center of the visible panel cluster
+      let targetX = window.innerWidth * 0.5;
+      let targetY = Math.min(window.innerHeight * 0.52, 420);
+      if (candidates.length > 0) {
+        let sx = 0;
+        let sy = 0;
+        const sample = candidates.slice(0, Math.min(candidates.length, 6));
+        sample.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          sx += r.left + r.width * 0.5;
+          sy += r.top + r.height * 0.5;
+        });
+        targetX = sx / sample.length;
+        targetY = Math.max(150, Math.min(window.innerHeight - 160, sy / sample.length));
+      }
+
+      const startX = startRect.left + startRect.width * 0.5;
+      const startY = startRect.top + startRect.height * 0.5;
+      let kx = startX;
+      let ky = startY;
+      let kAngle = angle;
+      let kTilt = 0;
+      let kScale = 44 / projSize;
+
+      const LAUNCH_MS = 340;
+      const SCATTER_MS = 3500;
+      const launchStart = performance.now();
+      let phase = "launch"; // launch -> scatter -> reassemble
+      let scatterStart = 0;
+      let lastTs = launchStart;
+      let animRaf = null;
+      let reassembleTimer = null;
+      let cleanupTimer = null;
+
+      // Physics bodies for panels & Kirby
+      let bodies = [];
+      let kvx = 0;
+      let kvy = 0;
+      let kvr = 0;
+
+      const stageEl = document.querySelector(".stage-wrapper");
+
+      function triggerImpact() {
+        phase = "scatter";
+        scatterStart = performance.now();
+
+        // Spawn shockwave ring at impact
+        const ring = document.createElement("div");
+        ring.className = "kirby-impact-ring";
+        ring.style.left = `${targetX}px`;
+        ring.style.top = `${targetY}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 620);
+
+        if (stageEl) {
+          stageEl.classList.remove("stage-impact-shake");
+          void stageEl.offsetWidth;
+          stageEl.classList.add("stage-impact-shake");
+        }
+
+        // Kirby rebounds & tumbles like Bocchi into the pile
+        kvx = (Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 200);
+        kvy = -520 - Math.random() * 180;
+        kvr = (Math.random() > 0.5 ? 1 : -1) * 760;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        bodies = candidates.map((el) => {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          let dx = cx - targetX;
+          let dy = cy - targetY;
+          const dist = Math.hypot(dx, dy) || 1;
+          dx /= dist;
+          dy /= dist;
+
+          const force = Math.max(360, 1080 - dist * 0.65);
+          const vx = dx * force + (Math.random() - 0.5) * 340;
+          const vy = dy * force * 0.65 - (340 + Math.random() * 380);
+          const vr = (dx >= 0 ? 1 : -1) * (140 + Math.random() * 300);
+
+          el.style.transition = "none";
+          el.style.willChange = "transform";
+          el.style.pointerEvents = "none";
+          el.style.position = el.style.position || "relative";
+          el.style.zIndex = "35";
+
+          return {
+            el,
+            rect,
+            x: 0,
+            y: 0,
+            vx,
+            vy,
+            rot: 0,
+            vr,
+            minX: -rect.left + 8,
+            maxX: vw - rect.right - 8,
+            maxY: Math.max(40, vh - rect.bottom - 18)
+          };
+        });
+      }
+
+      function beginReassemble() {
+        if (phase === "reassemble") return;
+        phase = "reassemble";
+        if (animRaf) cancelAnimationFrame(animRaf);
+        clearTimeout(reassembleTimer);
+
+        // Smoothly pull every scattered panel back into place
+        bodies.forEach((b) => {
+          b.el.style.transition = "transform 0.85s cubic-bezier(0.22, 1.16, 0.36, 1)";
+          b.el.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+        });
+
+        // Fly Kirby smoothly back into the header slot
+        const homeRect = canvas.getBoundingClientRect();
+        const homeX = homeRect.left + homeRect.width * 0.5;
+        const homeY = homeRect.top + homeRect.height * 0.5;
+        drawKirby3D(pCtx, projSize, 0, 0, 0, false);
+
+        proj.style.transition = "transform 0.78s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.25s ease 0.58s";
+        proj.style.transform = `translate3d(${(homeX - projSize * 0.5).toFixed(1)}px, ${(homeY - projSize * 0.5).toFixed(1)}px, 0) rotate(0deg) scale(${(44 / projSize).toFixed(3)})`;
+        proj.style.opacity = "0";
+
+        cleanupTimer = setTimeout(() => {
+          bodies.forEach((b) => {
+            b.el.style.transition = "";
+            b.el.style.transform = "";
+            b.el.style.willChange = "";
+            b.el.style.pointerEvents = "";
+            b.el.style.zIndex = "";
+          });
+          if (stageEl) stageEl.classList.remove("stage-impact-shake");
+          proj.remove();
+          canvas.style.opacity = "";
+          spinVel = baseVel;
+          isKirbyRampage = false;
+          cancelKirbyRampageNow = null;
+        }, 880);
+      }
+
+      cancelKirbyRampageNow = beginReassemble;
+
+      function step(now) {
+        const dt = Math.min(0.032, Math.max(0.004, (now - lastTs) / 1000));
+        lastTs = now;
+
+        if (phase === "launch") {
+          const t = Math.min(1, (now - launchStart) / LAUNCH_MS);
+          const ease = t * t * (2.2 - 1.2 * t); // accelerating rocket curve
+          const arcLift = Math.sin(t * Math.PI) * -90;
+          kx = startX + (targetX - startX) * ease;
+          ky = startY + (targetY - startY) * ease + arcLift;
+          kScale = (44 / projSize) + (1.15 - 44 / projSize) * ease;
+          kAngle += 0.68;
+          kTilt += 24;
+
+          drawKirby3D(pCtx, projSize, kAngle, 0.6, 1, false);
+          proj.style.transform = `translate3d(${(kx - projSize * 0.5).toFixed(1)}px, ${(ky - projSize * 0.5).toFixed(1)}px, 0) rotate(${kTilt.toFixed(1)}deg) scale(${kScale.toFixed(3)})`;
+
+          if (t >= 1) {
+            triggerImpact();
+          }
+          animRaf = requestAnimationFrame(step);
+        } else if (phase === "scatter") {
+          const gravity = 1750;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+
+          // Update Kirby projectile physics
+          kvy += gravity * dt;
+          kx += kvx * dt;
+          ky += kvy * dt;
+          kTilt += kvr * dt;
+          kAngle += 0.28;
+
+          const kRad = 28;
+          if (kx < kRad) {
+            kx = kRad;
+            kvx = Math.abs(kvx) * 0.62;
+          } else if (kx > vw - kRad) {
+            kx = vw - kRad;
+            kvx = -Math.abs(kvx) * 0.62;
+          }
+          if (ky > vh - kRad - 12) {
+            ky = vh - kRad - 12;
+            kvy = -Math.abs(kvy) * 0.54;
+            kvx *= 0.82;
+            kvr *= 0.76;
+          }
+
+          drawKirby3D(pCtx, projSize, kAngle, 0, 0.25, true);
+          proj.style.transform = `translate3d(${(kx - projSize * 0.5).toFixed(1)}px, ${(ky - projSize * 0.5).toFixed(1)}px, 0) rotate(${kTilt.toFixed(1)}deg) scale(1.02)`;
+
+          // Update scattered UI panel bodies
+          for (let i = 0; i < bodies.length; i++) {
+            const b = bodies[i];
+            b.vy += gravity * dt;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.rot += b.vr * dt;
+
+            if (b.x < b.minX) {
+              b.x = b.minX;
+              b.vx = Math.abs(b.vx) * 0.45;
+              b.vr *= 0.8;
+            } else if (b.x > b.maxX) {
+              b.x = b.maxX;
+              b.vx = -Math.abs(b.vx) * 0.45;
+              b.vr *= 0.8;
+            }
+
+            if (b.y > b.maxY) {
+              b.y = b.maxY;
+              b.vy = -Math.abs(b.vy) * 0.42;
+              b.vx *= 0.78;
+              b.vr *= 0.72;
+              if (Math.abs(b.vy) < 35) b.vy = 0;
+            }
+
+            b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg)`;
+          }
+
+          if (now - scatterStart >= SCATTER_MS) {
+            beginReassemble();
+          } else {
+            animRaf = requestAnimationFrame(step);
+          }
+        }
+      }
+
+      animRaf = requestAnimationFrame(step);
+    }
+
+    if (brandBtn) {
+      brandBtn.addEventListener("pointerenter", () => {
+        if (!isKirbyRampage) spinVel = Math.max(spinVel, 0.12);
+      });
+
+      // Capture-phase click handler so rapid clicking Kirby charges him on ANY page without hijacking route navigation
+      brandBtn.addEventListener("click", (e) => {
+        if (isKirbyRampage) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+
+        const now = Date.now();
+        if (now - lastClickTs > 1350) {
+          chargeCount = 0;
+        }
+        lastClickTs = now;
+        chargeCount += 1;
+
+        clearTimeout(decayTimer);
+        decayTimer = setTimeout(resetCharge, 1450);
+
+        // Clicking directly on Kirby (or rapid clicking anywhere on brand) stays on the current page so you can smash ANY page!
+        const hitKirbyDirectly = Boolean(e.target.closest(".kirby-wrap"));
+        if (hitKirbyDirectly || chargeCount >= 2) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        const progress = Math.min(1, chargeCount / SMASH_CLICKS);
+        spinVel = Math.min(0.95, 0.16 + progress * 0.8);
+
+        if (kirbyWrap && chargeCount >= 3) {
+          kirbyWrap.classList.add("charging");
+          kirbyWrap.style.setProperty("--k-scale", (1.06 + progress * 0.3).toFixed(2));
+          kirbyWrap.style.setProperty("--k-shake", (0.8 + progress * 3.2).toFixed(2) + "px");
+        }
+
+        if (chargeCount >= SMASH_CLICKS) {
+          clearTimeout(decayTimer);
+          launchKirbySmash();
+        }
+      }, true);
+    }
+
+    function drawFrame() {
+      rafId = null;
+      if (!isKirbyRampage) {
+        const glowAlpha = chargeCount >= 3 ? Math.min(1, (chargeCount - 2) / (SMASH_CLICKS - 2)) : 0;
+        drawKirby3D(ctx, size, angle, reducedMotion ? 0 : 1.15, glowAlpha, false);
       }
 
       if (!reducedMotion && !document.hidden) {
         angle += spinVel;
-        spinVel += (baseVel - spinVel) * 0.045;
+        spinVel += (baseVel - spinVel) * 0.04;
         rafId = requestAnimationFrame(drawFrame);
       }
     }
@@ -992,19 +1385,23 @@
   }
 
   // -------------------------------------------------------
-  // Indicator Geometry + Elastic Jelly Motion + Touch Scrubbing
+  // Dual Nav System (Desktop Top Bar + Independent Mobile Bottom Dock)
   // -------------------------------------------------------
-  let lastIndicatorX = 0;
+  function updateIndicatorForNav(navEl, activeBtn, animateStretch = false) {
+    if (!navEl || !activeBtn) return;
+    const indicator = navEl.querySelector(".nav-indicator");
+    if (!indicator) return;
 
-  function updateIndicator(activeBtn, animateStretch = false) {
-    if (!indicator || !activeBtn || !navBar) return;
-    const parentRect = navBar.getBoundingClientRect();
+    const parentRect = navEl.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
+    if (parentRect.width === 0 || btnRect.width === 0) return;
+
     const targetX = btnRect.left - parentRect.left;
     const targetW = btnRect.width;
+    const prevX = parseFloat(indicator.dataset.lastX || "0");
 
-    if (animateStretch && Math.abs(targetX - lastIndicatorX) > 4) {
-      const dist = Math.min(Math.abs(targetX - lastIndicatorX), 260);
+    if (animateStretch && Math.abs(targetX - prevX) > 4) {
+      const dist = Math.min(Math.abs(targetX - prevX), 260);
       const stretchX = 1 + (dist / 260) * 0.18;
       const squashY = 1 - (dist / 260) * 0.09;
       indicator.style.width = `${targetW}px`;
@@ -1017,28 +1414,51 @@
       indicator.style.width = `${targetW}px`;
       indicator.style.transform = `translateX(${targetX}px) scale(1, 1)`;
     }
-    lastIndicatorX = targetX;
+    indicator.dataset.lastX = String(targetX);
   }
 
-  function triggerActiveTabFeedback(activeBtn) {
-    if (!indicator || !activeBtn) return;
-    indicator.classList.remove("nudge");
-    activeBtn.classList.remove("nudge-pop");
-    void indicator.offsetWidth;
-    indicator.classList.add("nudge");
-    activeBtn.classList.add("nudge-pop");
+  function syncAllNavIndicators(animateStretch = false) {
+    const activeRoute = routes[currentIndex];
+    navContainers.forEach((navEl) => {
+      const btns = Array.from(navEl.querySelectorAll(".nav-btn"));
+      btns.forEach((btn) => {
+        const match = btn.dataset.target === activeRoute;
+        btn.classList.toggle("active", match);
+        if (match) {
+          updateIndicatorForNav(navEl, btn, animateStretch);
+        }
+      });
+    });
+  }
+
+  function triggerActiveTabFeedback(route) {
+    navContainers.forEach((navEl) => {
+      const indicator = navEl.querySelector(".nav-indicator");
+      const activeBtn = navEl.querySelector(`.nav-btn[data-target="${route}"]`);
+      if (!indicator || !activeBtn) return;
+      indicator.classList.remove("nudge");
+      activeBtn.classList.remove("nudge-pop");
+      void indicator.offsetWidth;
+      indicator.classList.add("nudge");
+      activeBtn.classList.add("nudge-pop");
+    });
     if (window.scrollY > 24) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
-  if (navBar && indicator) {
+  // Setup elastic touch/mouse drag-scrubbing on BOTH Desktop and Mobile navs
+  navContainers.forEach((navEl) => {
+    const indicator = navEl.querySelector(".nav-indicator");
+    const btns = Array.from(navEl.querySelectorAll(".nav-btn"));
+    if (!indicator) return;
+
     let isScrubbing = false;
     let startX = 0;
     let hasMoved = false;
     let hoveredBtn = null;
 
-    navBar.addEventListener("pointerdown", (e) => {
+    navEl.addEventListener("pointerdown", (e) => {
       const btn = e.target.closest(".nav-btn");
       if (!btn) return;
       isScrubbing = true;
@@ -1056,7 +1476,7 @@
         indicator.classList.add("dragging");
       }
 
-      const barRect = navBar.getBoundingClientRect();
+      const barRect = navEl.getBoundingClientRect();
       const pad = 6;
       const indW = indicator.getBoundingClientRect().width || 72;
       const rawX = e.clientX - barRect.left - indW * 0.5;
@@ -1066,7 +1486,7 @@
       const centerPx = e.clientX;
       let closest = hoveredBtn;
       let minDist = Infinity;
-      navButtons.forEach((b) => {
+      btns.forEach((b) => {
         const r = b.getBoundingClientRect();
         const d = Math.abs(centerPx - (r.left + r.width * 0.5));
         if (d < minDist) {
@@ -1075,7 +1495,7 @@
         }
       });
       hoveredBtn = closest;
-      navButtons.forEach((b) => b.classList.toggle("active", b === hoveredBtn));
+      btns.forEach((b) => b.classList.toggle("active", b === hoveredBtn));
     });
 
     function cancelScrub() {
@@ -1083,9 +1503,7 @@
       isScrubbing = false;
       hasMoved = false;
       indicator.classList.remove("dragging");
-      const activeNav = navButtons[currentIndex];
-      navButtons.forEach((b) => b.classList.toggle("active", b === activeNav));
-      updateIndicator(activeNav, false);
+      syncAllNavIndicators(false);
     }
 
     window.addEventListener("pointercancel", cancelScrub);
@@ -1097,15 +1515,15 @@
       if (hasMoved && hoveredBtn) {
         const targetRoute = hoveredBtn.dataset.target;
         if (targetRoute === routes[currentIndex]) {
-          updateIndicator(hoveredBtn, false);
-          triggerActiveTabFeedback(hoveredBtn);
+          syncAllNavIndicators(false);
+          triggerActiveTabFeedback(targetRoute);
         } else {
           navigateTo(targetRoute);
         }
       }
       hasMoved = false;
     });
-  }
+  });
 
   // -------------------------------------------------------
   // Theme & Language Switching
@@ -1144,10 +1562,7 @@
     });
 
     updateThemeLabel();
-    requestAnimationFrame(() => {
-      const activeNav = document.querySelector(".nav-btn.active");
-      updateIndicator(activeNav, false);
-    });
+    requestAnimationFrame(() => syncAllNavIndicators(false));
   }
 
   langButtons.forEach((btn) => {
@@ -1167,23 +1582,19 @@
     const nextIndex = routes.indexOf(route);
     if (nextIndex === -1) return;
 
-    const targetNavBtn = navButtons.find((b) => b.dataset.target === route);
+    if (isKirbyRampage && cancelKirbyRampageNow) {
+      cancelKirbyRampageNow();
+    }
 
     if (nextIndex === currentIndex && pages[currentIndex].classList.contains("active")) {
-      triggerActiveTabFeedback(targetNavBtn);
+      triggerActiveTabFeedback(route);
       return;
     }
 
     const direction = nextIndex > currentIndex ? "enter-from-right" : "enter-from-left";
     currentIndex = nextIndex;
 
-    navButtons.forEach((btn) => {
-      const isMatch = btn.dataset.target === route;
-      btn.classList.toggle("active", isMatch);
-      if (isMatch) {
-        updateIndicator(btn, true);
-      }
-    });
+    syncAllNavIndicators(true);
 
     pages.forEach((page) => {
       page.classList.remove("active", "enter-from-right", "enter-from-left");
@@ -1226,10 +1637,7 @@
     }
   });
 
-  window.addEventListener("resize", () => {
-    const activeBtn = document.querySelector(".nav-btn.active");
-    updateIndicator(activeBtn, false);
-  });
+  window.addEventListener("resize", () => syncAllNavIndicators(false));
 
   window.addEventListener("hashchange", () => {
     const hashRoute = window.location.hash.replace("#", "").toLowerCase();
@@ -1239,74 +1647,133 @@
   });
 
   // -------------------------------------------------------
-  // Internal Liquid Shimmer Ripple on Card Tap/Click (Zero Hover Lag)
-  // -------------------------------------------------------
-  document.querySelectorAll(".interactive-card").forEach((card) => {
-    card.addEventListener("pointerdown", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--tx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--ty", `${e.clientY - rect.top}px`);
-      card.classList.remove("tap-shimmer");
-      void card.offsetWidth;
-      card.classList.add("tap-shimmer");
-    });
-  });
-
-  // -------------------------------------------------------
-  // Easter Egg #3: Self-Healing Glass Micro-Crack on 7 Rapid Taps in One Spot
+  // Easter Egg #1: Block-Bound Self-Healing Glass Micro-Crack (10 Rapid Clicks)
   // -------------------------------------------------------
   function initGlassCrackEasterEgg() {
     const taps = [];
-    const THRESHOLD = 7;
-    const WINDOW_MS = 2000;
-    const RADIUS_PX = 46;
+    const THRESHOLD = 10;
+    const WINDOW_MS = 3000;
+    const RADIUS_PX = 50;
     let cooldownUntil = 0;
+    let crackCounter = 0;
 
-    function spawnCrack(x, y, targetEl) {
+    function spawnCrack(clientX, clientY, pageX, pageY, targetEl) {
       const ns = "http://www.w3.org/2000/svg";
+      const blockHost = targetEl && targetEl.closest(".interactive-card, .surface-panel, .glass-pill");
       const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 220 220");
-      svg.classList.add("glass-crack-overlay");
-      svg.style.left = `${x}px`;
-      svg.style.top = `${y}px`;
+      const uniqueId = `crack-fade-${++crackCounter}`;
 
-      const cx = 110;
-      const cy = 110;
+      let cx, cy, maxReach;
+
+      if (blockHost) {
+        const rect = blockHost.getBoundingClientRect();
+        const w = Math.max(40, rect.width);
+        const h = Math.max(40, rect.height);
+        cx = Math.max(4, Math.min(w - 4, clientX - rect.left));
+        cy = Math.max(4, Math.min(h - 4, clientY - rect.top));
+        maxReach = Math.min(260, Math.max(95, Math.hypot(w, h) * 0.42));
+
+        svg.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+        svg.classList.add("glass-crack-block");
+        if (getComputedStyle(blockHost).position === "static") {
+          blockHost.style.position = "relative";
+        }
+        blockHost.appendChild(svg);
+      } else {
+        cx = 130;
+        cy = 130;
+        maxReach = 115;
+        svg.setAttribute("viewBox", "0 0 260 260");
+        svg.classList.add("glass-crack-page");
+        svg.style.left = `${pageX}px`;
+        svg.style.top = `${pageY}px`;
+        document.body.appendChild(svg);
+      }
+
+      // Soft radial fade mask so cracks taper out naturally instead of clipping abruptly in mid-air
+      const defs = document.createElementNS(ns, "defs");
+      const grad = document.createElementNS(ns, "radialGradient");
+      grad.setAttribute("id", uniqueId);
+      grad.setAttribute("gradientUnits", "userSpaceOnUse");
+      grad.setAttribute("cx", cx.toFixed(1));
+      grad.setAttribute("cy", cy.toFixed(1));
+      grad.setAttribute("r", maxReach.toFixed(1));
+
+      const s1 = document.createElementNS(ns, "stop");
+      s1.setAttribute("offset", "0%");
+      s1.setAttribute("stop-color", "white");
+      s1.setAttribute("stop-opacity", "1");
+
+      const s2 = document.createElementNS(ns, "stop");
+      s2.setAttribute("offset", "72%");
+      s2.setAttribute("stop-color", "white");
+      s2.setAttribute("stop-opacity", "0.85");
+
+      const s3 = document.createElementNS(ns, "stop");
+      s3.setAttribute("offset", "100%");
+      s3.setAttribute("stop-color", "white");
+      s3.setAttribute("stop-opacity", "0");
+
+      grad.appendChild(s1);
+      grad.appendChild(s2);
+      grad.appendChild(s3);
+
+      const mask = document.createElementNS(ns, "mask");
+      mask.setAttribute("id", `${uniqueId}-mask`);
+      const maskRect = document.createElementNS(ns, "rect");
+      maskRect.setAttribute("x", "0");
+      maskRect.setAttribute("y", "0");
+      maskRect.setAttribute("width", "100%");
+      maskRect.setAttribute("height", "100%");
+      maskRect.setAttribute("fill", `url(#${uniqueId})`);
+      mask.appendChild(maskRect);
+
+      defs.appendChild(grad);
+      defs.appendChild(mask);
+      svg.appendChild(defs);
+
+      const group = document.createElementNS(ns, "g");
+      group.setAttribute("mask", `url(#${uniqueId}-mask)`);
+      svg.appendChild(group);
 
       const impact = document.createElementNS(ns, "circle");
-      impact.setAttribute("cx", cx);
-      impact.setAttribute("cy", cy);
+      impact.setAttribute("cx", cx.toFixed(1));
+      impact.setAttribute("cy", cy.toFixed(1));
       impact.setAttribute("r", "2.6");
+      impact.style.transformOrigin = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
       impact.classList.add("crack-impact");
-      svg.appendChild(impact);
+      group.appendChild(impact);
 
-      const rays = 6 + Math.floor(Math.random() * 3);
+      const rays = 6 + Math.floor(Math.random() * 4);
       const allPaths = [];
 
       for (let i = 0; i < rays; i++) {
-        const baseAngle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.48;
-        const segments = 3 + Math.floor(Math.random() * 2);
+        const baseAngle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.45;
+        const segments = 3 + Math.floor(Math.random() * 3);
+        const targetRayLen = maxReach * (0.58 + Math.random() * 0.48);
+        const segBase = targetRayLen / segments;
+
         let px = cx;
         let py = cy;
         let d = `M ${px.toFixed(1)} ${py.toFixed(1)}`;
 
         for (let s = 0; s < segments; s++) {
-          const stepLen = 14 + Math.random() * 20;
-          const jitterAngle = baseAngle + (Math.random() - 0.5) * 0.42;
+          const stepLen = segBase * (0.78 + Math.random() * 0.45);
+          const jitterAngle = baseAngle + (Math.random() - 0.5) * 0.36;
           const nx = px + Math.cos(jitterAngle) * stepLen;
           const ny = py + Math.sin(jitterAngle) * stepLen;
           d += ` L ${nx.toFixed(1)} ${ny.toFixed(1)}`;
 
-          if (s >= 1 && Math.random() > 0.42) {
-            const brAngle = jitterAngle + (Math.random() > 0.5 ? 0.65 : -0.65);
-            const brLen = 10 + Math.random() * 16;
+          if (s >= 1 && Math.random() > 0.38) {
+            const brAngle = jitterAngle + (Math.random() > 0.5 ? 0.62 : -0.62);
+            const brLen = segBase * (0.55 + Math.random() * 0.65);
             const bx = nx + Math.cos(brAngle) * brLen;
             const by = ny + Math.sin(brAngle) * brLen;
             const br = document.createElementNS(ns, "path");
             br.setAttribute("d", `M ${nx.toFixed(1)} ${ny.toFixed(1)} L ${bx.toFixed(1)} ${by.toFixed(1)}`);
-            br.setAttribute("stroke-width", "0.85");
-            br.setAttribute("opacity", "0.7");
-            svg.appendChild(br);
+            br.setAttribute("stroke-width", "0.8");
+            br.setAttribute("opacity", "0.72");
+            group.appendChild(br);
             allPaths.push(br);
           }
 
@@ -1316,12 +1783,10 @@
 
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", d);
-        path.setAttribute("stroke-width", (1.1 + Math.random() * 0.6).toFixed(2));
-        svg.appendChild(path);
+        path.setAttribute("stroke-width", (1.05 + Math.random() * 0.55).toFixed(2));
+        group.appendChild(path);
         allPaths.push(path);
       }
-
-      document.body.appendChild(svg);
 
       allPaths.forEach((p) => {
         const len = p.getTotalLength();
@@ -1337,26 +1802,26 @@
         });
       });
 
-      const joltHost = targetEl && targetEl.closest(".interactive-card, .glass-pill");
-      if (joltHost) {
-        joltHost.classList.remove("crack-jolt");
-        void joltHost.offsetWidth;
-        joltHost.classList.add("crack-jolt");
+      if (blockHost && !isKirbyRampage) {
+        blockHost.classList.remove("crack-jolt");
+        void blockHost.offsetWidth;
+        blockHost.classList.add("crack-jolt");
       }
 
       setTimeout(() => {
         svg.classList.add("healing");
         allPaths.forEach((p) => {
-          p.style.transition = "stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease";
+          p.style.transition = "stroke-dashoffset 0.95s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.95s ease";
           p.style.strokeDashoffset = p.dataset.len;
           p.style.opacity = "0";
         });
-        setTimeout(() => svg.remove(), 950);
-      }, 1900);
+        setTimeout(() => svg.remove(), 1000);
+      }, 2150);
     }
 
     document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#cad-dropzone")) return;
+      if (isKirbyRampage) return;
+      if (e.target.closest("#cad-dropzone") || e.target.closest(".brand")) return;
       const now = Date.now();
       if (now < cooldownUntil) return;
 
@@ -1368,8 +1833,8 @@
       const nearby = taps.filter((pt) => Math.hypot(pt.x - e.clientX, pt.y - e.clientY) <= RADIUS_PX);
       if (nearby.length >= THRESHOLD) {
         taps.length = 0;
-        cooldownUntil = now + 2900;
-        spawnCrack(e.clientX, e.clientY, e.target);
+        cooldownUntil = now + 3200;
+        spawnCrack(e.clientX, e.clientY, e.pageX, e.pageY, e.target);
       }
     });
   }
@@ -1574,7 +2039,7 @@
   });
 
   // -------------------------------------------------------
-  // One-Click Email Copy (Button + Direct Meta-Box Tap)
+  // One-Click Email Copy (Isolated Button + Direct Meta-Box Tap)
   // -------------------------------------------------------
   async function copyEmailFeedback(email, targetLabel, badgeEl) {
     const dict = i18n[currentLang];
@@ -1604,13 +2069,15 @@
   const metaCopyBadge = document.getElementById("meta-copy-badge");
 
   if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
+    copyBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       copyEmailFeedback(copyBtn.dataset.email, copyBtn.querySelector("span"), metaCopyBadge);
     });
   }
 
   if (metaCopyBox) {
-    metaCopyBox.addEventListener("click", () => {
+    metaCopyBox.addEventListener("click", (e) => {
+      e.stopPropagation();
       copyEmailFeedback(metaCopyBox.dataset.email, copyBtn ? copyBtn.querySelector("span") : null, metaCopyBadge);
     });
     metaCopyBox.addEventListener("keydown", (e) => {
@@ -1778,7 +2245,6 @@
 
     loadNamedModel("streamdeck");
 
-    // Silent drag-and-drop local .glb preview support
     function loadGlbFile(file) {
       if (!file || !gltfLoader) return;
       const url = URL.createObjectURL(file);
@@ -1887,7 +2353,6 @@
       } else {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
-        // Wait for smooth fade/scale-out before moving canvas back into card
         closeReparentTimer = setTimeout(() => {
           cardParent.insertBefore(viewerFrame, cardParent.firstChild);
           if (expandBtn) expandBtn.style.display = "";
@@ -1913,7 +2378,9 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (lightboxModal && lightboxModal.classList.contains("open")) {
+        if (isKirbyRampage && cancelKirbyRampageNow) {
+          cancelKirbyRampageNow();
+        } else if (lightboxModal && lightboxModal.classList.contains("open")) {
           closeLightbox();
         } else if (detailModal && detailModal.classList.contains("open")) {
           closeDetailModal();
@@ -1923,7 +2390,6 @@
       }
     });
 
-    // Smart GPU render loop: only runs when Projekte page or 3D modal is visible
     let cadRafId = null;
 
     function shouldRenderCad() {
@@ -1967,7 +2433,7 @@
   // Initialize everything
   applyTheme(currentTheme);
   applyLanguage(currentLang);
-  initCursorBacklight();
+  initCursorLightSystem();
   initSpinningKirby();
   initCadViewer();
   initGlassCrackEasterEgg();
@@ -1976,6 +2442,6 @@
   if (routes.includes(initialHash) && initialHash !== "home") {
     navigateTo(initialHash, false);
   } else {
-    requestAnimationFrame(() => updateIndicator(navButtons[0], false));
+    requestAnimationFrame(() => syncAllNavIndicators(false));
   }
 })();

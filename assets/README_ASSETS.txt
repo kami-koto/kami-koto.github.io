@@ -1,4 +1,4 @@
-ПАПКА ASSETS (V5)
+ПАПКА ASSETS (V6)
 
 Уже вшито и работает прямо сейчас:
 - streamdeck.glb                (3D-модель крепления Elgato Stream Deck MK.2 из Fusion 360)
