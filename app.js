@@ -45,7 +45,7 @@
       "hero.ctaContact": "Kontakt & Dossier",
       "home.card1Tag": "01 · PROJEKTE & 3D",
       "home.card1Title": "Praxisnahe Technik & 3D-CAD",
-      "home.card1Desc": "Interaktive 3D-Ansicht eigener Fusion-360-Teile, echte Afterburner VF-Kurven (3007 MHz @ 950 mV), GitHub-Debugging (DPI & OCR), 300-GB-Archiv und lokale LLMs.",
+      "home.card1Desc": "Interaktive 3D-Ansicht eigener Fusion-360-Teile, echte Afterburner VF-Kurven (3007 MHz @ 950 mV), flea-tooltip-fork (C++17 & OCR), 300-GB-Archiv und lokale LLMs.",
       "home.card2Tag": "02 · KOMPETENZEN",
       "home.card2Title": "System- & Tool-Stack",
       "home.card2Desc": "Workstation-Montage und Troubleshooting, Windows 11 Enterprise LTSC, Netzwerkgrundlagen, FDM-3D-Druck sowie strukturierte Datenhaltung.",
@@ -67,9 +67,9 @@
       "p1.tag": "3D-CAD · Prototyping · FDM-Druck",
       "p1.title": "Parametrische 3D-Konstruktion (Autodesk Fusion 360)",
       "p1.desc": "Funktionale Bauteile von Grund auf konstruiert (Monitor-Halterung für Elgato Stream Deck MK.2, 142×125×41 mm, sowie passgenaue Maus-Komponenten). Parametrische Historie, FDM-Toleranzen und Slicing für Bambu Lab.",
-      "p2.tag": "Open-Source Fork · Debugging & OCR",
-      "p2.title": "Flea-Tooltip - DPI-Skalierung & Mehrsprachigkeit",
-      "p2.desc": "Analyse und Bugfix eines bestehenden Overlay-Tools (Fork von sammereye/flea-tooltip). Korrektur der Koordinaten-Berechnung bei 150 % Windows-DPI sowie Erweiterung der OCR-Erkennung für RU/EN.",
+      "p2.tag": "Open-Source Fork · C++17 · PowerShell & OCR",
+      "p2.title": "flea-tooltip-fork (v1.4.0-fork.1)",
+      "p2.desc": "Eigenständiger Fork von sammereye/flea-tooltip: Fix des OCR-Start-Crashs, Entfernung der Kyrillisch-Filterung (rus+eng), PowerShell-Patcher mit Backup/Undo, SHA256-Release sowie experimenteller HiDPI-Patch.",
       "p3.tag": "Hardware · Telemetrie · Windows 11 LTSC",
       "p3.title": "PC-Systemtechnik, Undervolting & Stabilitätsanalyse",
       "p3.desc": "Eigenbau-Workstation (Ryzen 7 7800X3D, RTX 5080, 64 GB DDR5-6000 CL30). Manuelle VF-Kurve auf 3007 MHz bei 950 mV (~290 W statt ~400 W Stock), verifiziert mit 98.8 % Stabilität in 20 Loops 3DMark Steel Nomad und CapFrameX.",
@@ -157,6 +157,10 @@
       "contact.btnCopy": "E-Mail kopieren",
       "contact.copied": "Kopiert!",
       "contact.tapCopy": "Tippen zum Kopieren",
+      "contact.btnPrint": "PDF / Drucken",
+      "code.copy": "Skript kopieren",
+      "code.copied": "Kopiert!",
+      "detail.codeTitle": "AUTOMATION SCRIPT · mega_exporter.py",
       "pager.toSkills": "Weiter: Kompetenzen",
       "pager.toTimeline": "Weiter: Werdegang",
       "pager.toContact": "Weiter: Kontakt",
@@ -181,7 +185,7 @@
       "hero.ctaContact": "Contact & Dossier",
       "home.card1Tag": "01 · PROJECTS & 3D",
       "home.card1Title": "Applied Tech & 3D CAD",
-      "home.card1Desc": "Interactive 3D viewer for custom Fusion 360 parts, real Afterburner VF curves (3007 MHz @ 950 mV), GitHub debugging (DPI & OCR), 300 GB archive, and local LLMs.",
+      "home.card1Desc": "Interactive 3D viewer for custom Fusion 360 parts, real Afterburner VF curves (3007 MHz @ 950 mV), flea-tooltip-fork (C++17 & OCR), 300 GB archive, and local LLMs.",
       "home.card2Tag": "02 · SKILLS",
       "home.card2Title": "Systems & Tool Stack",
       "home.card2Desc": "Workstation assembly and diagnostics, Windows 11 Enterprise LTSC, networking basics, FDM 3D printing, and structured data management.",
@@ -203,9 +207,9 @@
       "p1.tag": "3D CAD · Prototyping · FDM Printing",
       "p1.title": "Parametric 3D CAD Design (Autodesk Fusion 360)",
       "p1.desc": "Functional parts designed from scratch (monitor mount for Elgato Stream Deck MK.2, 142×125×41 mm, and custom mouse components). Parametric history, FDM tolerances, and Bambu Lab slicing.",
-      "p2.tag": "Open-Source Fork · Debugging & OCR",
-      "p2.title": "Flea-Tooltip - DPI Scaling & Multilingual OCR",
-      "p2.desc": "Debugging and extending an existing overlay tool (fork of sammereye/flea-tooltip). Fixed screen-coordinate drift under 150% Windows DPI scaling and expanded OCR parsing for RU/EN.",
+      "p2.tag": "Open-Source Fork · C++17 · PowerShell & OCR",
+      "p2.title": "flea-tooltip-fork (v1.4.0-fork.1)",
+      "p2.desc": "Independent fork of sammereye/flea-tooltip: fixed OCR helper startup crash, removed Cyrillic stripping and Latin-only whitelist (rus+eng), PowerShell patcher with backup/undo, SHA256 release, and experimental HiDPI patch.",
       "p3.tag": "Hardware · Telemetry · Windows 11 LTSC",
       "p3.title": "PC Hardware, Undervolting & Stability Analysis",
       "p3.desc": "Custom workstation (Ryzen 7 7800X3D, RTX 5080, 64 GB DDR5-6000 CL30). Custom VF curve at 3007 MHz @ 950 mV (~290 W vs ~400 W stock), validated at 98.8% stability across 20 loops of 3DMark Steel Nomad and CapFrameX.",
@@ -293,6 +297,10 @@
       "contact.btnCopy": "Copy Email",
       "contact.copied": "Copied!",
       "contact.tapCopy": "Click to copy",
+      "contact.btnPrint": "Print / PDF",
+      "code.copy": "Copy Script",
+      "code.copied": "Copied!",
+      "detail.codeTitle": "AUTOMATION SCRIPT · mega_exporter.py",
       "pager.toSkills": "Next: Skills",
       "pager.toTimeline": "Next: Background",
       "pager.toContact": "Next: Contact",
@@ -317,7 +325,7 @@
       "hero.ctaContact": "Контакт і документи",
       "home.card1Tag": "01 · ПРОЄКТИ ТА 3D",
       "home.card1Title": "Практичні проєкти та 3D-CAD",
-      "home.card1Desc": "Інтерактивний 3D-перегляд власних деталей із Fusion 360, реальні криві Afterburner (3007 MHz @ 950 mV), дебаггінг на GitHub (DPI та OCR), 300-ГБ архів і локальні LLM.",
+      "home.card1Desc": "Інтерактивний 3D-перегляд власних деталей із Fusion 360, реальні криві Afterburner (3007 MHz @ 950 mV), flea-tooltip-fork (C++17 та OCR), 300-ГБ архів і локальні LLM.",
       "home.card2Tag": "02 · НАВИЧКИ",
       "home.card2Title": "Стек систем та інструментів",
       "home.card2Desc": "Збірка та діагностика робочих станцій, Windows 11 Enterprise LTSC, основи мереж, FDM 3D-друк і систематизація баз даних.",
@@ -339,9 +347,9 @@
       "p1.tag": "3D-CAD · Прототипування · FDM-друк",
       "p1.title": "Параметричне 3D-моделювання (Autodesk Fusion 360)",
       "p1.desc": "Функціональні деталі спроєктовані з нуля (кріплення на монітор для Elgato Stream Deck MK.2, 142×125×41 мм, та елементи миші). Параметрична історія, допуски під FDM і слайсинг для Bambu Lab.",
-      "p2.tag": "Open-Source форк · Дебаггінг і OCR",
-      "p2.title": "Flea-Tooltip - Масштабування DPI та мультимовний OCR",
-      "p2.desc": "Аналіз і виправлення багів готового оверлей-інструменту (форк sammereye/flea-tooltip). Виправлення розрахунку координат при 150% Windows DPI та розширення розпізнавання тексту (OCR) для RU/EN.",
+      "p2.tag": "Open-Source форк · C++17 · PowerShell і OCR",
+      "p2.title": "flea-tooltip-fork (v1.4.0-fork.1)",
+      "p2.desc": "Самостійний форк sammereye/flea-tooltip: фікс крашу OCR-хелпера на старті, зняття фільтра кирилиці (rus+eng), PowerShell-патчер із бекапом/Undo, SHA256-реліз та експериментальний HiDPI-патч.",
       "p3.tag": "Залізо · Телеметрія · Windows 11 LTSC",
       "p3.title": "ПК-системотехніка, андервольтинг та аналіз стабільності",
       "p3.desc": "Кастомна робоча станція (Ryzen 7 7800X3D, RTX 5080, 64 ГБ DDR5-6000 CL30). Ручна VF-крива 3007 MHz @ 950 mV (~290 Вт замість ~400 Вт у стоці), перевірено з 98.8% стабільності у 20 прогонах 3DMark Steel Nomad та CapFrameX.",
@@ -429,6 +437,10 @@
       "contact.btnCopy": "Копіювати E-Mail",
       "contact.copied": "Скопійовано!",
       "contact.tapCopy": "Натисни, щоб скопіювати",
+      "contact.btnPrint": "Друк / PDF",
+      "code.copy": "Копіювати скрипт",
+      "code.copied": "Скопійовано!",
+      "detail.codeTitle": "СКРИПТ АВТОМАТИЗАЦІЇ · mega_exporter.py",
       "pager.toSkills": "Далі: Навички",
       "pager.toTimeline": "Далі: Досвід",
       "pager.toContact": "Далі: Контакт",
@@ -437,6 +449,8 @@
       "footer.right": "Системна техніка · 3D-CAD · Дані"
     }
   };
+
+    const MEGA_EXPORTER_CODE = "import os\nimport re\n\n# Source vault path and desktop export target\nBASE_DIR = r\"G:\\Drive\\MY\\Soft\\Obsidian\\Kami-koto\\Data's\"\nEXPORT_DIR = os.path.join(os.path.join(os.environ['USERPROFILE']), 'Desktop')\nDATABASES = [\"_MDatabase\", \"_RDatabase\", \"_ADatabase\", \"_BDatabase\", \"_GDatabase\"]\n\n# Tier sorting priority\nTIER_WEIGHTS = {\n    \"LEGEND's\": 0, \"S\": 1, \"A\": 2, \"B\": 3, \"C\": 4, \"D\": 5, \"E\": 6, \"VR\": 7, \"IDK\": 8\n}\n\ndef export_db(db_name):\n    path = os.path.join(BASE_DIR, db_name)\n    if not os.path.exists(path):\n        return\n\n    items = []\n    for f_name in os.listdir(path):\n        if f_name.endswith(\".md\"):\n            with open(os.path.join(path, f_name), 'r', encoding='utf-8') as f:\n                c = f.read()\n                # Extract YAML frontmatter fields\n                t = re.search(r\"^tier:\\s*(.*)\", c, re.MULTILINE)\n                idx = re.search(r\"^index:\\s*([\\d\\.]+)\", c, re.MULTILINE)\n                if t and idx:\n                    items.append({\n                        \"name\": f_name[:-3],\n                        \"tier\": t.group(1).strip(),\n                        \"index\": float(idx.group(1).strip()),\n                        \"w\": TIER_WEIGHTS.get(t.group(1).strip(), 9)\n                    })\n\n    # Sort by tier weight, then numeric index\n    items.sort(key=lambda x: (x[\"w\"], x[\"index\"]))\n\n    # Export clean numbered list to Desktop\n    output_path = os.path.join(EXPORT_DIR, f\"List{db_name}.txt\")\n    with open(output_path, 'w', encoding='utf-8') as f:\n        for i, item in enumerate(items, 1):\n            f.write(f\"{i}. [{item['tier']}] {item['name']}\\n\")\n\nfor db in DATABASES:\n    export_db(db)";
 
   const projectDetails = {
     cad: {
@@ -580,129 +594,159 @@
     },
     github: {
       de: {
-        eyebrow: "CASE STUDY 03 · OPEN-SOURCE DEBUGGING",
-        title: "Flea-Tooltip Fork - 150 % Windows-DPI & OCR-Kalibrierung",
-        lead: "Fehlersuche und Weiterentwicklung eines bestehenden Open-Source-Overlay-Tools (Upstream: sammereye/flea-tooltip).",
+        eyebrow: "CASE STUDY 03 · OPEN-SOURCE FORK (v1.4.0-fork.1)",
+        title: "flea-tooltip-fork - C++17 OCR-Fix & PowerShell-Patch-Pipeline",
+        lead: "Wartbarer Open-Source-Fork von sammereye/flea-tooltip: Analyse, Reparatur des kaputten Stock-Builds, RU/EN-Unterstützung und reproduzierbarer Release-Workflow.",
         kpis: [
-          { label: "DPI-SKALIERUNG", value: "150 % (1.5× Fix)" },
-          { label: "OCR-SPRACHEN", value: "EN + RU Toggle" },
-          { label: "REPOSITORY", value: "github.com/kami-koto" }
+          { label: "RELEASE", value: "v1.4.0-fork.1 (MIT)" },
+          { label: "OCR-ENGINE", value: "C++17 / Tesseract (rus+eng)" },
+          { label: "STACK", value: "TS 65% · C++ 21% · PS 14%" }
         ],
-        secGoalTitle: "Problem im Original-Repository",
-        goal: "Auf hochauflösenden Monitoren mit 150 % Windows-Skalierung verschob sich der OCR-Erfassungsbereich gegenüber den logischen Mauskoordinaten, wodurch die Texterkennung fehlschlug. Zudem fehlte ein sauberer Umschalter für mehrsprachige (kyrillische/englische) Benutzeroberflächen.",
-        secImplTitle: "Technische Umsetzung",
+        secGoalTitle: "Ausgangslage & Probleme im Stock-Build",
+        goal: "Der Original-Build startete nicht zuverlässig (Crash des OCR-Helpers beim Start) und konnte keine kyrillischen Item-Namen erkennen, da Kyrillisch vor dem Lookup gestrippt wurde und Tesseract auf eine reine Latin-Whitelist begrenzt war.",
+        secImplTitle: "Technische Umsetzung & Bekannte Grenzen",
         steps: [
-          "Analyse der Bildschirmkoordinaten-Berechnung zwischen logischen Fensterkoordinaten und physischer Pixel-Erfassung bei 150 % DPI-Skalierung.",
-          "Korrektur der Capture-Bounding-Box unter Berücksichtigung des effektiven Skalierungsfaktors.",
-          "Erweiterung der OCR-Pipeline um wählbare Sprachprofile (EN / RU) sowie robustere Erkennung von Währungssymbolen und Zeichenketten.",
-          "Saubere Versionierung und technische Dokumentation (README) für den öffentlichen Fork auf GitHub."
+          "C++17 OCR-Helper (patches/ocr_cpp.cpp + sauberer .patch-Diff gegen Upstream) neu gebaut mit Visual Studio Build Tools & vcpkg (tesseract + nlohmann-json): Start-Crash behoben, Kyrillisch-Stripping und Latin-only Whitelist entfernt.",
+          "Duale OCR-Erkennung (rus+eng) mit Preisabfrage über json.tarkov.dev für russische und englische Clients; optionaler Sprach-Override über resources\\ocr\\ocr_lang.txt.",
+          "PowerShell-Automatisierung: flea-install.ps1 wendet exakte Single-Match-Patches auf die kompilierte index.js an (mit app.asar.bak Backup und -Undo); flea-make-package.ps1 erstellt das fertige Windows-x64-ZIP samt veröffentlichtem SHA256-Hash und Diagnosemodus via debug.flag.",
+          "Transparent dokumentierte Grenzen: verifiziert auf Windows 11 (RU-Client, 3440×1440 bei 100 % Skalierung); eine HiDPI-Skalierung (z. B. 150 %) liegt als ungetesteter Entwurf im Ordner experimental/hidpi."
         ],
-        stack: ["Git / GitHub", "Debugging", "Windows DPI Scaling", "OCR Pipeline", "Technical Documentation"],
-        action: { type: "link", url: "https://github.com/kami-koto", label: "GitHub Profil öffnen ↗" }
+        stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
+        gallery: [
+          { src: "assets/shot-github.png", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.png", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
+        ],
+        action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Repository öffnen ↗" },
+        secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Release v1.4.0-fork.1 ↗" }
       },
       en: {
-        eyebrow: "CASE STUDY 03 · OPEN-SOURCE DEBUGGING",
-        title: "Flea-Tooltip Fork - 150% Windows DPI & OCR Calibration",
-        lead: "Root-cause debugging and extension of an existing open-source overlay utility (upstream: sammereye/flea-tooltip).",
+        eyebrow: "CASE STUDY 03 · OPEN-SOURCE FORK (v1.4.0-fork.1)",
+        title: "flea-tooltip-fork - C++17 OCR Fix & PowerShell Patch Pipeline",
+        lead: "Maintainable open-source fork of sammereye/flea-tooltip: root-cause repair of a broken stock build, RU/EN OCR support, and reproducible release packaging.",
         kpis: [
-          { label: "DPI SCALING", value: "150% (1.5× Fix)" },
-          { label: "OCR PROFILES", value: "EN + RU Toggle" },
-          { label: "REPOSITORY", value: "github.com/kami-koto" }
+          { label: "RELEASE", value: "v1.4.0-fork.1 (MIT)" },
+          { label: "OCR ENGINE", value: "C++17 / Tesseract (rus+eng)" },
+          { label: "STACK", value: "TS 65% · C++ 21% · PS 14%" }
         ],
-        secGoalTitle: "Issue in Upstream Repository",
-        goal: "On HiDPI displays running 150% Windows scaling, the OCR screen-capture rectangle drifted away from logical cursor coordinates, breaking recognition. Additionally, there was no clean switch between English and Cyrillic UI profiles.",
-        secImplTitle: "Technical Execution",
+        secGoalTitle: "Upstream Issues & Root Causes",
+        goal: "The stock build crashed on startup inside the native OCR helper and failed on Cyrillic game clients because Cyrillic text was stripped prior to price lookup and Tesseract enforced a Latin-only character whitelist.",
+        secImplTitle: "Technical Execution & Known Limits",
         steps: [
-          "Traced the coordinate mismatch between logical cursor coordinates and physical screen capture regions under 150% Windows DPI scaling.",
-          "Corrected capture bounding-box scaling logic to align accurately across DPI ratios.",
-          "Extended the OCR pipeline with selectable language handling (EN / RU) and improved parsing of localized symbols and strings.",
-          "Organized commits and technical README documentation for the public GitHub fork."
+          "Patched and rebuilt the C++17 OCR helper (patches/ocr_cpp.cpp + clean upstream diff) via Visual Studio Build Tools and vcpkg (tesseract + nlohmann-json), fixing the startup crash and removing Cyrillic stripping and the Latin-only whitelist.",
+          "Enabled combined rus+eng Tesseract OCR with json.tarkov.dev price lookups for both Russian and English item names, plus optional single-language override via resources\\ocr\\ocr_lang.txt.",
+          "Built PowerShell tooling: flea-install.ps1 applies verified single-match replacements to index.js with app.asar.bak backup and -Undo rollback; flea-make-package.ps1 packages the Windows x64 release zip with published SHA256 and debug.flag logging.",
+          "Explicitly documented limits: verified on Windows 11 (RU client, 3440×1440 at 100% scaling); HiDPI scaling (e.g. 150%) is isolated in experimental/hidpi and marked untested in-game."
         ],
-        stack: ["Git / GitHub", "Debugging", "Windows DPI Scaling", "OCR Pipeline", "Technical Documentation"],
-        action: { type: "link", url: "https://github.com/kami-koto", label: "Open GitHub Profile ↗" }
+        stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
+        gallery: [
+          { src: "assets/shot-github.png", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.png", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
+        ],
+        action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Open Repository ↗" },
+        secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Release v1.4.0-fork.1 ↗" }
       },
       uk: {
-        eyebrow: "КЕЙС 03 · OPEN-SOURCE ДЕБАГГІНГ",
-        title: "Форк Flea-Tooltip - 150% Windows DPI та калібрування OCR",
-        lead: "Пошук причин збоїв і доопрацювання готового open-source оверлей-інструменту (оригінал: sammereye/flea-tooltip).",
+        eyebrow: "КЕЙС 03 · OPEN-SOURCE ФОРК (v1.4.0-fork.1)",
+        title: "flea-tooltip-fork - C++17 OCR-фікс та PowerShell-патчер",
+        lead: "Самостійний open-source форк sammereye/flea-tooltip: ремонт неробочого стокового білда, підтримка RU/EN клієнтів і відтворюваний релізний пайплайн.",
         kpis: [
-          { label: "МАСШТАБ DPI", value: "150% (фікс 1.5×)" },
-          { label: "МОВИ OCR", value: "EN + RU перемикач" },
-          { label: "РЕПОЗИТОРІЙ", value: "github.com/kami-koto" }
+          { label: "РЕЛІЗ", value: "v1.4.0-fork.1 (MIT)" },
+          { label: "OCR-РУШІЙ", value: "C++17 / Tesseract (rus+eng)" },
+          { label: "СТЕК", value: "TS 65% · C++ 21% · PS 14%" }
         ],
-        secGoalTitle: "Проблема в оригінальному репозиторії",
-        goal: "На моніторах із масштабуванням Windows 150% область захоплення OCR з'їжджала відносно логічних координат курсора, через що розпізнавання не спрацьовувало. Крім того, не було перемикача між англійською та кириличною локалізацією.",
-        secImplTitle: "Технічна реалізація",
+        secGoalTitle: "Проблеми в оригінальному білді",
+        goal: "Стокова збірка падала на старті в нативному OCR-хелпері й не працювала з кирилицею, оскільки кириличні символи вирізалися до пошуку цін, а Tesseract був обмежений Latin-only вайтлистом.",
+        secImplTitle: "Технічна реалізація та відомі обмеження",
         steps: [
-          "Розбір розбіжності між логічними координатами вікна та фізичними пікселями екрана при 150% DPI scaling у Windows.",
-          "Виправлення розрахунку координат області захоплення (bounding box) з урахуванням реального коефіцієнта масштабування.",
-          "Розширення OCR-пайплайну підтримкою перемикання мов (EN / RU) та коректного парсингу символів.",
-          "Оформлення коммітів і технічного README для публічного форку на GitHub."
+          "Виправлено та перезібрано C++17 OCR-хелпер (patches/ocr_cpp.cpp + чистий .patch-диф проти апстріму) через Visual Studio Build Tools і vcpkg (tesseract + nlohmann-json): усунуто краш на старті, знято фільтр кирилиці та Latin-only вайтлист.",
+          "Реалізовано подвійний OCR (rus+eng) із підтягуванням цін із json.tarkov.dev для обох мов клієнта та можливістю примусового вибору мови через resources\\ocr\\ocr_lang.txt.",
+          "Автоматизація на PowerShell: flea-install.ps1 застосовує точні одноразові заміни до index.js із бекапом app.asar.bak і відкатом -Undo; flea-make-package.ps1 збирає релізний архів Windows x64 із публікацією SHA256 та діагностикою через debug.flag.",
+          "Чесно задокументовані межі: перевірено на Windows 11 (RU-клієнт, 3440×1440 при 100% масштабі); патч під 150% HiDPI винесено в experimental/hidpi як неперевірений у грі."
         ],
-        stack: ["Git / GitHub", "Debugging", "Windows DPI Scaling", "OCR Pipeline", "Technical Documentation"],
-        action: { type: "link", url: "https://github.com/kami-koto", label: "Відкрити GitHub профіль ↗" }
+        stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
+        gallery: [
+          { src: "assets/shot-github.png", caption: "Репозиторій GitHub · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.png", caption: "Реліз v1.4.0-fork.1 · Assets та SHA256" }
+        ],
+        action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Відкрити репозиторій ↗" },
+        secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Реліз v1.4.0-fork.1 ↗" }
       }
     },
     data: {
       de: {
         eyebrow: "CASE STUDY 04 · DATENBANKEN & ARCHIV-AUTOMATION",
         title: "Strukturierte Obsidian-Datenbanken & 300-GB-Audio-Pipeline",
-        lead: "Konsistente Datenhaltung über hunderte Markdown-Datensätze, Python-Export-Scripting und verlustfreie Archiv-Verifizierung.",
+        lead: "Konsistente Datenhaltung über hunderte Markdown-Datensätze (295+ Einträge allein in Games), Python-Export-Scripting und verlustfreie Archiv-Verifizierung.",
         kpis: [
-          { label: "OBSIDIAN VAULT", value: "5 Datenbanken" },
+          { label: "OBSIDIAN VAULT", value: "5 DBs (295+ Games)" },
           { label: "AUDIO-ARCHIV", value: "9'157 FLAC (~300 GB)" },
-          { label: "AUTOMATION", value: "Python & Batch" }
+          { label: "AUTOMATION", value: "mega_exporter.py" }
         ],
         secGoalTitle: "Ausgangslage & Ziel",
         goal: "Aufbau wartbarer, plattformunabhängiger Datenstrukturen ohne Vendor-Lock-in sowie reproduzierbare Qualitätsprüfung und Synchronisation grosser lokaler Medienbestände auf begrenzte Mobilgeräte (128 GB).",
         secImplTitle: "Technische Umsetzung",
         steps: [
           "Entwurf von 5 strukturierten Obsidian-Datenbanken (_GDatabase, _MDatabase, _RDatabase, _ADatabase, _BDatabase) mit strikten YAML-Frontmatter-Schemas, Dataview-Tabellen und eigenen CSS-Snippets.",
-          "Python-Automatisierung (mega_exporter.py), direkt als Ein-Klick-Aktion über das Obsidian-Plugin «Shell Commands» eingebunden.",
+          "Python-Automatisierung (mega_exporter.py), direkt als Ein-Klick-Aktion über das Obsidian-Plugin «Shell Commands» eingebunden - parst YAML-Tiers/Indizes und exportiert sortierte Listen direkt auf den Desktop.",
           "Kuratierung eines ~300 GB grossen Lossless-FLAC-Archivs (9'157 Tracks / 350+ Alben): manuelle Spektralprüfung auf echte Lossless-Qualität, einheitliche Nummerierung und VGMdb-Tagging via foobar2000 & Mp3tag.",
           "Automatisierte Batch-Konvertierung (FLAC -> Opus) als leichtgewichtiger Spiegel auf Google Drive (5 TB) zur Offline-Synchronisation aufs Smartphone."
         ],
-        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"]
+        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
+        gallery: [
+          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · Games Database (295 Einträge, Custom CSS)" }
+        ],
+        codeFile: "mega_exporter.py",
+        codeSnippet: MEGA_EXPORTER_CODE
       },
       en: {
         eyebrow: "CASE STUDY 04 · DATABASES & ARCHIVE AUTOMATION",
         title: "Structured Obsidian Databases & 300 GB Audio Pipeline",
-        lead: "Strict metadata governance across hundreds of Markdown records, Python export scripting, and verified lossless archive mirroring.",
+        lead: "Strict metadata governance across hundreds of Markdown records (295+ entries in Games alone), Python export scripting, and verified lossless archive mirroring.",
         kpis: [
-          { label: "OBSIDIAN VAULT", value: "5 Databases" },
+          { label: "OBSIDIAN VAULT", value: "5 DBs (295+ Games)" },
           { label: "AUDIO ARCHIVE", value: "9,157 FLAC (~300 GB)" },
-          { label: "AUTOMATION", value: "Python & Batch" }
+          { label: "AUTOMATION", value: "mega_exporter.py" }
         ],
         secGoalTitle: "Context & Goal",
         goal: "Build maintainable, vendor-independent data structures alongside reproducible integrity verification and mobile storage mirroring for large digital media collections.",
         secImplTitle: "Technical Execution",
         steps: [
           "Designed 5 structured Obsidian databases (_GDatabase, _MDatabase, _RDatabase, _ADatabase, _BDatabase) enforcing strict YAML frontmatter schemas, Dataview queries, and custom CSS snippets.",
-          "Integrated Python export automation (mega_exporter.py) triggered directly inside Obsidian via the Shell Commands plugin.",
+          "Integrated Python export automation (mega_exporter.py) triggered directly inside Obsidian via the Shell Commands plugin - parses YAML tiers/indices and outputs sorted flat lists to Desktop.",
           "Curated a ~300 GB lossless FLAC archive (9,157 tracks / 350+ albums) with spectral integrity verification, standardized track numbering, and VGMdb tagging in foobar2000 & Mp3tag.",
           "Built a batch transcoding mirror (FLAC -> Opus) synced via Google Drive (5 TB) to keep a full offline mobile library within 128 GB device limits."
         ],
-        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"]
+        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
+        gallery: [
+          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · Games Database (295 Entries, Custom CSS)" }
+        ],
+        codeFile: "mega_exporter.py",
+        codeSnippet: MEGA_EXPORTER_CODE
       },
       uk: {
         eyebrow: "КЕЙС 04 · БАЗИ ДАНИХ ТА АВТОМАТИЗАЦІЯ АРХІВУ",
         title: "Структуровані бази Obsidian та аудіо-пайплайн на 300 ГБ",
-        lead: "Жорсткі стандарти метаданих для сотень Markdown-записів, Python-автоматизація експорту та перевірений lossless-архів.",
+        lead: "Жорсткі стандарти метаданих для сотень Markdown-записів (295+ позицій лише в Games), Python-автоматизація експорту та перевірений lossless-архів.",
         kpis: [
-          { label: "OBSIDIAN VAULT", value: "5 баз даних" },
+          { label: "OBSIDIAN VAULT", value: "5 баз (295+ ігор)" },
           { label: "АУДІО-АРХІВ", value: "9'157 FLAC (~300 ГБ)" },
-          { label: "АВТОМАТИЗАЦІЯ", value: "Python і Batch" }
+          { label: "АВТОМАТИЗАЦІЯ", value: "mega_exporter.py" }
         ],
         secGoalTitle: "Задача та мета",
         goal: "Створити довговічні структури даних без прив'язки до закритих сервісів, а також налагодити перевірку якості та синхронізацію великого медіаархіву на смартфон із обмеженою пам'яттю (128 ГБ).",
         secImplTitle: "Технічна реалізація",
         steps: [
           "Побудова 5 структурованих баз в Obsidian (_GDatabase, _MDatabase, _RDatabase, _ADatabase, _BDatabase) зі строгими YAML-схемами, динамічними таблицями Dataview та власними CSS-сніпетами.",
-          "Python-скрипт автоматизації (mega_exporter.py), винесений окремою кнопкою в інтерфейс Obsidian через плагін Shell Commands.",
+          "Python-скрипт автоматизації (mega_exporter.py), винесений окремою кнопкою в інтерфейс Obsidian через плагін Shell Commands - парсить YAML-тири/індекси та експортує відсортовані списки на Робочий стіл.",
           "Систематизація ~300 ГБ lossless FLAC-архіву (9'157 треків / 350+ альбомів): перевірка спектрограм на реальний lossless, єдиний стандарт нумерації та тегування по базі VGMdb у foobar2000 і Mp3tag.",
           "Пакетна конвертація дзеркала (FLAC -> Opus) із синхронізацією через Google Drive (5 ТБ) для офлайн-бібліотеки на телефоні."
         ],
-        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"]
+        stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
+        gallery: [
+          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · База Games (295 записів, кастомний CSS)" }
+        ],
+        codeFile: "mega_exporter.py",
+        codeSnippet: MEGA_EXPORTER_CODE
       }
     },
     ai: {
@@ -1850,18 +1894,32 @@
   const lightboxCaption = document.getElementById("lightbox-caption");
   const closeLightboxBtn = document.getElementById("btn-close-lightbox");
 
+  function syncModalBodyLock() {
+    const anyOpen = Boolean(document.querySelector(".modal-backdrop.open"));
+    document.body.classList.toggle("modal-open", anyOpen);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function openLightbox(src, caption) {
     if (!lightboxModal || !lightboxImg) return;
     lightboxImg.src = src;
     if (lightboxCaption) lightboxCaption.textContent = caption || "SCREENSHOT";
     lightboxModal.classList.add("open");
     lightboxModal.setAttribute("aria-hidden", "false");
+    syncModalBodyLock();
   }
 
   function closeLightbox() {
     if (!lightboxModal) return;
     lightboxModal.classList.remove("open");
     lightboxModal.setAttribute("aria-hidden", "true");
+    syncModalBodyLock();
   }
 
   if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
@@ -1898,6 +1956,56 @@
     });
   }
 
+  // GitHub Fork Card Switcher & Lightbox
+  const ghPreviewImg = document.getElementById("gh-preview-img");
+  const ghTabs = Array.from(document.querySelectorAll(".gh-tab"));
+  const zoomGhBtn = document.getElementById("btn-zoom-gh");
+
+  ghTabs.forEach((tab) => {
+    tab.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ghTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      if (ghPreviewImg) {
+        ghPreviewImg.src = tab.dataset.ghSrc;
+      }
+    });
+  });
+
+  function openGhLightbox() {
+    if (!ghPreviewImg) return;
+    const activeTab = document.querySelector(".gh-tab.active");
+    openLightbox(ghPreviewImg.src, activeTab ? activeTab.dataset.ghCap : "kami-koto/flea-tooltip-fork");
+  }
+
+  if (zoomGhBtn) {
+    zoomGhBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openGhLightbox();
+    });
+  }
+  if (ghPreviewImg) {
+    ghPreviewImg.addEventListener("click", openGhLightbox);
+  }
+
+  // Obsidian Card Lightbox
+  const obsPreviewImg = document.getElementById("obs-preview-img");
+  const zoomObsBtn = document.getElementById("btn-zoom-obs");
+
+  function openObsLightbox() {
+    if (!obsPreviewImg) return;
+    openLightbox(obsPreviewImg.src, "Obsidian Dataview · Games Database (295 Entries)");
+  }
+
+  if (zoomObsBtn) {
+    zoomObsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openObsLightbox();
+    });
+  }
+  if (obsPreviewImg) {
+    obsPreviewImg.addEventListener("click", openObsLightbox);
+  }
+
   // -------------------------------------------------------
   // Technical Case-Study Detail Modal (for ALL 5 Projects)
   // -------------------------------------------------------
@@ -1910,6 +2018,7 @@
     if (!detailModal) return;
     detailModal.classList.remove("open");
     detailModal.setAttribute("aria-hidden", "true");
+    syncModalBodyLock();
   }
 
   function openProjectDetail(projectKey) {
@@ -1944,20 +2053,34 @@
         </div>`;
     }
 
-    let actionHtml = "";
+    const dict = i18n[currentLang];
+    let codeHtml = "";
+    if (entry.codeSnippet) {
+      codeHtml = `
+        <div class="detail-section">
+          <h4>${dict["detail.codeTitle"]}</h4>
+          <div class="detail-code-wrap">
+            <div class="detail-code-head">
+              <span class="detail-code-file">${escapeHtml(entry.codeFile || "script.py")}</span>
+              <button type="button" class="detail-code-copy" id="detail-copy-code">${dict["code.copy"]}</button>
+            </div>
+            <pre class="detail-code-pre"><code>${escapeHtml(entry.codeSnippet)}</code></pre>
+          </div>
+        </div>`;
+    }
+
+    let actionBtns = "";
     if (entry.action) {
       if (entry.action.type === "link") {
-        actionHtml = `
-          <div class="detail-actions">
-            <a class="btn btn-primary btn-md" href="${entry.action.url}" target="_blank" rel="noopener noreferrer">${entry.action.label}</a>
-          </div>`;
+        actionBtns += `<a class="btn btn-primary btn-md" href="${entry.action.url}" target="_blank" rel="noopener noreferrer">${entry.action.label}</a>`;
       } else if (entry.action.type === "open3d") {
-        actionHtml = `
-          <div class="detail-actions">
-            <button type="button" class="btn btn-primary btn-md" id="detail-launch-3d">${entry.action.label}</button>
-          </div>`;
+        actionBtns += `<button type="button" class="btn btn-primary btn-md" id="detail-launch-3d">${entry.action.label}</button>`;
       }
     }
+    if (entry.secondaryAction && entry.secondaryAction.type === "link") {
+      actionBtns += `<a class="btn btn-secondary btn-md glass-btn" href="${entry.secondaryAction.url}" target="_blank" rel="noopener noreferrer">${entry.secondaryAction.label}</a>`;
+    }
+    const actionHtml = actionBtns ? `<div class="detail-actions">${actionBtns}</div>` : "";
 
     detailBody.innerHTML = `
       <div>
@@ -1974,6 +2097,7 @@
         <ul class="detail-list">${stepsHtml}</ul>
       </div>
       ${galleryHtml}
+      ${codeHtml}
       <div class="detail-section">
         <h4>TOOLS &amp; STACK</h4>
         <div class="pill-row">${stackHtml}</div>
@@ -1987,6 +2111,19 @@
       });
     });
 
+    const copyCodeBtn = detailBody.querySelector("#detail-copy-code");
+    if (copyCodeBtn && entry.codeSnippet) {
+      copyCodeBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(entry.codeSnippet);
+          copyCodeBtn.textContent = i18n[currentLang]["code.copied"];
+          setTimeout(() => {
+            copyCodeBtn.textContent = i18n[currentLang]["code.copy"];
+          }, 1800);
+        } catch {}
+      });
+    }
+
     const launch3dBtn = detailBody.querySelector("#detail-launch-3d");
     if (launch3dBtn) {
       launch3dBtn.addEventListener("click", () => {
@@ -1997,6 +2134,7 @@
 
     detailModal.classList.add("open");
     detailModal.setAttribute("aria-hidden", "false");
+    syncModalBodyLock();
   }
 
   document.querySelectorAll("[data-project-detail]").forEach((btn) => {
@@ -2088,6 +2226,14 @@
     });
   }
 
+  const printPdfBtn = document.getElementById("btn-print-pdf");
+  if (printPdfBtn) {
+    printPdfBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.print();
+    });
+  }
+
   // -------------------------------------------------------
   // Interactive 3D CAD Viewer (Real Models + Direct Download + Smart GPU Pause)
   // -------------------------------------------------------
@@ -2102,6 +2248,7 @@
     const wireframeBtn = document.getElementById("btn-wireframe");
     const resetBtn = document.getElementById("btn-reset-cam");
     const downloadBtn = document.getElementById("btn-download-glb");
+    const dimsChip = document.getElementById("viewer-dims");
     const modelTabs = Array.from(document.querySelectorAll(".model-tab"));
 
     if (!canvas || !viewerFrame || typeof THREE === "undefined") return;
@@ -2155,8 +2302,16 @@
     const gltfLoader = typeof THREE.GLTFLoader !== "undefined" ? new THREE.GLTFLoader() : null;
 
     const modelMeta = {
-      streamdeck: { url: "assets/streamdeck.glb", fileName: "StreamDeck_Mk2.glb" },
-      maus: { url: "assets/maus.glb", fileName: "Maus_0.4.glb" }
+      streamdeck: {
+        url: "assets/streamdeck.glb",
+        fileName: "StreamDeck_Mk2.glb",
+        dims: "142 × 125 × 41 mm · 17'706 tris"
+      },
+      maus: {
+        url: "assets/maus.glb",
+        fileName: "Maus_0.4.glb",
+        dims: "27.1 × 26.8 × 24.3 mm · 1'598 tris"
+      }
     };
 
     function createThemeMaterial(theme) {
@@ -2212,6 +2367,9 @@
         downloadBtn.href = meta.url;
         downloadBtn.setAttribute("download", meta.fileName);
       }
+      if (dimsChip) {
+        dimsChip.textContent = meta.dims;
+      }
 
       if (modelCache[key]) {
         mountObject(modelCache[key]);
@@ -2250,6 +2408,7 @@
       const url = URL.createObjectURL(file);
       gltfLoader.load(url, (gltf) => {
         modelTabs.forEach((t) => t.classList.remove("active"));
+        if (dimsChip) dimsChip.textContent = file.name;
         mountObject(gltf.scene);
         URL.revokeObjectURL(url);
       });
@@ -2280,16 +2439,46 @@
     let prevX = 0;
     let prevY = 0;
     let autoRotate = true;
+    const activePointers = new Map();
+    let prevPinchDist = 0;
+
+    function clampCameraZoom() {
+      const len = camera.position.length();
+      if (len < 2.1) camera.position.setLength(2.1);
+      if (len > 8.8) camera.position.setLength(8.8);
+    }
 
     viewerFrame.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".viewer-hud-bottom") || e.target.closest(".viewer-hud-top")) return;
-      isDragging = true;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       autoRotate = false;
-      prevX = e.clientX;
-      prevY = e.clientY;
+      if (activePointers.size === 1) {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      } else if (activePointers.size === 2) {
+        isDragging = false;
+        const pts = Array.from(activePointers.values());
+        prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
     });
 
     window.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (prevPinchDist > 0 && dist > 0) {
+          const factor = prevPinchDist / dist;
+          camera.position.multiplyScalar(Math.max(0.88, Math.min(1.12, factor)));
+          clampCameraZoom();
+        }
+        prevPinchDist = dist;
+        return;
+      }
+
       if (!isDragging) return;
       const dx = e.clientX - prevX;
       const dy = e.clientY - prevY;
@@ -2299,9 +2488,23 @@
       rootGroup.rotation.x = Math.max(-1.2, Math.min(1.2, rootGroup.rotation.x + dy * 0.01));
     });
 
-    window.addEventListener("pointerup", () => {
-      isDragging = false;
-    });
+    function releaseCadPointer(e) {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        prevX = remaining.x;
+        prevY = remaining.y;
+        isDragging = true;
+        prevPinchDist = 0;
+      } else if (activePointers.size === 0) {
+        isDragging = false;
+        prevPinchDist = 0;
+      }
+    }
+
+    window.addEventListener("pointerup", releaseCadPointer);
+    window.addEventListener("pointercancel", releaseCadPointer);
 
     viewerFrame.addEventListener(
       "wheel",
@@ -2347,12 +2550,14 @@
         modalSlot.appendChild(viewerFrame);
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
+        syncModalBodyLock();
         if (expandBtn) expandBtn.style.display = "none";
         syncRenderState();
         requestAnimationFrame(resize);
       } else {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
+        syncModalBodyLock();
         closeReparentTimer = setTimeout(() => {
           cardParent.insertBefore(viewerFrame, cardParent.firstChild);
           if (expandBtn) expandBtn.style.display = "";
@@ -2430,6 +2635,75 @@
     syncRenderState();
   }
 
+
+  // -------------------------------------------------------
+  // Touch Swipe Navigation (Mobile) & Alt+Arrow Navigation (Desktop)
+  // -------------------------------------------------------
+  function initSwipeAndKeyboardNav() {
+    // Desktop: Alt + Left / Right arrows switch pages
+    window.addEventListener("keydown", (e) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (isKirbyRampage || document.querySelector(".modal-backdrop.open")) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      const delta = e.key === "ArrowRight" ? 1 : -1;
+      const nextIdx = currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < routes.length) {
+        e.preventDefault();
+        navigateTo(routes[nextIdx]);
+      }
+    });
+
+    // Mobile/Touch: clean horizontal swipe between sections (strictly ignores 3D viewer, dock, modals)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeBlocked = true;
+
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        if (
+          e.touches.length !== 1 ||
+          isKirbyRampage ||
+          document.querySelector(".modal-backdrop.open") ||
+          e.target.closest("#cad-dropzone, .mobile-dock, .desktop-nav, .detail-code-pre, .filter-bar")
+        ) {
+          swipeBlocked = true;
+          return;
+        }
+        swipeBlocked = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartT = Date.now();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchend",
+      (e) => {
+        if (swipeBlocked || e.changedTouches.length !== 1) return;
+        swipeBlocked = true;
+        const dt = Date.now() - touchStartT;
+        if (dt > 520) return;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 68 || Math.abs(dy) > Math.abs(dx) * 0.62) return;
+
+        const delta = dx < 0 ? 1 : -1;
+        const nextIdx = currentIndex + delta;
+        if (nextIdx >= 0 && nextIdx < routes.length) {
+          navigateTo(routes[nextIdx]);
+        }
+      },
+      { passive: true }
+    );
+  }
+
   // Initialize everything
   applyTheme(currentTheme);
   applyLanguage(currentLang);
@@ -2437,6 +2711,7 @@
   initSpinningKirby();
   initCadViewer();
   initGlassCrackEasterEgg();
+  initSwipeAndKeyboardNav();
 
   const initialHash = window.location.hash.replace("#", "").toLowerCase();
   if (routes.includes(initialHash) && initialHash !== "home") {

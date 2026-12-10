@@ -116,6 +116,15 @@ body {
   overflow-x: hidden;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
+.print-masthead,
+.print-cad-fallback {
+  display: none;
+}
+
 /* Layered Atmospheric Background */
 .bg-orb {
   position: fixed;
@@ -1074,11 +1083,19 @@ body {
   padding: 8px;
 }
 
-.project-card:hover .media-frame img.hw-img-fit-cover {
+.media-frame img.img-top-cover {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-card:hover .media-frame img.hw-img-fit-cover,
+.project-card:hover .media-frame img.img-top-cover {
   transform: scale(1.018);
 }
 
-.hw-gallery-frame {
+.hw-gallery-frame,
+.gh-gallery-frame,
+.obs-gallery-frame {
   cursor: pointer;
 }
 
@@ -1190,21 +1207,28 @@ body {
 .media-visual .hud-chip,
 .hw-gallery-frame .hud-chip,
 .hw-gallery-frame .hud-btn,
-.hw-gallery-frame .model-switcher {
-  background: rgba(20, 16, 13, 0.84);
+.hw-gallery-frame .model-switcher,
+.gh-gallery-frame .hud-chip,
+.gh-gallery-frame .hud-btn,
+.gh-gallery-frame .model-switcher,
+.obs-gallery-frame .hud-chip,
+.obs-gallery-frame .hud-btn {
+  background: rgba(18, 15, 12, 0.86);
   color: #f3ede2;
   border-color: rgba(200, 162, 132, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.38);
 }
 
-.hw-gallery-frame .hw-tab { color: #c2b6a8; }
-.hw-gallery-frame .hw-tab.active { background: var(--accent); color: #faf6ee; }
+.hw-gallery-frame .hw-tab,
+.gh-gallery-frame .gh-tab { color: #c2b6a8; }
+.hw-gallery-frame .hw-tab.active,
+.gh-gallery-frame .gh-tab.active { background: var(--accent); color: #faf6ee; }
 
 /* 3D Viewer Frame */
 .viewer-frame {
   background: radial-gradient(circle at 50% 42%, rgba(140, 109, 89, 0.2) 0%, var(--bg-elevated) 72%);
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .viewer-frame:active { cursor: grabbing; }
@@ -1213,6 +1237,15 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
+}
+
+.viewer-dims-chip {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .viewer-hud-top {
@@ -1239,7 +1272,8 @@ body {
 }
 
 .model-tab,
-.hw-tab {
+.hw-tab,
+.gh-tab {
   background: none;
   border: none;
   color: var(--text-muted);
@@ -1253,7 +1287,8 @@ body {
 }
 
 .model-tab:hover,
-.hw-tab:hover { color: var(--text); }
+.hw-tab:hover,
+.gh-tab:hover { color: var(--text); }
 
 .model-tab.active {
   background: var(--accent);
@@ -2005,5 +2040,327 @@ body {
   }
   .brand-name {
     font-size: 0.96rem;
+  }
+}
+
+
+/* Monospace Automation Code Block inside Details & Specs Modal */
+.detail-code-wrap {
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.detail-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(200, 162, 132, 0.16);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.detail-code-file {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #d4ad8b;
+}
+
+.detail-code-copy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e8dfd3;
+  background: rgba(199, 158, 128, 0.14);
+  border: 1px solid rgba(200, 162, 132, 0.28);
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.detail-code-copy:hover {
+  background: var(--accent);
+  border-color: transparent;
+  color: #faf6ee;
+}
+
+.detail-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  max-height: 320px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  line-height: 1.56;
+  color: #e9dfd1;
+  tab-size: 4;
+}
+
+@media (max-width: 640px) {
+  .viewer-dims-chip {
+    display: none;
+  }
+}
+
+/* =========================================================
+   PRINT / PDF EXPORT (@media print): Clean Single-Document Swiss Dossier
+   ========================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  :root,
+  [data-theme="dark"],
+  [data-theme="paper"] {
+    --bg: #ffffff;
+    --bg-elevated: #faf7f2;
+    --surface-top: #ffffff;
+    --surface-bottom: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-solid-2: #f6f2ea;
+    --border: #d5cab8;
+    --border-solid: #d5cab8;
+    --text: #1c1612;
+    --text-muted: #4b4036;
+    --text-dim: #6e6053;
+    --accent: #7a5c49;
+    --accent-strong: #6b4e3c;
+    --accent-soft: #f5efe6;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1612 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .navbar,
+  .mobile-dock,
+  .bg-orb,
+  .cursor-backlight,
+  .cursor-topglow,
+  .dot-grid,
+  .paper-grain,
+  .modal-backdrop,
+  .page-pager,
+  .hero-actions,
+  .contact-actions,
+  .filter-bar,
+  .viewer-hud-top,
+  .viewer-hud-bottom,
+  .viewer-dims-chip,
+  #cad-canvas,
+  .card-footer,
+  .arrow-circle,
+  .meta-copy-badge,
+  .glass-crack-block,
+  .glass-crack-page,
+  .kirby-projectile,
+  .kirby-impact-ring {
+    display: none !important;
+  }
+
+  .interactive-card::before,
+  .interactive-card::after {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .stage-wrapper {
+    padding: 0 !important;
+  }
+
+  .print-masthead {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10pt;
+    margin-bottom: 16pt;
+    border-bottom: 1.5pt solid #8c6d59;
+  }
+
+  .print-masthead .pm-left,
+  .print-masthead .pm-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+  }
+
+  .print-masthead .pm-right {
+    text-align: right;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5pt;
+    color: #5b4c40;
+  }
+
+  .print-masthead strong {
+    font-family: 'Bitter', Georgia, serif;
+    font-size: 16pt;
+    color: #1c1612;
+  }
+
+  .print-masthead .pm-left span {
+    font-size: 9pt;
+    color: #5b4c40;
+  }
+
+  /* Reveal ALL 5 sections sequentially in print */
+  .page {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-bottom: 20pt;
+  }
+
+  .page-header {
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+    border-bottom: 1pt solid #d5cab8;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .hero {
+    margin-bottom: 16pt;
+  }
+
+  .hero-title {
+    font-size: 20pt !important;
+    margin-bottom: 8pt;
+  }
+
+  .hero-subtitle {
+    font-size: 10pt !important;
+    margin-bottom: 0;
+  }
+
+  .status-badge {
+    border: 1pt solid #d5cab8 !important;
+    background: #f6f2ea !important;
+    font-size: 8.5pt;
+    margin-bottom: 10pt;
+    padding: 4pt 10pt;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10pt;
+    margin-bottom: 12pt;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10pt;
+  }
+
+  .span-3,
+  .span-2 {
+    grid-column: span 1 !important;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10pt;
+  }
+
+  .contact-meta-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8pt;
+    margin-bottom: 0;
+  }
+
+  .interactive-card,
+  .surface-panel,
+  .timeline-item,
+  .project-card,
+  .skill-card,
+  .overview-card,
+  .dossier-summary,
+  .bottom-cta-bar {
+    background: #ffffff !important;
+    border: 0.8pt solid #d5cab8 !important;
+    border-radius: 8pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .overview-card,
+  .skill-card,
+  .card-body,
+  .contact-card,
+  .dossier-summary,
+  .bottom-cta-bar {
+    padding: 10pt 12pt !important;
+  }
+
+  .timeline-item {
+    grid-template-columns: 125pt 1fr !important;
+    gap: 10pt;
+    padding: 8pt 10pt !important;
+  }
+
+  .media-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 120pt;
+    border-bottom: 0.8pt solid #d5cab8 !important;
+  }
+
+  .viewer-frame {
+    background: #f6f2ea !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .print-cad-fallback {
+    display: flex !important;
+    flex-direction: column;
+    gap: 3pt;
+    padding: 10pt 12pt;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8pt;
+    color: #3f342b;
+  }
+
+  .print-cad-fallback strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 9pt;
+    color: #1c1612;
+    margin-bottom: 2pt;
+  }
+
+  .pill {
+    background: #f5efe6 !important;
+    border: 0.6pt solid #cfc3b0 !important;
+    color: #3f342b !important;
+    font-size: 7.5pt;
+    padding: 2pt 6pt;
+  }
+
+  .footer {
+    border-top: 0.8pt solid #d5cab8 !important;
+    padding: 8pt 0 0 !important;
   }
 }

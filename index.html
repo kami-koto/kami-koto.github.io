@@ -8,7 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#0f0d0b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kami-koto.github.io/" />
+  <meta property="og:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
+  <meta property="og:description" content="Technisches Portfolio (Region Zürich): Interaktive 3D-CAD-Modelle (Fusion 360), RTX-5080-Undervolting, C++17/OCR Open-Source-Fork, Obsidian/Python-Pipelines &amp; lokale LLMs." />
+  <meta property="og:image" content="https://kami-koto.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
+  <meta name="twitter:description" content="Technisches Portfolio (Region Zürich): 3D-CAD (Fusion 360), PC-Systemtechnik, C++17/OCR Fork &amp; Daten-Workflows." />
+  <meta name="twitter:image" content="https://kami-koto.github.io/assets/og-preview.png" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <!-- Hidden SVG Liquid Glass Optical Refraction Filter (Chromium only) -->
@@ -125,6 +138,17 @@
   </header>
 
   <main class="container stage-wrapper">
+    <!-- Print-only compact editorial header for PDF export (Ctrl+P) -->
+    <div class="print-masthead" aria-hidden="true">
+      <div class="pm-left">
+        <strong>Daniil Anhurets</strong>
+        <span>8127 Forch (Region Zürich) · Schutzstatus S (CH)</span>
+      </div>
+      <div class="pm-right">
+        <span>daniil.anhurets@gmail.com</span>
+        <span>https://kami-koto.github.io · github.com/kami-koto</span>
+      </div>
+    </div>
     <!-- PAGE 0: ÜBERSICHT -->
     <section class="page active" id="page-home" data-route="home" data-index="0">
       <div class="hero">
@@ -165,7 +189,7 @@
             <span class="arrow-circle" aria-hidden="true">→</span>
           </div>
           <h2 data-i18n="home.card1Title">Praxisnahe Technik &amp; 3D-CAD</h2>
-          <p data-i18n="home.card1Desc">Interaktive 3D-Ansicht eigener Fusion-360-Teile, echte Afterburner VF-Kurven (3007 MHz @ 950 mV), GitHub-Debugging (DPI &amp; OCR), 300-GB-Archiv und lokale LLMs.</p>
+          <p data-i18n="home.card1Desc">Interaktive 3D-Ansicht eigener Fusion-360-Teile, echte Afterburner VF-Kurven (3007 MHz @ 950 mV), flea-tooltip-fork (C++17 &amp; OCR), 300-GB-Archiv und lokale LLMs.</p>
           <div class="pill-row">
             <span class="pill">Fusion 360 · 3D</span>
             <span class="pill">RTX 5080 / 950 mV</span>
@@ -240,6 +264,14 @@
               <span class="hud-chip glass-pill" id="viewer-hint" data-i18n="viewer.hint">Ziehen zum Drehen · Scroll = Zoom</span>
             </div>
 
+            <span class="hud-chip glass-pill viewer-dims-chip" id="viewer-dims">142 × 125 × 41 mm · 17'706 tris</span>
+
+            <div class="print-cad-fallback" aria-hidden="true">
+              <strong>3D-CAD-Modelle (Interaktiv auf kami-koto.github.io)</strong>
+              <span>StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17'706 Dreiecke</span>
+              <span>Maus_0.4.3mf · 27.1 × 26.8 × 24.3 mm · 1'598 Dreiecke</span>
+            </div>
+
             <div class="viewer-hud-bottom">
               <button type="button" class="hud-btn glass-pill" id="btn-wireframe">Wireframe</button>
               <button type="button" class="hud-btn glass-pill" id="btn-reset-cam">Reset</button>
@@ -309,64 +341,51 @@
           </div>
         </article>
 
-        <!-- Card 3: GitHub Fork -->
+        <!-- Card 3: GitHub Fork (Real Repo & Release Screenshots) -->
         <article class="project-card span-2 interactive-card">
-          <div class="media-frame">
-            <div class="media-visual visual-code">
-              <div class="vis-topbar">
-                <span class="vis-dot"></span><span class="vis-dot"></span><span class="vis-dot"></span>
-                <span class="vis-title">kami-koto / flea-tooltip</span>
+          <div class="media-frame gh-gallery-frame">
+            <img id="gh-preview-img" src="assets/shot-github.png" alt="kami-koto/flea-tooltip-fork GitHub Repository" class="img-top-cover" />
+            <div class="viewer-hud-top">
+              <div class="model-switcher glass-pill" role="group" aria-label="GitHub Ansicht wählen">
+                <button type="button" class="gh-tab active" data-gh-src="assets/shot-github.png" data-gh-cap="GitHub Repo · kami-koto/flea-tooltip-fork">Repo</button>
+                <button type="button" class="gh-tab" data-gh-src="assets/shot-github-release.png" data-gh-cap="GitHub Release · v1.4.0-fork.1 (SHA256)">v1.4.0-fork.1</button>
               </div>
-              <div class="vis-code-body">
-                <div class="code-line dim">// Fix Windows 150% DPI drift</div>
-                <div class="code-line"><span class="kw">const</span> scale = <span class="fn">getDpiScale</span>(); <span class="cm">// 1.5x</span></div>
-                <div class="code-line del">- box = { x: cx, y: cy };</div>
-                <div class="code-line add">+ box = { x: cx * scale, y: cy * scale };</div>
-                <div class="code-line"><span class="fn">setOcrLang</span>([<span class="str">"en"</span>, <span class="str">"ru"</span>]);</div>
-              </div>
-              <div class="vis-badges">
-                <span class="hud-chip glass-pill">GITHUB FORK</span>
-                <span class="hud-chip glass-pill">150% DPI</span>
-                <span class="hud-chip glass-pill">OCR RU/EN</span>
-              </div>
+              <button type="button" class="hud-btn glass-pill" id="btn-zoom-gh" data-i18n="viewer.zoom">Zoom ⤢</button>
             </div>
-            <img src="assets/shot-github.png" alt="Flea-Tooltip GitHub Fork" onerror="this.style.display='none'" />
+            <div class="viewer-hud-bottom hw-metrics-hud">
+              <span class="hud-chip glass-pill">C++17 / Tesseract</span>
+              <span class="hud-chip glass-pill">rus+eng OCR</span>
+            </div>
           </div>
           <div class="card-body">
-            <span class="card-tag" data-i18n="p2.tag">Open-Source Fork · Debugging &amp; OCR</span>
-            <h3 data-i18n="p2.title">Flea-Tooltip - DPI-Skalierung &amp; Mehrsprachigkeit</h3>
+            <span class="card-tag" data-i18n="p2.tag">Open-Source Fork · C++17 · PowerShell &amp; OCR</span>
+            <h3 data-i18n="p2.title">flea-tooltip-fork (v1.4.0-fork.1)</h3>
             <p data-i18n="p2.desc">
-              Analyse und Bugfix eines bestehenden Overlay-Tools (Fork von sammereye/flea-tooltip). Korrektur der Koordinaten-Berechnung bei 150 % Windows-DPI sowie Erweiterung der OCR-Erkennung für RU/EN.
+              Eigenständiger Fork von sammereye/flea-tooltip: Fix des OCR-Start-Crashs, Entfernung der Kyrillisch-Filterung (rus+eng), PowerShell-Patcher mit Backup/Undo, SHA256-Release sowie experimenteller HiDPI-Patch.
             </p>
             <div class="card-footer card-footer-row">
               <button type="button" class="btn btn-secondary btn-md glass-btn" data-project-detail="github">
                 <span data-i18n="btn.details">Details &amp; Specs</span>
               </button>
-              <a class="btn btn-ghost btn-md" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
-                <span>GitHub ↗</span>
+              <a class="btn btn-ghost btn-md" href="https://github.com/kami-koto/flea-tooltip-fork" target="_blank" rel="noopener noreferrer">
+                <span>Repo ↗</span>
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Card 4: Obsidian & 300 GB Audio Archive -->
+        <!-- Card 4: Obsidian & 300 GB Audio Archive (Real Dataview Table Screenshot) -->
         <article class="project-card span-2 interactive-card">
-          <div class="media-frame">
-            <div class="media-visual visual-data">
-              <div class="vis-table-mock">
-                <div class="vt-row vt-head"><span>MODULE</span><span>SCOPE</span><span>STATE</span></div>
-                <div class="vt-row"><span>5 Obsidian DBs</span><span>YAML + Dataview</span><span class="ok">SYNC</span></div>
-                <div class="vt-row"><span>mega_exporter.py</span><span>Shell Trigger</span><span class="ok">AUTO</span></div>
-                <div class="vt-row"><span>FLAC Archive</span><span>9'157 Tracks / 300 GB</span><span class="ok">VERIFIED</span></div>
-                <div class="vt-row"><span>Opus Mirror</span><span>GDrive -> Mobile</span><span class="ok">OK</span></div>
-              </div>
-              <div class="vis-badges">
-                <span class="hud-chip glass-pill">OBSIDIAN</span>
-                <span class="hud-chip glass-pill">PYTHON</span>
-                <span class="hud-chip glass-pill">FLAC / OPUS</span>
-              </div>
+          <div class="media-frame obs-gallery-frame">
+            <img id="obs-preview-img" src="assets/shot-obsidian.png" alt="Obsidian Dataview Games Database (295 entries)" class="img-top-cover" />
+            <div class="viewer-hud-top">
+              <span class="hud-chip glass-pill">Obsidian · 295 Entries</span>
+              <button type="button" class="hud-btn glass-pill" id="btn-zoom-obs" data-i18n="viewer.zoom">Zoom ⤢</button>
             </div>
-            <img src="assets/shot-obsidian.png" alt="Obsidian Dataview Datenbank" onerror="this.style.display='none'" />
+            <div class="viewer-hud-bottom hw-metrics-hud">
+              <span class="hud-chip glass-pill">YAML + Dataview</span>
+              <span class="hud-chip glass-pill">mega_exporter.py</span>
+            </div>
           </div>
           <div class="card-body">
             <span class="card-tag" data-i18n="p4.tag">Datenbanken · Scripting · 300-GB-Archiv</span>
@@ -684,6 +703,15 @@
           <a class="btn btn-ghost btn-lg" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
             <span>GitHub (kami-koto) ↗</span>
           </a>
+
+          <button type="button" class="btn btn-ghost btn-lg" id="btn-print-pdf">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span data-i18n="contact.btnPrint">PDF / Drucken</span>
+          </button>
         </div>
       </div>
 
@@ -707,7 +735,7 @@
 
   <!-- Dedicated Mobile Floating Bottom Dock (direct child of body so position:fixed never breaks on iOS) -->
   <nav class="nav-links mobile-dock glass-pill" id="mobile-nav" aria-label="Mobile Navigation">
-    <div class="nav-indicator"  aria-hidden="true"></div>
+    <div class="nav-indicator" aria-hidden="true"></div>
     <button class="nav-btn active" data-target="home" data-index="0">
       <span class="nav-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -803,6 +831,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

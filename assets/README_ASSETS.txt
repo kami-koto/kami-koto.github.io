@@ -1,15 +1,18 @@
-ПАПКА ASSETS (V6)
+ПАПКА ASSETS (V7)
 
 Уже вшито и работает прямо сейчас:
-- streamdeck.glb                (3D-модель крепления Elgato Stream Deck MK.2 из Fusion 360)
-- maus.glb                      (3D-модель Maus_0.4 из Fusion 360)
+- favicon.svg                   (векторный фавикон вкладки в стиле портфолио)
+- og-preview.png                (OpenGraph 1200x630 карточка превью для ссылок)
+- streamdeck.glb                (3D-модель крепления Elgato Stream Deck MK.2, 142x125x41 mm)
+- maus.glb                      (3D-модель Maus_0.4, 27.1x26.8x24.3 mm)
 - shot-hardware-curve.png       (реальный график MSI Afterburner VF-Curve 3007 MHz @ 950 mV)
 - shot-hardware-afterburner.png (реальный профиль MSI Afterburner RTX 5080 +1450 VRAM)
+- shot-github.png               (реальный скриншот репозитория kami-koto/flea-tooltip-fork)
+- shot-github-release.png       (реальный скриншот релиза v1.4.0-fork.1 с SHA256)
+- shot-obsidian.png             (реальный скриншот таблицы Dataview Games на 295 записей)
 
-Опционально докинешь сюда позже (подхватятся сами без правки кода):
-- shot-github.png   -> скриншот готового форка flea-tooltip на GitHub
-- shot-obsidian.png -> скриншот таблицы Dataview / свойств YAML в Obsidian
-- shot-ai.png       -> скриншот терминала с llama-server / CUDA
+Опционально докинешь сюда позже (подхватится сам без правки кода):
+- shot-ai.png -> скриншот терминала с llama-server / CUDA
 
 Тест режимов интерфейса через URL:
 - ?ui=liquid   (Chromium Liquid Glass с SVG-преломлением)
