@@ -1,11 +1,31 @@
 (() => {
+  // -------------------------------------------------------
+  // Browser Capability Detection: Liquid Glass vs Frosted vs Solid UI
+  // -------------------------------------------------------
   const ua = navigator.userAgent || "";
-  if (/Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua)) {
+  const isApple = /Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua);
+  if (isApple) {
     document.documentElement.classList.add("apple-glass");
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const forcedUi = params.get("ui");
+  const reducedTransparency = window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+  const supportsBackdrop =
+    (window.CSS && CSS.supports("backdrop-filter", "blur(10px)")) ||
+    (window.CSS && CSS.supports("-webkit-backdrop-filter", "blur(10px)"));
+  const isChromium = Boolean(window.chrome) && !/Firefox/i.test(ua);
+
+  let uiMode = "solid";
+  if (forcedUi === "solid" || forcedUi === "frosted" || forcedUi === "liquid") {
+    uiMode = forcedUi;
+  } else if (!reducedTransparency && supportsBackdrop) {
+    uiMode = isChromium ? "liquid" : "frosted";
+  }
+  document.documentElement.setAttribute("data-ui", uiMode);
+
   // -------------------------------------------------------
-  // UI Translations: DE (Schweizer Hochdeutsch, strictly ss), EN, UK
+  // UI Translations & Deep Project Case Studies
   // -------------------------------------------------------
   const i18n = {
     de: {
@@ -42,7 +62,8 @@
       "viewer.hint": "Ziehen zum Drehen · Scroll = Zoom",
       "viewer.expand": "Vollbild ⤢",
       "viewer.zoom": "Zoom ⤢",
-      "viewer.close": "Schliessen ✕",
+      "viewer.close": "Schliessen",
+      "viewer.download": "↓ .GLB",
       "p1.tag": "3D-CAD · Prototyping · FDM-Druck",
       "p1.title": "Parametrische 3D-Konstruktion (Autodesk Fusion 360)",
       "p1.desc": "Funktionale Bauteile von Grund auf konstruiert (Monitor-Halterung für Elgato Stream Deck MK.2, 142×125×41 mm, sowie passgenaue Maus-Komponenten). Parametrische Historie, FDM-Toleranzen und Slicing für Bambu Lab.",
@@ -135,6 +156,7 @@
       "contact.btnSend": "E-Mail senden",
       "contact.btnCopy": "E-Mail kopieren",
       "contact.copied": "Kopiert!",
+      "contact.tapCopy": "Tippen zum Kopieren",
       "pager.toSkills": "Weiter: Kompetenzen",
       "pager.toTimeline": "Weiter: Werdegang",
       "pager.toContact": "Weiter: Kontakt",
@@ -176,7 +198,8 @@
       "viewer.hint": "Drag to Orbit · Scroll to Zoom",
       "viewer.expand": "Expand ⤢",
       "viewer.zoom": "Zoom ⤢",
-      "viewer.close": "Close ✕",
+      "viewer.close": "Close",
+      "viewer.download": "↓ .GLB",
       "p1.tag": "3D CAD · Prototyping · FDM Printing",
       "p1.title": "Parametric 3D CAD Design (Autodesk Fusion 360)",
       "p1.desc": "Functional parts designed from scratch (monitor mount for Elgato Stream Deck MK.2, 142×125×41 mm, and custom mouse components). Parametric history, FDM tolerances, and Bambu Lab slicing.",
@@ -269,6 +292,7 @@
       "contact.btnSend": "Send Email",
       "contact.btnCopy": "Copy Email",
       "contact.copied": "Copied!",
+      "contact.tapCopy": "Click to copy",
       "pager.toSkills": "Next: Skills",
       "pager.toTimeline": "Next: Background",
       "pager.toContact": "Next: Contact",
@@ -310,7 +334,8 @@
       "viewer.hint": "Тягни для обертання · Колесо = зум",
       "viewer.expand": "На весь екран ⤢",
       "viewer.zoom": "Збільшити ⤢",
-      "viewer.close": "Закрити ✕",
+      "viewer.close": "Закрити",
+      "viewer.download": "↓ .GLB",
       "p1.tag": "3D-CAD · Прототипування · FDM-друк",
       "p1.title": "Параметричне 3D-моделювання (Autodesk Fusion 360)",
       "p1.desc": "Функціональні деталі спроєктовані з нуля (кріплення на монітор для Elgato Stream Deck MK.2, 142×125×41 мм, та елементи миші). Параметрична історія, допуски під FDM і слайсинг для Bambu Lab.",
@@ -403,6 +428,7 @@
       "contact.btnSend": "Надіслати E-Mail",
       "contact.btnCopy": "Копіювати E-Mail",
       "contact.copied": "Скопійовано!",
+      "contact.tapCopy": "Натисни, щоб скопіювати",
       "pager.toSkills": "Далі: Навички",
       "pager.toTimeline": "Далі: Досвід",
       "pager.toContact": "Далі: Контакт",
@@ -412,9 +438,6 @@
     }
   };
 
-  // -------------------------------------------------------
-  // Deep Technical Case-Study Data for All 5 Projects (DE / EN / UK)
-  // -------------------------------------------------------
   const projectDetails = {
     cad: {
       de: {
@@ -755,6 +778,7 @@
   const routes = ["home", "projekte", "kompetenzen", "werdegang", "kontakt"];
   let currentIndex = 0;
 
+  const navBar = document.getElementById("main-nav");
   const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
   const indicator = document.getElementById("nav-indicator");
   const pages = Array.from(document.querySelectorAll(".page"));
@@ -762,16 +786,330 @@
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = document.getElementById("theme-label");
 
-  function updateIndicator(activeBtn) {
-    if (!indicator || !activeBtn) return;
-    const parent = activeBtn.parentElement;
-    const parentRect = parent.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    const offsetLeft = btnRect.left - parentRect.left + parent.scrollLeft;
-    indicator.style.width = `${btnRect.width}px`;
-    indicator.style.transform = `translateX(${offsetLeft - 5}px)`;
+  // -------------------------------------------------------
+  // Global 1:1 GPU Cursor Backlight (Zero Lag, Shines Behind & Between Cards)
+  // -------------------------------------------------------
+  function initCursorBacklight() {
+    const glow = document.getElementById("cursor-backlight");
+    if (!glow) return;
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
+
+    const half = 340; // half of 680px glow element
+    let px = -999;
+    let py = -999;
+    let rafPending = false;
+    let isVisible = false;
+
+    function flush() {
+      rafPending = false;
+      glow.style.transform = `translate3d(${(px - half).toFixed(1)}px, ${(py - half).toFixed(1)}px, 0)`;
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        px = e.clientX;
+        py = e.clientY;
+        if (!isVisible) {
+          isVisible = true;
+          glow.classList.add("visible");
+        }
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(flush);
+        }
+      },
+      { passive: true }
+    );
+
+    document.documentElement.addEventListener("pointerleave", () => {
+      isVisible = false;
+      glow.classList.remove("visible");
+    });
   }
 
+  // -------------------------------------------------------
+  // 3D Spinning Kirby in Header (2D Canvas 3D Projection, Pauses when Tab Hidden)
+  // -------------------------------------------------------
+  function initSpinningKirby() {
+    const canvas = document.getElementById("kirby-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const size = 44;
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.scale(dpr, dpr);
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let angle = 0;
+    let spinVel = 0.028;
+    const baseVel = 0.028;
+    let rafId = null;
+    const brandBtn = canvas.closest(".brand");
+
+    if (brandBtn) {
+      brandBtn.addEventListener("pointerenter", () => {
+        spinVel = Math.max(spinVel, 0.13);
+      });
+      brandBtn.addEventListener("click", () => {
+        spinVel = 0.24;
+      });
+    }
+
+    function rotY(x, y, z, a) {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      return {
+        x: x * c + z * s,
+        y: y,
+        z: -x * s + z * c
+      };
+    }
+
+    function drawOval(cx, cy, rx, ry, rot, fill, stroke) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFrame() {
+      rafId = null;
+      ctx.clearRect(0, 0, size, size);
+      const cx = size * 0.5;
+      const bob = reducedMotion ? 0 : Math.sin(angle * 2) * 1.15;
+      const cy = size * 0.49 + bob;
+      const R = 12.2;
+
+      const armSwing = reducedMotion ? 0 : Math.sin(angle * 2) * 1.25;
+      const parts = [];
+
+      const fL = rotY(-5.4, 10.6, 2.1, angle);
+      const fR = rotY(5.4, 10.6, 2.1, angle);
+      parts.push({
+        z: fL.z,
+        draw: () => drawOval(cx + fL.x, cy + fL.y, 5.2, 3.0, -0.14, "#cc294b", "#8a1630")
+      });
+      parts.push({
+        z: fR.z,
+        draw: () => drawOval(cx + fR.x, cy + fR.y, 5.2, 3.0, 0.14, "#cc294b", "#8a1630")
+      });
+
+      const aL = rotY(-12.2, -0.6 + armSwing, 0.8, angle);
+      const aR = rotY(12.2, -0.6 - armSwing, 0.8, angle);
+      parts.push({
+        z: aL.z,
+        draw: () => drawOval(cx + aL.x, cy + aL.y, 4.1, 3.1, -0.35, "#f7a2c6", "#d16c96")
+      });
+      parts.push({
+        z: aR.z,
+        draw: () => drawOval(cx + aR.x, cy + aR.y, 4.1, 3.1, 0.35, "#f7a2c6", "#d16c96")
+      });
+
+      parts.push({
+        z: 0,
+        draw: () => {
+          const grad = ctx.createRadialGradient(cx - 4.2, cy - 4.8, 1.8, cx, cy, R * 1.15);
+          grad.addColorStop(0, "#ffe0ee");
+          grad.addColorStop(0.45, "#faa8cb");
+          grad.addColorStop(1, "#d9739d");
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(176, 86, 125, 0.45)";
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+      });
+
+      parts.sort((p1, p2) => p1.z - p2.z);
+      parts.forEach((p) => p.draw());
+
+      function projectFace(yaw, pitch) {
+        const a = yaw + angle;
+        const nz = Math.cos(pitch) * Math.cos(a);
+        const nx = Math.cos(pitch) * Math.sin(a);
+        const ny = Math.sin(pitch);
+        return {
+          x: cx + nx * (R - 0.6),
+          y: cy + ny * (R - 0.6),
+          z: nz
+        };
+      }
+
+      [-0.64, 0.64].forEach((yaw) => {
+        const pt = projectFace(yaw, 0.14);
+        if (pt.z > 0.14) {
+          drawOval(pt.x, pt.y, 2.35 * Math.max(0.28, pt.z), 1.35, 0, "rgba(235, 94, 146, 0.78)");
+        }
+      });
+
+      [-0.31, 0.31].forEach((yaw) => {
+        const pt = projectFace(yaw, -0.14);
+        if (pt.z > 0.16) {
+          const wScale = Math.max(0.26, pt.z);
+          drawOval(pt.x, pt.y, 1.55 * wScale, 3.2, 0, "#141628");
+          drawOval(pt.x, pt.y + 1.35, 1.05 * wScale, 1.15, 0, "#2f7ef7");
+          drawOval(pt.x - 0.15 * wScale, pt.y - 1.3, 0.72 * wScale, 1.05, 0, "#ffffff");
+        }
+      });
+
+      const mouth = projectFace(0, 0.18);
+      if (mouth.z > 0.18) {
+        const wScale = Math.max(0.3, mouth.z);
+        drawOval(mouth.x, mouth.y, 1.55 * wScale, 1.25, 0, "#9e1d36");
+        drawOval(mouth.x, mouth.y + 0.45, 0.95 * wScale, 0.55, 0, "#ff92b6");
+      }
+
+      if (!reducedMotion && !document.hidden) {
+        angle += spinVel;
+        spinVel += (baseVel - spinVel) * 0.045;
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !reducedMotion && rafId === null) {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    });
+
+    drawFrame();
+  }
+
+  // -------------------------------------------------------
+  // Indicator Geometry + Elastic Jelly Motion + Touch Scrubbing
+  // -------------------------------------------------------
+  let lastIndicatorX = 0;
+
+  function updateIndicator(activeBtn, animateStretch = false) {
+    if (!indicator || !activeBtn || !navBar) return;
+    const parentRect = navBar.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const targetX = btnRect.left - parentRect.left;
+    const targetW = btnRect.width;
+
+    if (animateStretch && Math.abs(targetX - lastIndicatorX) > 4) {
+      const dist = Math.min(Math.abs(targetX - lastIndicatorX), 260);
+      const stretchX = 1 + (dist / 260) * 0.18;
+      const squashY = 1 - (dist / 260) * 0.09;
+      indicator.style.width = `${targetW}px`;
+      indicator.style.transform = `translateX(${targetX}px) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`;
+      clearTimeout(indicator._settleTimer);
+      indicator._settleTimer = setTimeout(() => {
+        indicator.style.transform = `translateX(${targetX}px) scale(1, 1)`;
+      }, 160);
+    } else {
+      indicator.style.width = `${targetW}px`;
+      indicator.style.transform = `translateX(${targetX}px) scale(1, 1)`;
+    }
+    lastIndicatorX = targetX;
+  }
+
+  function triggerActiveTabFeedback(activeBtn) {
+    if (!indicator || !activeBtn) return;
+    indicator.classList.remove("nudge");
+    activeBtn.classList.remove("nudge-pop");
+    void indicator.offsetWidth;
+    indicator.classList.add("nudge");
+    activeBtn.classList.add("nudge-pop");
+    if (window.scrollY > 24) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  if (navBar && indicator) {
+    let isScrubbing = false;
+    let startX = 0;
+    let hasMoved = false;
+    let hoveredBtn = null;
+
+    navBar.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest(".nav-btn");
+      if (!btn) return;
+      isScrubbing = true;
+      hasMoved = false;
+      startX = e.clientX;
+      hoveredBtn = btn;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isScrubbing) return;
+      const dx = e.clientX - startX;
+      if (!hasMoved && Math.abs(dx) < 8) return;
+      if (!hasMoved) {
+        hasMoved = true;
+        indicator.classList.add("dragging");
+      }
+
+      const barRect = navBar.getBoundingClientRect();
+      const pad = 6;
+      const indW = indicator.getBoundingClientRect().width || 72;
+      const rawX = e.clientX - barRect.left - indW * 0.5;
+      const clampedX = Math.max(pad, Math.min(barRect.width - indW - pad, rawX));
+      indicator.style.transform = `translateX(${clampedX}px) scale(1.07, 0.94)`;
+
+      const centerPx = e.clientX;
+      let closest = hoveredBtn;
+      let minDist = Infinity;
+      navButtons.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(centerPx - (r.left + r.width * 0.5));
+        if (d < minDist) {
+          minDist = d;
+          closest = b;
+        }
+      });
+      hoveredBtn = closest;
+      navButtons.forEach((b) => b.classList.toggle("active", b === hoveredBtn));
+    });
+
+    function cancelScrub() {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      hasMoved = false;
+      indicator.classList.remove("dragging");
+      const activeNav = navButtons[currentIndex];
+      navButtons.forEach((b) => b.classList.toggle("active", b === activeNav));
+      updateIndicator(activeNav, false);
+    }
+
+    window.addEventListener("pointercancel", cancelScrub);
+
+    window.addEventListener("pointerup", () => {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      indicator.classList.remove("dragging");
+      if (hasMoved && hoveredBtn) {
+        const targetRoute = hoveredBtn.dataset.target;
+        if (targetRoute === routes[currentIndex]) {
+          updateIndicator(hoveredBtn, false);
+          triggerActiveTabFeedback(hoveredBtn);
+        } else {
+          navigateTo(targetRoute);
+        }
+      }
+      hasMoved = false;
+    });
+  }
+
+  // -------------------------------------------------------
+  // Theme & Language Switching
+  // -------------------------------------------------------
   function applyTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
@@ -808,7 +1146,7 @@
     updateThemeLabel();
     requestAnimationFrame(() => {
       const activeNav = document.querySelector(".nav-btn.active");
-      updateIndicator(activeNav);
+      updateIndicator(activeNav, false);
     });
   }
 
@@ -823,21 +1161,27 @@
   }
 
   // -------------------------------------------------------
-  // Directional Horizontal Page Navigation
+  // Directional Horizontal Page Navigation (Zero Jitter on Active Tab)
   // -------------------------------------------------------
   function navigateTo(route, updateHash = true) {
     const nextIndex = routes.indexOf(route);
     if (nextIndex === -1) return;
 
-    const direction = nextIndex >= currentIndex ? "enter-from-right" : "enter-from-left";
+    const targetNavBtn = navButtons.find((b) => b.dataset.target === route);
+
+    if (nextIndex === currentIndex && pages[currentIndex].classList.contains("active")) {
+      triggerActiveTabFeedback(targetNavBtn);
+      return;
+    }
+
+    const direction = nextIndex > currentIndex ? "enter-from-right" : "enter-from-left";
     currentIndex = nextIndex;
 
     navButtons.forEach((btn) => {
       const isMatch = btn.dataset.target === route;
       btn.classList.toggle("active", isMatch);
       if (isMatch) {
-        updateIndicator(btn);
-        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        updateIndicator(btn, true);
       }
     });
 
@@ -851,6 +1195,10 @@
 
     if (updateHash) {
       history.replaceState(null, "", `#${route}`);
+    }
+
+    if (window.__syncCadRenderState) {
+      window.__syncCadRenderState();
     }
 
     if (route === "projekte" && window.__resizeCadViewer) {
@@ -880,7 +1228,7 @@
 
   window.addEventListener("resize", () => {
     const activeBtn = document.querySelector(".nav-btn.active");
-    updateIndicator(activeBtn);
+    updateIndicator(activeBtn, false);
   });
 
   window.addEventListener("hashchange", () => {
@@ -891,15 +1239,140 @@
   });
 
   // -------------------------------------------------------
-  // Cursor-Tracked Spotlight Hover
+  // Internal Liquid Shimmer Ripple on Card Tap/Click (Zero Hover Lag)
   // -------------------------------------------------------
   document.querySelectorAll(".interactive-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
+    card.addEventListener("pointerdown", (e) => {
       const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      card.style.setProperty("--tx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--ty", `${e.clientY - rect.top}px`);
+      card.classList.remove("tap-shimmer");
+      void card.offsetWidth;
+      card.classList.add("tap-shimmer");
     });
   });
+
+  // -------------------------------------------------------
+  // Easter Egg #3: Self-Healing Glass Micro-Crack on 7 Rapid Taps in One Spot
+  // -------------------------------------------------------
+  function initGlassCrackEasterEgg() {
+    const taps = [];
+    const THRESHOLD = 7;
+    const WINDOW_MS = 2000;
+    const RADIUS_PX = 46;
+    let cooldownUntil = 0;
+
+    function spawnCrack(x, y, targetEl) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 220 220");
+      svg.classList.add("glass-crack-overlay");
+      svg.style.left = `${x}px`;
+      svg.style.top = `${y}px`;
+
+      const cx = 110;
+      const cy = 110;
+
+      const impact = document.createElementNS(ns, "circle");
+      impact.setAttribute("cx", cx);
+      impact.setAttribute("cy", cy);
+      impact.setAttribute("r", "2.6");
+      impact.classList.add("crack-impact");
+      svg.appendChild(impact);
+
+      const rays = 6 + Math.floor(Math.random() * 3);
+      const allPaths = [];
+
+      for (let i = 0; i < rays; i++) {
+        const baseAngle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.48;
+        const segments = 3 + Math.floor(Math.random() * 2);
+        let px = cx;
+        let py = cy;
+        let d = `M ${px.toFixed(1)} ${py.toFixed(1)}`;
+
+        for (let s = 0; s < segments; s++) {
+          const stepLen = 14 + Math.random() * 20;
+          const jitterAngle = baseAngle + (Math.random() - 0.5) * 0.42;
+          const nx = px + Math.cos(jitterAngle) * stepLen;
+          const ny = py + Math.sin(jitterAngle) * stepLen;
+          d += ` L ${nx.toFixed(1)} ${ny.toFixed(1)}`;
+
+          if (s >= 1 && Math.random() > 0.42) {
+            const brAngle = jitterAngle + (Math.random() > 0.5 ? 0.65 : -0.65);
+            const brLen = 10 + Math.random() * 16;
+            const bx = nx + Math.cos(brAngle) * brLen;
+            const by = ny + Math.sin(brAngle) * brLen;
+            const br = document.createElementNS(ns, "path");
+            br.setAttribute("d", `M ${nx.toFixed(1)} ${ny.toFixed(1)} L ${bx.toFixed(1)} ${by.toFixed(1)}`);
+            br.setAttribute("stroke-width", "0.85");
+            br.setAttribute("opacity", "0.7");
+            svg.appendChild(br);
+            allPaths.push(br);
+          }
+
+          px = nx;
+          py = ny;
+        }
+
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("stroke-width", (1.1 + Math.random() * 0.6).toFixed(2));
+        svg.appendChild(path);
+        allPaths.push(path);
+      }
+
+      document.body.appendChild(svg);
+
+      allPaths.forEach((p) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        p.dataset.len = `${len}`;
+      });
+
+      requestAnimationFrame(() => {
+        allPaths.forEach((p) => {
+          p.style.transition = "stroke-dashoffset 0.14s ease-out, opacity 0.14s ease";
+          p.style.strokeDashoffset = "0";
+        });
+      });
+
+      const joltHost = targetEl && targetEl.closest(".interactive-card, .glass-pill");
+      if (joltHost) {
+        joltHost.classList.remove("crack-jolt");
+        void joltHost.offsetWidth;
+        joltHost.classList.add("crack-jolt");
+      }
+
+      setTimeout(() => {
+        svg.classList.add("healing");
+        allPaths.forEach((p) => {
+          p.style.transition = "stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease";
+          p.style.strokeDashoffset = p.dataset.len;
+          p.style.opacity = "0";
+        });
+        setTimeout(() => svg.remove(), 950);
+      }, 1900);
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#cad-dropzone")) return;
+      const now = Date.now();
+      if (now < cooldownUntil) return;
+
+      taps.push({ x: e.clientX, y: e.clientY, t: now });
+      while (taps.length && now - taps[0].t > WINDOW_MS) {
+        taps.shift();
+      }
+
+      const nearby = taps.filter((pt) => Math.hypot(pt.x - e.clientX, pt.y - e.clientY) <= RADIUS_PX);
+      if (nearby.length >= THRESHOLD) {
+        taps.length = 0;
+        cooldownUntil = now + 2900;
+        spawnCrack(e.clientX, e.clientY, e.target);
+      }
+    });
+  }
 
   // -------------------------------------------------------
   // Hardware Card Screenshot Switcher & Lightbox
@@ -1101,28 +1574,55 @@
   });
 
   // -------------------------------------------------------
-  // One-Click Email Copy
+  // One-Click Email Copy (Button + Direct Meta-Box Tap)
   // -------------------------------------------------------
-  const copyBtn = document.getElementById("btn-copy-email");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.dataset.email;
-      const label = copyBtn.querySelector("span");
-      const dict = i18n[currentLang];
-      try {
-        await navigator.clipboard.writeText(email);
-        label.textContent = dict["contact.copied"];
+  async function copyEmailFeedback(email, targetLabel, badgeEl) {
+    const dict = i18n[currentLang];
+    try {
+      await navigator.clipboard.writeText(email);
+      if (targetLabel) {
+        targetLabel.textContent = dict["contact.copied"];
         setTimeout(() => {
-          label.textContent = i18n[currentLang]["contact.btnCopy"];
+          targetLabel.textContent = i18n[currentLang]["contact.btnCopy"];
         }, 2000);
-      } catch {
-        label.textContent = email;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = dict["contact.copied"];
+        badgeEl.classList.add("copied");
+        setTimeout(() => {
+          badgeEl.textContent = i18n[currentLang]["contact.tapCopy"];
+          badgeEl.classList.remove("copied");
+        }, 2000);
+      }
+    } catch {
+      if (targetLabel) targetLabel.textContent = email;
+    }
+  }
+
+  const copyBtn = document.getElementById("btn-copy-email");
+  const metaCopyBox = document.getElementById("meta-copy-email");
+  const metaCopyBadge = document.getElementById("meta-copy-badge");
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      copyEmailFeedback(copyBtn.dataset.email, copyBtn.querySelector("span"), metaCopyBadge);
+    });
+  }
+
+  if (metaCopyBox) {
+    metaCopyBox.addEventListener("click", () => {
+      copyEmailFeedback(metaCopyBox.dataset.email, copyBtn ? copyBtn.querySelector("span") : null, metaCopyBadge);
+    });
+    metaCopyBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        copyEmailFeedback(metaCopyBox.dataset.email, copyBtn ? copyBtn.querySelector("span") : null, metaCopyBadge);
       }
     });
   }
 
   // -------------------------------------------------------
-  // Interactive 3D CAD Viewer (Real StreamDeck + Maus GLB + Fullscreen Modal)
+  // Interactive 3D CAD Viewer (Real Models + Direct Download + Smart GPU Pause)
   // -------------------------------------------------------
   function initCadViewer() {
     const canvas = document.getElementById("cad-canvas");
@@ -1134,7 +1634,7 @@
     const closeModalBtn = document.getElementById("btn-close-modal");
     const wireframeBtn = document.getElementById("btn-wireframe");
     const resetBtn = document.getElementById("btn-reset-cam");
-    const fileInput = document.getElementById("glb-file-input");
+    const downloadBtn = document.getElementById("btn-download-glb");
     const modelTabs = Array.from(document.querySelectorAll(".model-tab"));
 
     if (!canvas || !viewerFrame || typeof THREE === "undefined") return;
@@ -1187,6 +1687,11 @@
     const modelCache = {};
     const gltfLoader = typeof THREE.GLTFLoader !== "undefined" ? new THREE.GLTFLoader() : null;
 
+    const modelMeta = {
+      streamdeck: { url: "assets/streamdeck.glb", fileName: "StreamDeck_Mk2.glb" },
+      maus: { url: "assets/maus.glb", fileName: "Maus_0.4.glb" }
+    };
+
     function createThemeMaterial(theme) {
       const isPaper = theme === "paper";
       return new THREE.MeshStandardMaterial({
@@ -1227,25 +1732,28 @@
       wrapper.scale.setScalar(scale);
 
       rootGroup.add(wrapper);
+      renderer.render(scene, camera);
     }
 
-    const modelUrls = {
-      streamdeck: "assets/streamdeck.glb",
-      maus: "assets/maus.glb"
-    };
-
     function loadNamedModel(key) {
+      const meta = modelMeta[key];
+      if (!meta) return;
       currentModelKey = key;
       modelTabs.forEach((t) => t.classList.toggle("active", t.dataset.model === key));
+
+      if (downloadBtn) {
+        downloadBtn.href = meta.url;
+        downloadBtn.setAttribute("download", meta.fileName);
+      }
 
       if (modelCache[key]) {
         mountObject(modelCache[key]);
         return;
       }
 
-      if (!gltfLoader || !modelUrls[key]) return;
+      if (!gltfLoader) return;
       gltfLoader.load(
-        modelUrls[key],
+        meta.url,
         (gltf) => {
           modelCache[key] = gltf.scene;
           if (currentModelKey === key) {
@@ -1264,8 +1772,13 @@
       });
     });
 
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", (e) => e.stopPropagation());
+    }
+
     loadNamedModel("streamdeck");
 
+    // Silent drag-and-drop local .glb preview support
     function loadGlbFile(file) {
       if (!file || !gltfLoader) return;
       const url = URL.createObjectURL(file);
@@ -1273,14 +1786,6 @@
         modelTabs.forEach((t) => t.classList.remove("active"));
         mountObject(gltf.scene);
         URL.revokeObjectURL(url);
-      });
-    }
-
-    if (fileInput) {
-      fileInput.addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          loadGlbFile(e.target.files[0]);
-        }
       });
     }
 
@@ -1361,24 +1866,35 @@
       camera.aspect = rect.width / rect.height;
       camera.updateProjectionMatrix();
       renderer.setSize(rect.width, rect.height, false);
+      renderer.render(scene, camera);
     }
 
     let isExpanded = false;
+    let closeReparentTimer = null;
+
     function setModalOpen(open) {
       if (!modal || !modalSlot || !cardParent) return;
+      clearTimeout(closeReparentTimer);
       isExpanded = open;
+
       if (open) {
         modalSlot.appendChild(viewerFrame);
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         if (expandBtn) expandBtn.style.display = "none";
+        syncRenderState();
+        requestAnimationFrame(resize);
       } else {
-        cardParent.insertBefore(viewerFrame, cardParent.firstChild);
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
-        if (expandBtn) expandBtn.style.display = "";
+        // Wait for smooth fade/scale-out before moving canvas back into card
+        closeReparentTimer = setTimeout(() => {
+          cardParent.insertBefore(viewerFrame, cardParent.firstChild);
+          if (expandBtn) expandBtn.style.display = "";
+          requestAnimationFrame(resize);
+          syncRenderState();
+        }, 240);
       }
-      requestAnimationFrame(resize);
     }
 
     if (expandBtn) {
@@ -1407,35 +1923,59 @@
       }
     });
 
-    window.__resizeCadViewer = resize;
-    window.__openCadModal = () => setModalOpen(true);
-    window.__updateCadTheme = (theme) => {
-      rebuildGrid(theme);
-      applyMaterialToGroup(rootGroup, theme);
-    };
+    // Smart GPU render loop: only runs when Projekte page or 3D modal is visible
+    let cadRafId = null;
 
-    window.addEventListener("resize", resize);
-    resize();
+    function shouldRenderCad() {
+      if (document.hidden) return false;
+      const projPage = document.getElementById("page-projekte");
+      return isExpanded || (projPage && projPage.classList.contains("active"));
+    }
 
     function animate() {
-      requestAnimationFrame(animate);
+      cadRafId = null;
+      if (!shouldRenderCad()) return;
       if (autoRotate && !isDragging) {
         rootGroup.rotation.y += 0.0045;
       }
       renderer.render(scene, camera);
+      cadRafId = requestAnimationFrame(animate);
     }
-    animate();
+
+    function syncRenderState() {
+      if (shouldRenderCad() && cadRafId === null) {
+        cadRafId = requestAnimationFrame(animate);
+      }
+    }
+
+    document.addEventListener("visibilitychange", syncRenderState);
+
+    window.__resizeCadViewer = resize;
+    window.__openCadModal = () => setModalOpen(true);
+    window.__syncCadRenderState = syncRenderState;
+    window.__updateCadTheme = (theme) => {
+      rebuildGrid(theme);
+      applyMaterialToGroup(rootGroup, theme);
+      renderer.render(scene, camera);
+    };
+
+    window.addEventListener("resize", resize);
+    resize();
+    syncRenderState();
   }
 
-  // Initialize
+  // Initialize everything
   applyTheme(currentTheme);
   applyLanguage(currentLang);
+  initCursorBacklight();
+  initSpinningKirby();
   initCadViewer();
+  initGlassCrackEasterEgg();
 
   const initialHash = window.location.hash.replace("#", "").toLowerCase();
   if (routes.includes(initialHash) && initialHash !== "home") {
     navigateTo(initialHash, false);
   } else {
-    requestAnimationFrame(() => updateIndicator(navButtons[0]));
+    requestAnimationFrame(() => updateIndicator(navButtons[0], false));
   }
 })();

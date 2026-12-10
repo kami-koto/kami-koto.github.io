@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="de-CH" data-theme="dark">
+<html lang="de-CH" data-theme="dark" data-ui="frosted">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows</title>
   <meta name="description" content="Technisches Portfolio von Daniil Anhurets (Region Zürich) - PC-Systemtechnik, Windows-Optimierung, 3D-CAD (Fusion 360), strukturierte Datenverwaltung und lokale KI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,29 +11,91 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Hidden SVG Liquid Glass Optical Refraction Filter (Chromium only) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="cursor-backlight" id="cursor-backlight" aria-hidden="true"></div>
   <div class="dot-grid" aria-hidden="true"></div>
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Sticky Liquid Glass Header -->
+  <!-- Sticky Header (Desktop: Brand + Nav + Controls | Mobile: Brand + Controls, Nav floats at bottom) -->
   <header class="navbar glass-surface">
     <div class="container nav-inner">
       <button class="brand" data-target="home" aria-label="Home">
-        <span class="brand-mark">DA</span>
+        <span class="kirby-wrap" aria-hidden="true">
+          <canvas id="kirby-canvas" width="88" height="88" class="brand-kirby"></canvas>
+        </span>
         <span class="brand-text">
           <span class="brand-name">Daniil Anhurets</span>
           <span class="brand-sub">Zürich · CH</span>
         </span>
       </button>
 
-      <nav class="nav-links glass-pill" aria-label="Navigation">
+      <nav class="nav-links glass-pill" id="main-nav" aria-label="Navigation">
         <div class="nav-indicator" id="nav-indicator" aria-hidden="true"></div>
-        <button class="nav-btn active" data-target="home" data-index="0" data-i18n="nav.home">Übersicht</button>
-        <button class="nav-btn" data-target="projekte" data-index="1" data-i18n="nav.projects">Projekte</button>
-        <button class="nav-btn" data-target="kompetenzen" data-index="2" data-i18n="nav.skills">Kompetenzen</button>
-        <button class="nav-btn" data-target="werdegang" data-index="3" data-i18n="nav.timeline">Werdegang</button>
-        <button class="nav-btn" data-target="kontakt" data-index="4" data-i18n="nav.contact">Kontakt</button>
+        <button class="nav-btn active" data-target="home" data-index="0">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="nav.home">Übersicht</span>
+        </button>
+
+        <button class="nav-btn" data-target="projekte" data-index="1">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+              <path d="m2 17 10 5 10-5"></path>
+              <path d="m2 12 10 5 10-5"></path>
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="nav.projects">Projekte</span>
+        </button>
+
+        <button class="nav-btn" data-target="kompetenzen" data-index="2">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="nav.skills">Kompetenzen</span>
+        </button>
+
+        <button class="nav-btn" data-target="werdegang" data-index="3">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="nav.timeline">Werdegang</span>
+        </button>
+
+        <button class="nav-btn" data-target="kontakt" data-index="4">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+          <span class="nav-text" data-i18n="nav.contact">Kontakt</span>
+        </button>
       </nav>
 
       <div class="nav-controls">
@@ -181,10 +243,9 @@
               <button type="button" class="hud-btn glass-pill" id="btn-wireframe">Wireframe</button>
               <button type="button" class="hud-btn glass-pill" id="btn-reset-cam">Reset</button>
               <button type="button" class="hud-btn glass-pill" id="btn-expand-3d" data-i18n="viewer.expand">Vollbild ⤢</button>
-              <label class="hud-btn glass-pill" title="Eigene .glb Datei lokal testen">
-                <span>+.GLB</span>
-                <input type="file" id="glb-file-input" accept=".glb,.gltf" hidden />
-              </label>
+              <a class="hud-btn glass-pill hud-download-btn" id="btn-download-glb" href="assets/streamdeck.glb" download="StreamDeck_Mk2.glb" title="3D-Modell (.glb) herunterladen">
+                <span data-i18n="viewer.download">↓ .GLB</span>
+              </a>
             </div>
           </div>
 
@@ -208,7 +269,7 @@
           </div>
         </article>
 
-        <!-- Card 2 (Featured Large): Real Hardware Screenshots (VF Curve + MSI Afterburner) -->
+        <!-- Card 2 (Featured Large): Real Hardware Screenshots -->
         <article class="project-card span-3 interactive-card">
           <div class="media-frame hw-gallery-frame">
             <img id="hw-preview-img" src="assets/shot-hardware-curve.png" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" />
@@ -464,7 +525,7 @@
       </div>
 
       <div class="timeline">
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date" data-i18n="t1.date">10.2026 - aktuell</div>
           <div class="timeline-content">
             <h3 data-i18n="t1.title">Intensiv-Abendkurs Deutsch (Niveau B1.2)</h3>
@@ -473,7 +534,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">23.11 - 27.11.2026</div>
           <div class="timeline-content">
             <h3 data-i18n="t2.title">Website Development Kurs (15 Stunden, mit Zertifikat)</h3>
@@ -482,7 +543,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">25.11.2026</div>
           <div class="timeline-content">
             <h3 data-i18n="t3a.title">ICT-Schnuppertag (Applikations- &amp; Plattformentwicklung)</h3>
@@ -491,7 +552,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">19.11.2026</div>
           <div class="timeline-content">
             <h3 data-i18n="t3b.title">ICT-Schnuppertag</h3>
@@ -500,7 +561,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">07.2025 - 12.2025</div>
           <div class="timeline-content">
             <h3 data-i18n="t4.title">Programm START! Berufsbildung</h3>
@@ -509,7 +570,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">08.2024 - 07.2025</div>
           <div class="timeline-content">
             <h3 data-i18n="t6.title">Praktisches Berufsvorbereitungsjahr (Profil GHH)</h3>
@@ -518,7 +579,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">05.12.2024</div>
           <div class="timeline-content">
             <h3 data-i18n="t5.title">Schnupperlehre Printmedienpraktiker EBA (1 Tag)</h3>
@@ -527,7 +588,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">09.2022 - 06.2024</div>
           <div class="timeline-content">
             <h3 data-i18n="t7.title">Vollständige allgemeine mittlere Bildung (Automatisierungstechnik &amp; IT)</h3>
@@ -536,7 +597,7 @@
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item interactive-card">
           <div class="timeline-date">09.2013 - 06.2022</div>
           <div class="timeline-content">
             <h3 data-i18n="t8.title">Grund- und Sekundarschulbildung (Schulabschluss)</h3>
@@ -546,7 +607,6 @@
         </div>
       </div>
 
-      <!-- Verified Documents & Reference Summary -->
       <div class="dossier-summary interactive-card">
         <div>
           <span class="mono-tag accent-tag" data-i18n="dossier.tag">NACHWEISE &amp; REFERENZ (AUF ANFRAGE)</span>
@@ -584,19 +644,22 @@
         </p>
 
         <div class="contact-meta-grid">
-          <div class="meta-box interactive-card">
+          <div class="meta-box interactive-card" tabindex="0">
             <span class="meta-label" data-i18n="contact.mName">NAME</span>
             <span class="meta-value">Daniil Anhurets</span>
           </div>
-          <div class="meta-box interactive-card">
+          <div class="meta-box interactive-card" tabindex="0">
             <span class="meta-label" data-i18n="contact.mLoc">STANDORT</span>
             <span class="meta-value" data-i18n="contact.vLoc">8127 Forch (Region Zürich)</span>
           </div>
-          <div class="meta-box interactive-card">
-            <span class="meta-label">E-MAIL</span>
+          <div class="meta-box interactive-card meta-box-copy" id="meta-copy-email" data-email="daniil.anhurets@gmail.com" role="button" tabindex="0">
+            <div class="meta-head-row">
+              <span class="meta-label">E-MAIL</span>
+              <span class="meta-copy-badge" id="meta-copy-badge" data-i18n="contact.tapCopy">Tippen zum Kopieren</span>
+            </div>
             <span class="meta-value">daniil.anhurets@gmail.com</span>
           </div>
-          <div class="meta-box interactive-card">
+          <div class="meta-box interactive-card" tabindex="0">
             <span class="meta-label" data-i18n="contact.mPermit">ARBEITSBEWILLIGUNG</span>
             <span class="meta-value" data-i18n="contact.vPermit">Schutzstatus S (ohne Kontingente, Online-Meldung)</span>
           </div>
@@ -649,7 +712,7 @@
           <button type="button" class="model-tab active" data-model="streamdeck">Stream Deck MK.2</button>
           <button type="button" class="model-tab" data-model="maus" data-i18n="viewer.mouseTab">Maus-Teil</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-modal" data-i18n="viewer.close">Schliessen ✕</button>
+        <button type="button" class="modal-close-btn" id="btn-close-modal"><span data-i18n="viewer.close">Schliessen</span><svg class="close-x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-canvas-slot" id="modal-canvas-slot"></div>
     </div>
@@ -660,7 +723,7 @@
     <div class="detail-shell glass-surface">
       <div class="modal-header">
         <span class="mono-tag accent-tag" id="detail-eyebrow">TECHNICAL DETAILS</span>
-        <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-detail" data-i18n="viewer.close">Schliessen ✕</button>
+        <button type="button" class="modal-close-btn" id="btn-close-detail"><span data-i18n="viewer.close">Schliessen</span><svg class="close-x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="detail-scroll" id="detail-body"></div>
     </div>
@@ -671,7 +734,7 @@
     <div class="lightbox-shell glass-surface">
       <div class="modal-header">
         <span class="mono-tag accent-tag" id="lightbox-caption">SCREENSHOT</span>
-        <button type="button" class="btn btn-secondary btn-md glass-btn" id="btn-close-lightbox" data-i18n="viewer.close">Schliessen ✕</button>
+        <button type="button" class="modal-close-btn" id="btn-close-lightbox"><span data-i18n="viewer.close">Schliessen</span><svg class="close-x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="lightbox-img-wrap">
         <img id="lightbox-img" src="" alt="Screenshot Zoom" />
