@@ -21,16 +21,19 @@
   <meta name="twitter:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
   <meta name="twitter:description" content="Technisches Portfolio (Region Zürich): 3D-CAD (Fusion 360), PC-Systemtechnik, C++17/OCR Fork &amp; Daten-Workflows." />
   <meta name="twitter:image" content="https://kami-koto.github.io/assets/og-preview.png" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
-  <!-- Hidden SVG Liquid Glass Optical Refraction Filter (Chromium only) -->
+  <!-- Hidden SVG Liquid Glass Optical Bevel Lens Filters (Chromium only) -->
   <svg class="svg-defs" aria-hidden="true" width="0" height="0">
     <defs>
-      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise" />
-        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="liquid-glass-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="data:image/png;base64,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" preserveAspectRatio="none" x="0%" y="0%" width="100%" height="100%" result="bevelMap" />
+        <feDisplacementMap in="SourceGraphic" in2="bevelMap" scale="15" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="liquid-glass-bead" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="data:image/png;base64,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" preserveAspectRatio="none" x="0%" y="0%" width="100%" height="100%" result="beadMap" />
+        <feDisplacementMap in="SourceGraphic" in2="beadMap" scale="10" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -41,6 +44,12 @@
   <div class="cursor-topglow" id="cursor-topglow" aria-hidden="true"></div>
   <div class="dot-grid" aria-hidden="true"></div>
   <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Easter Egg #3: Giant Floating Space Kirby revealed at extreme browser zoom-out (25%-33%) -->
+  <div class="zoom-kirby-easter" id="zoom-kirby-easter" aria-hidden="true">
+    <canvas id="giant-kirby-canvas" width="512" height="512" class="giant-kirby-canvas"></canvas>
+    <span class="zoom-kirby-caption" id="zoom-kirby-caption" data-i18n="zoom.caption">OUT OF BOUNDS · ZURÜCK AUF 100%</span>
+  </div>
 
   <!-- Sticky Header (Desktop: Brand + Nav + Controls | Mobile: Brand + Controls, Nav floats at bottom) -->
   <header class="navbar glass-surface">
@@ -113,7 +122,8 @@
       </nav>
 
       <div class="nav-controls">
-        <div class="lang-switch glass-pill" role="group" aria-label="Language">
+        <div class="lang-switch glass-pill" id="lang-switch" role="group" aria-label="Language">
+          <div class="lang-indicator" id="lang-indicator" aria-hidden="true"></div>
           <button type="button" class="lang-btn active" data-lang="de">DE</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="uk">UK</button>
@@ -872,6 +882,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

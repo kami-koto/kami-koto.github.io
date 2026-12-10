@@ -1,4 +1,4 @@
-ПАПКА ASSETS (V8)
+ПАПКА ASSETS (V9)
 
 Уже вшито и работает прямо сейчас:
 - favicon.svg                   (векторный фавикон вкладки в стиле портфолио)
@@ -17,6 +17,6 @@
 - shot-ai.png -> скриншот терминала с llama-server / CUDA
 
 Тест режимов интерфейса через URL:
-- ?ui=liquid   (Chromium Liquid Glass с SVG-преломлением)
+- ?ui=liquid   (Chromium Liquid Glass с оптической линзой по краям)
 - ?ui=frosted  (Safari/Firefox матовое стекло)
 - ?ui=solid    (плотный матовый интерфейс без стекла)

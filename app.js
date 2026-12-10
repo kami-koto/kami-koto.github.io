@@ -177,7 +177,8 @@
       "pager.toContact": "Weiter: Kontakt",
       "pager.toHome": "Zurück zur Übersicht",
       "footer.left": "Daniil Anhurets · Region Zürich",
-      "footer.right": "Systemtechnik · 3D-CAD · Daten-Workflows"
+      "footer.right": "Systemtechnik · 3D-CAD · Daten-Workflows",
+      "zoom.caption": "OUT OF BOUNDS · ZURÜCK AUF 100%"
     },
     en: {
       docTitle: "Daniil Anhurets - Systems Tech, 3D CAD & Data Workflows",
@@ -328,7 +329,8 @@
       "pager.toContact": "Next: Contact",
       "pager.toHome": "Back to Overview",
       "footer.left": "Daniil Anhurets · Zurich Region",
-      "footer.right": "Systems Tech · 3D CAD · Data Workflows"
+      "footer.right": "Systems Tech · 3D CAD · Data Workflows",
+      "zoom.caption": "OUT OF BOUNDS · RETURN TO 100%"
     },
     uk: {
       docTitle: "Данііл Ангурець - Системна техніка, 3D-CAD та дані",
@@ -479,7 +481,8 @@
       "pager.toContact": "Далі: Контакт",
       "pager.toHome": "Назад до огляду",
       "footer.left": "Данііл Ангурець · Регіон Цюрих",
-      "footer.right": "Системна техніка · 3D-CAD · Дані"
+      "footer.right": "Системна техніка · 3D-CAD · Дані",
+      "zoom.caption": "OUT OF BOUNDS · ПОВЕРНИСЬ НА 100%"
     }
   };
 
@@ -888,6 +891,8 @@
   ].filter(Boolean);
 
   const pages = Array.from(document.querySelectorAll(".page"));
+  const langSwitchEl = document.getElementById("lang-switch");
+  const langIndicator = document.getElementById("lang-indicator");
   const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = document.getElementById("theme-label");
@@ -1547,7 +1552,8 @@
       activeBtn.classList.add("nudge-pop");
     });
     if (window.scrollY > 24) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.__refreshZoomKirby) window.__refreshZoomKirby();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -1685,12 +1691,127 @@
     });
 
     updateThemeLabel();
-    requestAnimationFrame(() => syncAllNavIndicators(false));
+    requestAnimationFrame(() => {
+      syncAllNavIndicators(false);
+      updateLangIndicator(true);
+    });
+  }
+
+  function updateLangIndicator(animateStretch = false) {
+    if (!langSwitchEl || !langIndicator) return;
+    const activeBtn = langButtons.find((b) => b.dataset.lang === currentLang);
+    if (!activeBtn) return;
+
+    const parentRect = langSwitchEl.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (parentRect.width === 0 || btnRect.width === 0) return;
+
+    const targetX = btnRect.left - parentRect.left;
+    const targetW = btnRect.width;
+    const prevX = parseFloat(langIndicator.dataset.lastX || String(targetX));
+
+    if (animateStretch && Math.abs(targetX - prevX) > 3) {
+      const dist = Math.min(Math.abs(targetX - prevX), 120);
+      const stretchX = 1 + (dist / 120) * 0.22;
+      const squashY = 1 - (dist / 120) * 0.1;
+      langIndicator.style.width = `${targetW}px`;
+      langIndicator.style.transform = `translateX(${targetX}px) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`;
+      clearTimeout(langIndicator._settleTimer);
+      langIndicator._settleTimer = setTimeout(() => {
+        langIndicator.style.transform = `translateX(${targetX}px) scale(1, 1)`;
+      }, 150);
+    } else {
+      langIndicator.style.width = `${targetW}px`;
+      langIndicator.style.transform = `translateX(${targetX}px) scale(1, 1)`;
+    }
+    langIndicator.dataset.lastX = String(targetX);
+  }
+
+  function triggerLangNudge(btn) {
+    if (!langIndicator || !btn) return;
+    langIndicator.classList.remove("nudge");
+    btn.classList.remove("nudge-pop");
+    void langIndicator.offsetWidth;
+    langIndicator.classList.add("nudge");
+    btn.classList.add("nudge-pop");
   }
 
   langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.lang === currentLang) {
+        triggerLangNudge(btn);
+      } else {
+        applyLanguage(btn.dataset.lang);
+      }
+    });
   });
+
+  // Elastic drag-scrubbing on language pill (matching desktop/mobile nav bar)
+  if (langSwitchEl && langIndicator) {
+    let isLangScrubbing = false;
+    let langStartX = 0;
+    let langMoved = false;
+    let langHovered = null;
+
+    langSwitchEl.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      isLangScrubbing = true;
+      langMoved = false;
+      langStartX = e.clientX;
+      langHovered = btn;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isLangScrubbing) return;
+      if (!langMoved && Math.abs(e.clientX - langStartX) < 6) return;
+      if (!langMoved) {
+        langMoved = true;
+        langIndicator.classList.add("dragging");
+      }
+
+      const barRect = langSwitchEl.getBoundingClientRect();
+      const pad = 4;
+      const indW = langIndicator.getBoundingClientRect().width || 38;
+      const rawX = e.clientX - barRect.left - indW * 0.5;
+      const clampedX = Math.max(pad, Math.min(barRect.width - indW - pad, rawX));
+      langIndicator.style.transform = `translateX(${clampedX}px) scale(1.1, 0.92)`;
+
+      let closest = langHovered;
+      let minDist = Infinity;
+      langButtons.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width * 0.5));
+        if (d < minDist) {
+          minDist = d;
+          closest = b;
+        }
+      });
+      langHovered = closest;
+      langButtons.forEach((b) => b.classList.toggle("active", b === langHovered));
+    });
+
+    function finishLangScrub(commit) {
+      if (!isLangScrubbing) return;
+      isLangScrubbing = false;
+      langIndicator.classList.remove("dragging");
+      if (commit && langMoved && langHovered) {
+        if (langHovered.dataset.lang === currentLang) {
+          updateLangIndicator(false);
+          triggerLangNudge(langHovered);
+        } else {
+          applyLanguage(langHovered.dataset.lang);
+        }
+      } else if (langMoved) {
+        langButtons.forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
+        updateLangIndicator(false);
+      }
+      langMoved = false;
+    }
+
+    window.addEventListener("pointercancel", () => finishLangScrub(false));
+    window.addEventListener("pointerup", () => finishLangScrub(true));
+  }
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -1760,7 +1881,10 @@
     }
   });
 
-  window.addEventListener("resize", () => syncAllNavIndicators(false));
+  window.addEventListener("resize", () => {
+    syncAllNavIndicators(false);
+    updateLangIndicator(false);
+  });
 
   window.addEventListener("hashchange", () => {
     const hashRoute = window.location.hash.replace("#", "").toLowerCase();
@@ -2890,6 +3014,156 @@
     );
   }
 
+
+  // -------------------------------------------------------
+  // Easter Egg #3: Giant Floating Kirby in the Void on Max Browser Zoom-Out
+  // -------------------------------------------------------
+  function initZoomOutKirbyEasterEgg() {
+    const wrap = document.getElementById("zoom-kirby-easter");
+    const canvas = document.getElementById("giant-kirby-canvas");
+    const caption = document.getElementById("zoom-kirby-caption");
+    const mainEl = document.querySelector(".stage-wrapper");
+    if (!wrap || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const CANVAS_RES = 512;
+    canvas.width = CANVAS_RES;
+    canvas.height = CANVAS_RES;
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isActive = false;
+    let rafId = null;
+    let angle = 0;
+    let driftPhase = 0;
+
+    // Gentle floating background stars orbiting Giant Kirby
+    const stars = [
+      { ang: 0.4, rad: 0.43, r: 4.5, spd: 0.008 },
+      { ang: 2.1, rad: 0.46, r: 3.2, spd: -0.006 },
+      { ang: 3.9, rad: 0.41, r: 5.0, spd: 0.005 },
+      { ang: 5.2, rad: 0.45, r: 3.6, spd: -0.009 }
+    ];
+
+    function evaluateZoomOut() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+
+      // Detects 25%-33% zoom-out across 1080p / 1440p / 3440x1440 / MacBook Retina without false triggers on native 4K 100%
+      const extremeZoom =
+        (vw >= 3800 && vh >= 2150) ||
+        (dpr > 0 && dpr <= 0.45 && vh >= 1650);
+
+      if (!extremeZoom) {
+        if (isActive) {
+          isActive = false;
+          wrap.classList.remove("visible");
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+        return;
+      }
+
+      // Place Giant Kirby cleanly in the open void below the shrunken portfolio content
+      const contentBottom = mainEl ? Math.max(0, mainEl.getBoundingClientRect().bottom) : 0;
+      const voidTop = Math.min(vh * 0.42, contentBottom + 90);
+      const voidH = vh - voidTop - 120;
+
+      if (voidH < 420) {
+        if (isActive) {
+          isActive = false;
+          wrap.classList.remove("visible");
+        }
+        return;
+      }
+
+      const cssSize = Math.round(Math.max(480, Math.min(vw * 0.42, voidH * 0.78)));
+      canvas.style.width = `${cssSize}px`;
+      canvas.style.height = `${cssSize}px`;
+      wrap.style.top = `${Math.round(voidTop + voidH * 0.5)}px`;
+      if (caption) {
+        caption.style.fontSize = `${Math.round(Math.max(28, Math.min(82, cssSize * 0.042)))}px`;
+      }
+
+      if (!isActive) {
+        isActive = true;
+        wrap.classList.add("visible");
+        if (rafId === null && !document.hidden) {
+          rafId = requestAnimationFrame(renderGiantKirby);
+        }
+      }
+    }
+
+    function drawFourPointStar(cx, cy, outerR, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.beginPath();
+      const innerR = outerR * 0.36;
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = currentTheme === "paper"
+        ? `rgba(140, 109, 89, ${alpha.toFixed(2)})`
+        : `rgba(245, 224, 202, ${alpha.toFixed(2)})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderGiantKirby() {
+      rafId = null;
+      if (!isActive || document.hidden) return;
+
+      drawKirby3D(ctx, CANVAS_RES, angle, reducedMotion ? 0 : 1.4, 0.14, false);
+
+      // Orbiting minimal stars around Giant Kirby
+      const half = CANVAS_RES * 0.5;
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const a = st.ang + driftPhase * st.spd * 12;
+        const sx = half + Math.cos(a) * (CANVAS_RES * st.rad);
+        const sy = half + Math.sin(a) * (CANVAS_RES * st.rad * 0.72);
+        const twinkle = 0.42 + 0.4 * Math.sin(driftPhase * 2.4 + i * 1.7);
+        drawFourPointStar(sx, sy, st.r * 2.1, twinkle);
+      }
+
+      if (!reducedMotion) {
+        angle += 0.014;
+        driftPhase += 0.02;
+        const floatY = Math.sin(driftPhase * 0.9) * 18;
+        const tiltDeg = Math.sin(driftPhase * 0.55) * 4.5;
+        canvas.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
+        rafId = requestAnimationFrame(renderGiantKirby);
+      }
+    }
+
+    window.addEventListener("resize", evaluateZoomOut);
+    window.addEventListener("scroll", () => { if (isActive) evaluateZoomOut(); }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", evaluateZoomOut);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && isActive && rafId === null) {
+        rafId = requestAnimationFrame(renderGiantKirby);
+      }
+    });
+
+    // Re-evaluate after page navigation (content height changes)
+    const origNav = window.addEventListener;
+    window.addEventListener("hashchange", () => setTimeout(evaluateZoomOut, 120));
+    window.__refreshZoomKirby = () => setTimeout(evaluateZoomOut, 80);
+
+    evaluateZoomOut();
+  }
+
   // Initialize everything
   applyTheme(currentTheme);
   applyLanguage(currentLang);
@@ -2898,11 +3172,15 @@
   initCadViewer();
   initGlassCrackEasterEgg();
   initSwipeAndKeyboardNav();
+  initZoomOutKirbyEasterEgg();
 
   const initialHash = window.location.hash.replace("#", "").toLowerCase();
   if (routes.includes(initialHash) && initialHash !== "home") {
     navigateTo(initialHash, false);
   } else {
-    requestAnimationFrame(() => syncAllNavIndicators(false));
+    requestAnimationFrame(() => {
+      syncAllNavIndicators(false);
+      updateLangIndicator(false);
+    });
   }
 })();
