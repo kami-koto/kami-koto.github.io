@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta name="theme-color" content="#0f0d0b" />
+  <meta name="theme-color" id="meta-theme-color" content="#0f0d0b" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kami-koto.github.io/" />
   <meta property="og:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
   <meta name="twitter:description" content="Technisches Portfolio (Region Zürich): 3D-CAD (Fusion 360), PC-Systemtechnik, C++17/OCR Fork &amp; Daten-Workflows." />
   <meta name="twitter:image" content="https://kami-koto.github.io/assets/og-preview.png" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <!-- Hidden SVG Liquid Glass Optical Refraction Filter (Chromium only) -->
@@ -142,7 +142,7 @@
     <div class="print-masthead" aria-hidden="true">
       <div class="pm-left">
         <strong>Daniil Anhurets</strong>
-        <span>8127 Forch (Region Zürich) · Schutzstatus S (CH)</span>
+        <span data-i18n="print.loc">8127 Forch (Region Zürich) · Schutzstatus S (CH)</span>
       </div>
       <div class="pm-right">
         <span>daniil.anhurets@gmail.com</span>
@@ -209,7 +209,7 @@
             <span class="pill">Windows 11 LTSC</span>
             <span class="pill">Bambu Studio</span>
             <span class="pill">Obsidian / YAML</span>
-            <span class="pill">DE B1.2 · EN B2.2</span>
+            <span class="pill">DE B1.3 · EN B2.2</span>
           </div>
         </article>
 
@@ -266,10 +266,15 @@
 
             <span class="hud-chip glass-pill viewer-dims-chip" id="viewer-dims">142 × 125 × 41 mm · 17'706 tris</span>
 
+            <div class="viewer-loader glass-pill" id="viewer-loader" aria-live="polite">
+              <span class="loader-spin" aria-hidden="true"></span>
+              <span data-i18n="viewer.loading">Lade 3D...</span>
+            </div>
+
             <div class="print-cad-fallback" aria-hidden="true">
-              <strong>3D-CAD-Modelle (Interaktiv auf kami-koto.github.io)</strong>
-              <span>StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17'706 Dreiecke</span>
-              <span>Maus_0.4.3mf · 27.1 × 26.8 × 24.3 mm · 1'598 Dreiecke</span>
+              <strong data-i18n="print.cadTitle">3D-CAD-Modelle (Interaktiv auf kami-koto.github.io)</strong>
+              <span data-i18n="print.cadDeck">StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17'706 Dreiecke</span>
+              <span data-i18n="print.cadMouse">Maus_0.4.3mf · 27.1 × 26.8 × 24.3 mm · 1'598 Dreiecke</span>
             </div>
 
             <div class="viewer-hud-bottom">
@@ -516,7 +521,7 @@
             <h3 data-i18n="skills.c4Title">Sprachen</h3>
           </div>
           <ul class="skill-list">
-            <li data-i18n="skills.c4i1">Deutsch B1.2 (Abendkurs, Hör-/Leseverständnis B2)</li>
+            <li data-i18n="skills.c4i1">Deutsch B1.3 (Abendkurs, Hör-/Leseverständnis B2)</li>
             <li data-i18n="skills.c4i2">Englisch B2.2 Lesen &amp; Hören / B1.1 Sprechen</li>
             <li data-i18n="skills.c4i3">Ukrainisch (Muttersprache)</li>
             <li data-i18n="skills.c4i4">Russisch (Muttersprache)</li>
@@ -548,7 +553,7 @@
         <div class="timeline-item interactive-card">
           <div class="timeline-date" data-i18n="t1.date">10.2026 - aktuell</div>
           <div class="timeline-content">
-            <h3 data-i18n="t1.title">Intensiv-Abendkurs Deutsch (Niveau B1.2)</h3>
+            <h3 data-i18n="t1.title">Intensiv-Abendkurs Deutsch (Niveau B1.2 - B1.3)</h3>
             <p class="timeline-org" data-i18n="t1.org">Italk Sprachschule, Zürich</p>
             <p data-i18n="t1.desc">Gezielter Ausbau von Grammatik, schriftlichem Ausdruck und mündlicher Kommunikation im beruflichen Umfeld.</p>
           </div>
@@ -700,6 +705,11 @@
             <span data-i18n="contact.btnCopy">E-Mail kopieren</span>
           </button>
 
+          <button type="button" class="btn btn-secondary btn-lg glass-btn" id="btn-open-tg">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span data-i18n="contact.btnTelegram">Telegram (QR)</span>
+          </button>
+
           <a class="btn btn-ghost btn-lg" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer">
             <span>GitHub (kami-koto) ↗</span>
           </a>
@@ -729,6 +739,17 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span data-i18n="footer.left">Daniil Anhurets · Region Zürich</span>
+      <div class="footer-links" aria-label="Direct Links">
+        <a class="footer-icon-btn" href="mailto:daniil.anhurets@gmail.com" title="E-Mail" aria-label="E-Mail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <button type="button" class="footer-icon-btn" id="footer-tg-btn" title="Telegram QR" aria-label="Telegram QR">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+        <a class="footer-icon-btn" href="https://github.com/kami-koto" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
       <span class="mono-tag" data-i18n="footer.right">Systemtechnik · 3D-CAD · Daten-Workflows</span>
     </div>
   </footer>
@@ -829,8 +850,28 @@
     </div>
   </div>
 
+  <!-- Telegram QR Contact Modal -->
+  <div class="modal-backdrop" id="telegram-modal" aria-hidden="true">
+    <div class="qr-shell glass-surface">
+      <div class="modal-header">
+        <span class="mono-tag accent-tag" data-i18n="tg.eyebrow">DIREKTKONTAKT · TELEGRAM</span>
+        <button type="button" class="modal-close-btn" id="btn-close-tg"><span data-i18n="viewer.close">Schliessen</span><svg class="close-x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="qr-modal-body">
+        <div class="qr-card-frame">
+          <img id="tg-qr-img" src="assets/telegram-qr-dark.png" alt="Telegram QR Code" />
+        </div>
+        <h3 class="qr-title" data-i18n="tg.title">Telegram Direktkontakt</h3>
+        <p class="qr-hint" data-i18n="tg.hint">QR-Code mit dem Smartphone scannen oder direkt im Messenger öffnen.</p>
+        <a class="btn btn-primary btn-md" href="https://t.me/gguano" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="tg.open">In Telegram öffnen ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

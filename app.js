@@ -64,6 +64,7 @@
       "viewer.zoom": "Zoom ⤢",
       "viewer.close": "Schliessen",
       "viewer.download": "↓ .GLB",
+      "viewer.loading": "Lade 3D...",
       "p1.tag": "3D-CAD · Prototyping · FDM-Druck",
       "p1.title": "Parametrische 3D-Konstruktion (Autodesk Fusion 360)",
       "p1.desc": "Funktionale Bauteile von Grund auf konstruiert (Monitor-Halterung für Elgato Stream Deck MK.2, 142×125×41 mm, sowie passgenaue Maus-Komponenten). Parametrische Historie, FDM-Toleranzen und Slicing für Bambu Lab.",
@@ -106,7 +107,7 @@
       "skills.c3i4": "HTML5 & CSS3 (Grundlagen)",
       "skills.c3i5": "GitHub, foobar2000 & Mp3tag (Batch-Workflows)",
       "skills.c4Title": "Sprachen",
-      "skills.c4i1": "Deutsch B1.2 (Abendkurs, Hör-/Leseverständnis B2)",
+      "skills.c4i1": "Deutsch B1.3 (Abendkurs, Hör-/Leseverständnis B2)",
       "skills.c4i2": "Englisch B2.2 Lesen & Hören / B1.1 Sprechen",
       "skills.c4i3": "Ukrainisch (Muttersprache)",
       "skills.c4i4": "Russisch (Muttersprache)",
@@ -114,7 +115,7 @@
       "timeline.title": "Werdegang & Praxiseinblicke",
       "timeline.desc": "Vollständiger Bildungsweg in der Ukraine und der Schweiz sowie dokumentierte ICT-Praxiseinblicke.",
       "t1.date": "10.2026 - aktuell",
-      "t1.title": "Intensiv-Abendkurs Deutsch (Niveau B1.2)",
+      "t1.title": "Intensiv-Abendkurs Deutsch (Niveau B1.2 - B1.3)",
       "t1.org": "Italk Sprachschule, Zürich",
       "t1.desc": "Gezielter Ausbau von Grammatik, schriftlichem Ausdruck und mündlicher Kommunikation im beruflichen Umfeld.",
       "t2.title": "Website Development Kurs (15 Stunden, mit Zertifikat)",
@@ -161,6 +162,16 @@
       "code.copy": "Skript kopieren",
       "code.copied": "Kopiert!",
       "detail.codeTitle": "AUTOMATION SCRIPT · mega_exporter.py",
+      "detail.compareTitle": "TELEMETRIE · STOCK VS. CUSTOM",
+      "contact.btnTelegram": "Telegram (QR)",
+      "tg.eyebrow": "DIREKTKONTAKT · TELEGRAM",
+      "tg.title": "Telegram Direktkontakt",
+      "tg.hint": "QR-Code mit dem Smartphone scannen oder direkt im Messenger öffnen.",
+      "tg.open": "In Telegram öffnen ↗",
+      "print.loc": "8127 Forch (Region Zürich) · Schutzstatus S (CH)",
+      "print.cadTitle": "3D-CAD-Modelle (Interaktiv auf kami-koto.github.io)",
+      "print.cadDeck": "StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17'706 Dreiecke",
+      "print.cadMouse": "Maus_0.4.3mf · 27.1 × 26.8 × 24.3 mm · 1'598 Dreiecke",
       "pager.toSkills": "Weiter: Kompetenzen",
       "pager.toTimeline": "Weiter: Werdegang",
       "pager.toContact": "Weiter: Kontakt",
@@ -204,6 +215,7 @@
       "viewer.zoom": "Zoom ⤢",
       "viewer.close": "Close",
       "viewer.download": "↓ .GLB",
+      "viewer.loading": "Loading 3D...",
       "p1.tag": "3D CAD · Prototyping · FDM Printing",
       "p1.title": "Parametric 3D CAD Design (Autodesk Fusion 360)",
       "p1.desc": "Functional parts designed from scratch (monitor mount for Elgato Stream Deck MK.2, 142×125×41 mm, and custom mouse components). Parametric history, FDM tolerances, and Bambu Lab slicing.",
@@ -246,7 +258,7 @@
       "skills.c3i4": "HTML5 & CSS3 (Fundamentals)",
       "skills.c3i5": "GitHub, foobar2000 & Mp3tag (Batch Workflows)",
       "skills.c4Title": "Languages",
-      "skills.c4i1": "German B1.2 (Evening course, B2 listening/reading)",
+      "skills.c4i1": "German B1.3 (Evening course, B2 listening/reading)",
       "skills.c4i2": "English B2.2 Reading & Listening / B1.1 Speaking",
       "skills.c4i3": "Ukrainian (Native)",
       "skills.c4i4": "Russian (Native)",
@@ -254,7 +266,7 @@
       "timeline.title": "Background & Practical Experience",
       "timeline.desc": "Complete academic background in Ukraine and Switzerland alongside documented ICT trial days.",
       "t1.date": "10.2026 - present",
-      "t1.title": "Intensive Evening German Course (Level B1.2)",
+      "t1.title": "Intensive Evening German Course (Level B1.2 - B1.3)",
       "t1.org": "Italk Sprachschule, Zurich",
       "t1.desc": "Focused improvement in grammar, written expression, and spoken communication for workplace contexts.",
       "t2.title": "Website Development Course (15 Hours, Certified)",
@@ -301,6 +313,16 @@
       "code.copy": "Copy Script",
       "code.copied": "Copied!",
       "detail.codeTitle": "AUTOMATION SCRIPT · mega_exporter.py",
+      "detail.compareTitle": "TELEMETRY · STOCK VS. CUSTOM",
+      "contact.btnTelegram": "Telegram (QR)",
+      "tg.eyebrow": "DIRECT CONTACT · TELEGRAM",
+      "tg.title": "Telegram Direct Contact",
+      "tg.hint": "Scan the QR code with your phone or open the chat directly.",
+      "tg.open": "Open in Telegram ↗",
+      "print.loc": "8127 Forch (Zurich Region, CH) · Permit S",
+      "print.cadTitle": "3D CAD Models (Interactive at kami-koto.github.io)",
+      "print.cadDeck": "StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17,706 Triangles",
+      "print.cadMouse": "Maus_0.4.3mf · 27.1 × 26.8 × 24.3 mm · 1,598 Triangles",
       "pager.toSkills": "Next: Skills",
       "pager.toTimeline": "Next: Background",
       "pager.toContact": "Next: Contact",
@@ -344,6 +366,7 @@
       "viewer.zoom": "Збільшити ⤢",
       "viewer.close": "Закрити",
       "viewer.download": "↓ .GLB",
+      "viewer.loading": "Завантаження 3D...",
       "p1.tag": "3D-CAD · Прототипування · FDM-друк",
       "p1.title": "Параметричне 3D-моделювання (Autodesk Fusion 360)",
       "p1.desc": "Функціональні деталі спроєктовані з нуля (кріплення на монітор для Elgato Stream Deck MK.2, 142×125×41 мм, та елементи миші). Параметрична історія, допуски під FDM і слайсинг для Bambu Lab.",
@@ -386,7 +409,7 @@
       "skills.c3i4": "HTML5 та CSS3 (основи)",
       "skills.c3i5": "GitHub, foobar2000 та Mp3tag (пакетна обробка)",
       "skills.c4Title": "Мови",
-      "skills.c4i1": "Німецька B1.2 (вечірній курс, розуміння на рівні B2)",
+      "skills.c4i1": "Німецька B1.3 (вечірній курс, розуміння на рівні B2)",
       "skills.c4i2": "Англійська B2.2 читання та аудіо / B1.1 розмовна",
       "skills.c4i3": "Українська (рідна)",
       "skills.c4i4": "Російська (рідна)",
@@ -394,7 +417,7 @@
       "timeline.title": "Шлях і практичний досвід",
       "timeline.desc": "Повний освітній шлях в Україні та Швейцарії, а також задокументовані практичні ICT-дні.",
       "t1.date": "10.2026 - дотепер",
-      "t1.title": "Інтенсивний вечірній курс німецької (рівень B1.2)",
+      "t1.title": "Інтенсивний вечірній курс німецької (рівень B1.2 - B1.3)",
       "t1.org": "Italk Sprachschule, Цюрих",
       "t1.desc": "Системний розвиток граматики, ділового письма та усної комунікації для робочого середовища.",
       "t2.title": "Курс Website Development (15 годин, із сертифікатом)",
@@ -441,6 +464,16 @@
       "code.copy": "Копіювати скрипт",
       "code.copied": "Скопійовано!",
       "detail.codeTitle": "СКРИПТ АВТОМАТИЗАЦІЇ · mega_exporter.py",
+      "detail.compareTitle": "ТЕЛЕМЕТРІЯ · STOCK VS. CUSTOM",
+      "contact.btnTelegram": "Telegram (QR)",
+      "tg.eyebrow": "ПРЯМИЙ КОНТАКТ · TELEGRAM",
+      "tg.title": "Прямий зв'язок у Telegram",
+      "tg.hint": "Відскануй QR-код камерою телефону або відкрий чат напряму.",
+      "tg.open": "Відкрити в Telegram ↗",
+      "print.loc": "8127 Forch (регіон Цюрих, Швейцарія) · Статус S",
+      "print.cadTitle": "3D-CAD моделі (Інтерактивно на kami-koto.github.io)",
+      "print.cadDeck": "StreamDeck_Mk2.3mf · 142 × 125 × 41 мм · 17'706 трикутників",
+      "print.cadMouse": "Maus_0.4.3mf · 27.1 × 26.8 × 24.3 мм · 1'598 трикутників",
       "pager.toSkills": "Далі: Навички",
       "pager.toTimeline": "Далі: Досвід",
       "pager.toContact": "Далі: Контакт",
@@ -538,6 +571,13 @@
           "Heimnetzwerk-Konfiguration mit FRITZ!Box + TP-Link AX1500 und sauber getrenntem Gast-/IoT-WLAN."
         ],
         stack: ["Ryzen 7 7800X3D", "RTX 5080", "MSI Afterburner", "3DMark Steel Nomad", "CapFrameX", "Windows 11 LTSC", "FRITZ!Box", "YubiKey FIDO2"],
+        compareHeaders: ["Parameter", "Stock", "Custom Tuning", "Effekt"],
+        comparison: [
+          { metric: "Leistungsaufnahme (TGP)", stock: "~400 W", custom: "~290 W", delta: "↓ -27%" },
+          { metric: "GPU-Spannung (VF-Kurve)", stock: "~1.05 V", custom: "950 mV", delta: "↓ -10%" },
+          { metric: "GPU / VRAM-Takt", stock: "Stock Boost", custom: "3007 MHz / +1450", delta: "↑ OC" },
+          { metric: "3DMark Steel Nomad (20 Loops)", stock: "Pass ≥ 97.0%", custom: "98.8% Score", delta: "✓ Stabil" }
+        ],
         gallery: [
           { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
           { src: "assets/shot-hardware-afterburner.png", caption: "MSI Afterburner Profil - RTX 5080 (+1450 MHz VRAM)" }
@@ -562,6 +602,13 @@
           "Home network setup pairing FRITZ!Box with TP-Link AX1500 and a segmented guest/IoT subnet."
         ],
         stack: ["Ryzen 7 7800X3D", "RTX 5080", "MSI Afterburner", "3DMark Steel Nomad", "CapFrameX", "Windows 11 LTSC", "FRITZ!Box", "YubiKey FIDO2"],
+        compareHeaders: ["Metric", "Stock", "Custom Tuning", "Gain"],
+        comparison: [
+          { metric: "Board Power (TGP)", stock: "~400 W", custom: "~290 W", delta: "↓ -27%" },
+          { metric: "GPU Voltage (VF Curve)", stock: "~1.05 V", custom: "950 mV", delta: "↓ -10%" },
+          { metric: "GPU / VRAM Clock", stock: "Stock Boost", custom: "3007 MHz / +1450", delta: "↑ OC" },
+          { metric: "3DMark Steel Nomad (20 Loops)", stock: "Pass ≥ 97.0%", custom: "98.8% Score", delta: "✓ Stable" }
+        ],
         gallery: [
           { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
           { src: "assets/shot-hardware-afterburner.png", caption: "MSI Afterburner Profile - RTX 5080 (+1450 MHz VRAM)" }
@@ -586,6 +633,13 @@
           "Налаштування домашньої мережі (FRITZ!Box + TP-Link AX1500) з ізольованою гостьовою підмережею для IoT-пристроїв."
         ],
         stack: ["Ryzen 7 7800X3D", "RTX 5080", "MSI Afterburner", "3DMark Steel Nomad", "CapFrameX", "Windows 11 LTSC", "FRITZ!Box", "YubiKey FIDO2"],
+        compareHeaders: ["Параметр", "Stock", "Custom тюнінг", "Ефект"],
+        comparison: [
+          { metric: "Енергоспоживання (TGP)", stock: "~400 Вт", custom: "~290 Вт", delta: "↓ -27%" },
+          { metric: "Напруга GPU (VF-крива)", stock: "~1.05 В", custom: "950 mV", delta: "↓ -10%" },
+          { metric: "Частота GPU / VRAM", stock: "Stock Boost", custom: "3007 MHz / +1450", delta: "↑ OC" },
+          { metric: "3DMark Steel Nomad (20 циклів)", stock: "Поріг ≥ 97.0%", custom: "98.8% Score", delta: "✓ Стабільно" }
+        ],
         gallery: [
           { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
           { src: "assets/shot-hardware-afterburner.png", caption: "Профіль MSI Afterburner - RTX 5080 (+1450 MHz VRAM)" }
@@ -816,8 +870,14 @@
   let currentLang = localStorage.getItem("portfolio_lang") || "de";
   if (!i18n[currentLang]) currentLang = "de";
 
-  let currentTheme = localStorage.getItem("portfolio_theme") || "dark";
-  if (currentTheme !== "dark" && currentTheme !== "paper") currentTheme = "dark";
+  const savedTheme = localStorage.getItem("portfolio_theme");
+  const systemLightMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  let currentTheme =
+    savedTheme === "dark" || savedTheme === "paper"
+      ? savedTheme
+      : systemLightMq && systemLightMq.matches
+        ? "paper"
+        : "dark";
 
   const routes = ["home", "projekte", "kompetenzen", "werdegang", "kontakt"];
   let currentIndex = 0;
@@ -1572,12 +1632,31 @@
   // -------------------------------------------------------
   // Theme & Language Switching
   // -------------------------------------------------------
-  function applyTheme(theme) {
+  const metaThemeColor = document.getElementById("meta-theme-color");
+  const tgQrImg = document.getElementById("tg-qr-img");
+
+  function applyTheme(theme, persist = false) {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio_theme", theme);
+    if (persist) {
+      localStorage.setItem("portfolio_theme", theme);
+    }
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", theme === "paper" ? "#ebe4d1" : "#0f0d0b");
+    }
+    if (tgQrImg) {
+      tgQrImg.src = theme === "paper" ? "assets/telegram-qr-paper.png" : "assets/telegram-qr-dark.png";
+    }
     updateThemeLabel();
     if (window.__updateCadTheme) window.__updateCadTheme(theme);
+  }
+
+  if (systemLightMq && systemLightMq.addEventListener) {
+    systemLightMq.addEventListener("change", (e) => {
+      if (!localStorage.getItem("portfolio_theme")) {
+        applyTheme(e.matches ? "paper" : "dark", false);
+      }
+    });
   }
 
   function updateThemeLabel() {
@@ -1615,7 +1694,7 @@
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      applyTheme(currentTheme === "dark" ? "paper" : "dark");
+      applyTheme(currentTheme === "dark" ? "paper" : "dark", true);
     });
   }
 
@@ -2054,6 +2133,40 @@
     }
 
     const dict = i18n[currentLang];
+    let compareHtml = "";
+    if (entry.comparison && entry.comparison.length) {
+      const hdrs = entry.compareHeaders || ["Metric", "Stock", "Custom", "Gain"];
+      compareHtml = `
+        <div class="detail-section">
+          <h4>${dict["detail.compareTitle"]}</h4>
+          <div class="detail-compare-wrap">
+            <table class="detail-compare-table">
+              <thead>
+                <tr>
+                  <th>${hdrs[0]}</th>
+                  <th>${hdrs[1]}</th>
+                  <th>${hdrs[2]}</th>
+                  <th style="text-align:right;">${hdrs[3]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entry.comparison
+                  .map(
+                    (row) => `
+                  <tr>
+                    <td class="cmp-metric">${row.metric}</td>
+                    <td class="cmp-stock">${row.stock}</td>
+                    <td class="cmp-custom">${row.custom}</td>
+                    <td class="cmp-delta"><span class="delta-badge">${row.delta}</span></td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
     let codeHtml = "";
     if (entry.codeSnippet) {
       codeHtml = `
@@ -2096,6 +2209,7 @@
         <h4>${entry.secImplTitle}</h4>
         <ul class="detail-list">${stepsHtml}</ul>
       </div>
+      ${compareHtml}
       ${galleryHtml}
       ${codeHtml}
       <div class="detail-section">
@@ -2234,6 +2348,38 @@
     });
   }
 
+  // Telegram QR Modal
+  const tgModal = document.getElementById("telegram-modal");
+  const openTgBtn = document.getElementById("btn-open-tg");
+  const footerTgBtn = document.getElementById("footer-tg-btn");
+  const closeTgBtn = document.getElementById("btn-close-tg");
+
+  function openTgModal() {
+    if (!tgModal) return;
+    if (tgQrImg) {
+      tgQrImg.src = currentTheme === "paper" ? "assets/telegram-qr-paper.png" : "assets/telegram-qr-dark.png";
+    }
+    tgModal.classList.add("open");
+    tgModal.setAttribute("aria-hidden", "false");
+    syncModalBodyLock();
+  }
+
+  function closeTgModal() {
+    if (!tgModal) return;
+    tgModal.classList.remove("open");
+    tgModal.setAttribute("aria-hidden", "true");
+    syncModalBodyLock();
+  }
+
+  if (openTgBtn) openTgBtn.addEventListener("click", (e) => { e.stopPropagation(); openTgModal(); });
+  if (footerTgBtn) footerTgBtn.addEventListener("click", (e) => { e.stopPropagation(); openTgModal(); });
+  if (closeTgBtn) closeTgBtn.addEventListener("click", closeTgModal);
+  if (tgModal) {
+    tgModal.addEventListener("click", (e) => {
+      if (e.target === tgModal) closeTgModal();
+    });
+  }
+
   // -------------------------------------------------------
   // Interactive 3D CAD Viewer (Real Models + Direct Download + Smart GPU Pause)
   // -------------------------------------------------------
@@ -2249,6 +2395,7 @@
     const resetBtn = document.getElementById("btn-reset-cam");
     const downloadBtn = document.getElementById("btn-download-glb");
     const dimsChip = document.getElementById("viewer-dims");
+    const viewerLoader = document.getElementById("viewer-loader");
     const modelTabs = Array.from(document.querySelectorAll(".model-tab"));
 
     if (!canvas || !viewerFrame || typeof THREE === "undefined") return;
@@ -2372,21 +2519,29 @@
       }
 
       if (modelCache[key]) {
+        if (viewerLoader) viewerLoader.classList.add("hidden");
         mountObject(modelCache[key]);
         return;
       }
 
-      if (!gltfLoader) return;
+      if (!gltfLoader) {
+        if (viewerLoader) viewerLoader.classList.add("hidden");
+        return;
+      }
+      if (viewerLoader) viewerLoader.classList.remove("hidden");
       gltfLoader.load(
         meta.url,
         (gltf) => {
           modelCache[key] = gltf.scene;
           if (currentModelKey === key) {
             mountObject(gltf.scene);
+            if (viewerLoader) viewerLoader.classList.add("hidden");
           }
         },
         undefined,
-        () => {}
+        () => {
+          if (viewerLoader) viewerLoader.classList.add("hidden");
+        }
       );
     }
 
@@ -2519,15 +2674,44 @@
       { passive: false }
     );
 
+    function resetCadCamera() {
+      rootGroup.rotation.set(0, 0, 0);
+      camera.position.copy(defaultCamPos);
+      camera.lookAt(0, 0, 0);
+      autoRotate = true;
+      renderer.render(scene, camera);
+    }
+
     if (resetBtn) {
       resetBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        rootGroup.rotation.set(0, 0, 0);
-        camera.position.copy(defaultCamPos);
-        camera.lookAt(0, 0, 0);
-        autoRotate = true;
+        resetCadCamera();
       });
     }
+
+    // Double-click / double-tap on canvas resets camera cleanly
+    viewerFrame.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".viewer-hud-bottom") || e.target.closest(".viewer-hud-top")) return;
+      resetCadCamera();
+    });
+
+    let lastCadTapTs = 0;
+    let lastCadTapX = 0;
+    let lastCadTapY = 0;
+    viewerFrame.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      if (e.target.closest(".viewer-hud-bottom") || e.target.closest(".viewer-hud-top")) return;
+      if (activePointers.size > 1) return;
+      const now = Date.now();
+      if (now - lastCadTapTs < 300 && Math.hypot(e.clientX - lastCadTapX, e.clientY - lastCadTapY) < 36) {
+        resetCadCamera();
+        lastCadTapTs = 0;
+      } else {
+        lastCadTapTs = now;
+        lastCadTapX = e.clientX;
+        lastCadTapY = e.clientY;
+      }
+    });
 
     function resize() {
       const rect = viewerFrame.getBoundingClientRect();
@@ -2585,6 +2769,8 @@
       if (e.key === "Escape") {
         if (isKirbyRampage && cancelKirbyRampageNow) {
           cancelKirbyRampageNow();
+        } else if (tgModal && tgModal.classList.contains("open")) {
+          closeTgModal();
         } else if (lightboxModal && lightboxModal.classList.contains("open")) {
           closeLightbox();
         } else if (detailModal && detailModal.classList.contains("open")) {

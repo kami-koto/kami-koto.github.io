@@ -1,8 +1,10 @@
-ПАПКА ASSETS (V7)
+ПАПКА ASSETS (V8)
 
 Уже вшито и работает прямо сейчас:
 - favicon.svg                   (векторный фавикон вкладки в стиле портфолио)
-- og-preview.png                (OpenGraph 1200x630 карточка превью для ссылок)
+- og-preview.png                (OpenGraph 1200x630 карточка превью, DE B1.3 · EN B2.2)
+- telegram-qr-dark.png          (брендированный QR Telegram под тёмную тему)
+- telegram-qr-paper.png         (брендированный QR Telegram под светлую тему Paper)
 - streamdeck.glb                (3D-модель крепления Elgato Stream Deck MK.2, 142x125x41 mm)
 - maus.glb                      (3D-модель Maus_0.4, 27.1x26.8x24.3 mm)
 - shot-hardware-curve.png       (реальный график MSI Afterburner VF-Curve 3007 MHz @ 950 mV)
