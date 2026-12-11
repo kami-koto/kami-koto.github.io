@@ -336,7 +336,7 @@
       "footer.right": "Systems Tech · 3D CAD · Data Workflows",
       "zoom.caption": "OUT OF BOUNDS · RETURN TO 100%"
     },
-    uk: {
+    ua: {
       docTitle: "Данііл Ангурець - Системна техніка, 3D-CAD та дані",
       "nav.home": "Огляд",
       "nav.projects": "Проєкти",
@@ -538,7 +538,7 @@
         stack: ["Autodesk Fusion 360", "Bambu Studio", "Bambu Lab A1", "FDM Prototyping", "STEP / 3MF / GLB"],
         action: { type: "open3d", label: "Open Fullscreen 3D Inspector" }
       },
-      uk: {
+      ua: {
         eyebrow: "КЕЙС 01 · 3D-CAD ТА ПРОТОТИПУВАННЯ",
         title: "Параметричне 3D-моделювання (Autodesk Fusion 360)",
         lead: "Проєктування функціональних кріплень та елементів периферії з нуля з чистою параметричною історією та FDM 3D-друком.",
@@ -623,7 +623,7 @@
           { src: "assets/shot-hardware-afterburner.webp", caption: "MSI Afterburner Profile - RTX 5080 (+1450 MHz VRAM)" }
         ]
       },
-      uk: {
+      ua: {
         eyebrow: "КЕЙС 02 · СИСТЕМОТЕХНІКА ТА ТЕЛЕМЕТРІЯ",
         title: "Кастомна робоча станція, андервольтинг і Windows 11 LTSC",
         lead: "Збірка ПК з нуля, ручне налаштування кривої напруги/частоти GPU та повна системна інфраструктура (ОС, ICC-профілі, XML-роутинг аудіо, мережа).",
@@ -708,7 +708,7 @@
         action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Open Repository ↗" },
         secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Release v1.4.0-fork.1 ↗" }
       },
-      uk: {
+      ua: {
         eyebrow: "КЕЙС 03 · OPEN-SOURCE ФОРК (v1.4.0-fork.1)",
         title: "flea-tooltip-fork - C++17 OCR-фікс та PowerShell-патчер",
         lead: "Самостійний open-source форк sammereye/flea-tooltip: ремонт неробочого стокового білда, підтримка RU/EN клієнтів і відтворюваний релізний пайплайн.",
@@ -786,7 +786,7 @@
         codeFile: "mega_exporter.py",
         codeSnippet: MEGA_EXPORTER_CODE
       },
-      uk: {
+      ua: {
         eyebrow: "КЕЙС 04 · БАЗИ ДАНИХ ТА АВТОМАТИЗАЦІЯ АРХІВУ",
         title: "Структуровані бази Obsidian та аудіо-пайплайн на 300 ГБ",
         lead: "Жорсткі стандарти метаданих для сотень Markdown-записів (295+ позицій лише в Games), Python-автоматизація експорту та перевірений lossless-архів.",
@@ -853,7 +853,7 @@
         ],
         stack: ["llama.cpp", "CUDA", "Ollama", "GGUF Quantization", "Local API", "Prompt Engineering"]
       },
-      uk: {
+      ua: {
         eyebrow: "КЕЙС 05 · ЛОКАЛЬНА ШІ-ІНФРАСТРУКТУРА",
         title: "Локальний запуск і тюнінг Open-Source мовних моделей",
         lead: "Автономний GPU-інференс через llama.cpp та Ollama з повним контролем приватності, квантизації та контекстного вікна.",
@@ -877,14 +877,18 @@
   };
 
   function detectInitialLang() {
-    const saved = localStorage.getItem("portfolio_lang");
+    let saved = localStorage.getItem("portfolio_lang");
+    if (saved === "uk") {
+      saved = "ua";
+      localStorage.setItem("portfolio_lang", "ua");
+    }
     if (saved && i18n[saved]) return saved;
     const langs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || ""];
     for (const raw of langs) {
       const code = String(raw || "").toLowerCase();
-      if (code.startsWith("uk") || code.startsWith("ru")) return "uk";
+      if (code.startsWith("uk") || code.startsWith("ru")) return "ua";
       if (code.startsWith("en")) return "en";
       if (code.startsWith("de")) return "de";
     }
@@ -902,7 +906,18 @@
         ? "paper"
         : "dark";
 
-  const routes = ["home", "projekte", "kompetenzen", "werdegang", "kontakt"];
+  const routes = ["home", "projects", "skills", "background", "contact"];
+  const routeAliases = {
+    projekte: "projects",
+    kompetenzen: "skills",
+    werdegang: "background",
+    kontakt: "contact"
+  };
+
+  function resolveRoute(raw) {
+    const clean = String(raw || "").replace(/^#/, "").trim().toLowerCase();
+    return routeAliases[clean] || clean;
+  }
   let currentIndex = 0;
 
   const navContainers = [
@@ -1595,8 +1610,7 @@
       activeBtn.classList.add("nudge-pop");
     });
     if (window.scrollY > 24) {
-      if (window.__refreshZoomKirby) window.__refreshZoomKirby();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -1720,7 +1734,7 @@
     if (persist) {
       localStorage.setItem("portfolio_lang", lang);
     }
-    document.documentElement.lang = lang === "de" ? "de-CH" : lang;
+    document.documentElement.lang = lang === "de" ? "de-CH" : lang === "ua" ? "uk" : lang;
     const dict = i18n[lang];
     document.title = dict.docTitle;
 
@@ -1901,10 +1915,12 @@
       window.__syncCadRenderState();
     }
 
-    if (route === "projekte" && window.__resizeCadViewer) {
-      requestAnimationFrame(() => window.__resizeCadViewer());
+    if (route === "projects") {
+      if (window.__ensureCadLoaded) window.__ensureCadLoaded();
+      if (window.__resizeCadViewer) requestAnimationFrame(() => window.__resizeCadViewer());
     }
 
+    if (window.__refreshZoomKirby) window.__refreshZoomKirby();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1932,9 +1948,10 @@
   });
 
   window.addEventListener("hashchange", () => {
-    const hashRoute = window.location.hash.replace("#", "").toLowerCase();
-    if (routes.includes(hashRoute)) {
-      navigateTo(hashRoute, false);
+    const raw = window.location.hash.replace("#", "").toLowerCase();
+    const resolved = resolveRoute(raw);
+    if (routes.includes(resolved)) {
+      navigateTo(resolved, resolved !== raw);
     }
   });
 
@@ -2223,7 +2240,7 @@
   if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", () => closeLightbox(false));
   if (lightboxModal) {
     lightboxModal.addEventListener("click", (e) => {
-      if (e.target === lightboxModal) closeLightbox();
+      if (e.target === lightboxModal) closeLightbox(false);
     });
   }
 
@@ -2484,7 +2501,7 @@
   if (closeDetailBtn) closeDetailBtn.addEventListener("click", () => closeDetailModal(false));
   if (detailModal) {
     detailModal.addEventListener("click", (e) => {
-      if (e.target === detailModal) closeDetailModal();
+      if (e.target === detailModal) closeDetailModal(false);
     });
   }
 
@@ -2744,13 +2761,18 @@
       });
     }
 
+    let activeCadMaterial = null;
     function applyMaterialToGroup(group, theme) {
-      const mat = createThemeMaterial(theme);
+      const nextMat = createThemeMaterial(theme);
       group.traverse((child) => {
         if (child.isMesh) {
-          child.material = mat;
+          child.material = nextMat;
         }
       });
+      if (activeCadMaterial && activeCadMaterial !== nextMat) {
+        activeCadMaterial.dispose();
+      }
+      activeCadMaterial = nextMat;
     }
 
     function mountObject(object3d) {
@@ -2828,7 +2850,18 @@
       downloadBtn.addEventListener("click", (e) => e.stopPropagation());
     }
 
-    loadNamedModel("streamdeck");
+    let cadHasLoaded = false;
+    function ensureCadLoaded() {
+      if (cadHasLoaded) return;
+      cadHasLoaded = true;
+      loadNamedModel(currentModelKey);
+    }
+    window.__ensureCadLoaded = ensureCadLoaded;
+
+    const projElInit = document.getElementById("page-projects");
+    if (projElInit && projElInit.classList.contains("active")) {
+      ensureCadLoaded();
+    }
 
     function loadGlbFile(file) {
       if (!file || !gltfLoader) return;
@@ -2939,9 +2972,7 @@
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.08 : 0.92;
         camera.position.multiplyScalar(factor);
-        const len = camera.position.length();
-        if (len < 2.1) camera.position.setLength(2.1);
-        if (len > 8.8) camera.position.setLength(8.8);
+        clampCameraZoom();
       },
       { passive: false }
     );
@@ -3004,6 +3035,7 @@
       isExpanded = open;
 
       if (open) {
+        ensureCadLoaded();
         modalSlot.appendChild(viewerFrame);
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
@@ -3050,7 +3082,7 @@
 
     function shouldRenderCad() {
       if (document.hidden) return false;
-      const projPage = document.getElementById("page-projekte");
+      const projPage = document.getElementById("page-projects");
       return isExpanded || (projPage && projPage.classList.contains("active"));
     }
 
@@ -3298,7 +3330,6 @@
     });
 
     // Re-evaluate after page navigation (content height changes)
-    const origNav = window.addEventListener;
     window.addEventListener("hashchange", () => setTimeout(evaluateZoomOut, 120));
     window.__refreshZoomKirby = () => setTimeout(evaluateZoomOut, 80);
 
@@ -3315,11 +3346,20 @@
   initSwipeAndKeyboardNav();
   initZoomOutKirbyEasterEgg();
 
-  const initialHash = window.location.hash.replace("#", "").toLowerCase();
+  const rawInitialHash = window.location.hash.replace("#", "").toLowerCase();
+  const initialHash = resolveRoute(rawInitialHash);
   if (routes.includes(initialHash) && initialHash !== "home") {
-    navigateTo(initialHash, false);
+    navigateTo(initialHash, initialHash !== rawInitialHash);
   } else {
     requestAnimationFrame(() => {
+      syncAllNavIndicators(false);
+      updateLangIndicator(false);
+    });
+  }
+
+  // Re-align sliding pills once Google Fonts finish loading
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
       syncAllNavIndicators(false);
       updateLangIndicator(false);
     });

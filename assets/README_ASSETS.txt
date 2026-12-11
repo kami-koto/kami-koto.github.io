@@ -1,6 +1,6 @@
 ПАПКА ASSETS (V10)
 
-Уже вшито и работает прямо сейчас:
+Вшито и используется прямо сейчас:
 - favicon.svg                    (векторный фавикон вкладки в стиле портфолио)
 - og-preview.png                 (OpenGraph 1200x630 карточка превью, DE B1.3 · EN B2.2 — строго PNG для мессенджеров)
 - telegram-qr-dark.webp          (брендированный QR Telegram под тёмную тему, WebP)
@@ -12,9 +12,6 @@
 - shot-github.webp               (реальный скриншот репозитория kami-koto/flea-tooltip-fork, WebP)
 - shot-github-release.webp       (реальный скриншот релиза v1.4.0-fork.1 с SHA256, WebP)
 - shot-obsidian.webp             (реальный скриншот таблицы Dataview Games на 295 записей, WebP)
-
-Опционально докинешь сюда позже (подхватится сам без правки кода):
-- shot-ai.png -> скриншот терминала с llama-server / CUDA
 
 Тест режимов интерфейса через URL:
 - ?ui=liquid   (Chromium Liquid Glass с оптической линзой по краям)

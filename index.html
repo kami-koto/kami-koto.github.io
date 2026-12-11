@@ -78,7 +78,7 @@
           <span class="nav-text" data-i18n="nav.home">Übersicht</span>
         </button>
 
-        <button class="nav-btn" data-target="projekte" data-index="1">
+        <button class="nav-btn" data-target="projects" data-index="1">
           <span class="nav-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
@@ -89,7 +89,7 @@
           <span class="nav-text" data-i18n="nav.projects">Projekte</span>
         </button>
 
-        <button class="nav-btn" data-target="kompetenzen" data-index="2">
+        <button class="nav-btn" data-target="skills" data-index="2">
           <span class="nav-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="2"></rect>
@@ -100,7 +100,7 @@
           <span class="nav-text" data-i18n="nav.skills">Kompetenzen</span>
         </button>
 
-        <button class="nav-btn" data-target="werdegang" data-index="3">
+        <button class="nav-btn" data-target="background" data-index="3">
           <span class="nav-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"></circle>
@@ -110,7 +110,7 @@
           <span class="nav-text" data-i18n="nav.timeline">Werdegang</span>
         </button>
 
-        <button class="nav-btn" data-target="kontakt" data-index="4">
+        <button class="nav-btn" data-target="contact" data-index="4">
           <span class="nav-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
@@ -126,7 +126,7 @@
           <div class="lang-indicator" id="lang-indicator" aria-hidden="true"></div>
           <button type="button" class="lang-btn active" data-lang="de">DE</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="ua">UA</button>
         </div>
 
         <button type="button" class="theme-toggle glass-pill" id="theme-toggle" aria-label="Theme wechseln" title="Dark / Paper Theme">
@@ -174,7 +174,7 @@
         </p>
 
         <div class="hero-actions">
-          <button class="btn btn-primary btn-lg" data-target="projekte">
+          <button class="btn btn-primary btn-lg" data-target="projects">
             <span data-i18n="hero.ctaProjects">Projekte &amp; 3D-Modelle ansehen</span>
             <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
@@ -188,12 +188,12 @@
             <span>GitHub</span>
           </a>
 
-          <button class="btn btn-ghost btn-lg" data-target="kontakt" data-i18n="hero.ctaContact">Kontakt &amp; Dossier</button>
+          <button class="btn btn-ghost btn-lg" data-target="contact" data-i18n="hero.ctaContact">Kontakt &amp; Dossier</button>
         </div>
       </div>
 
       <div class="overview-grid">
-        <article class="overview-card interactive-card" data-target="projekte" tabindex="0" role="button">
+        <article class="overview-card interactive-card" data-target="projects" tabindex="0" role="button">
           <div class="card-top-meta">
             <span class="mono-tag accent-tag" data-i18n="home.card1Tag">01 · PROJEKTE &amp; 3D</span>
             <span class="arrow-circle" aria-hidden="true">→</span>
@@ -208,7 +208,7 @@
           </div>
         </article>
 
-        <article class="overview-card interactive-card" data-target="kompetenzen" tabindex="0" role="button">
+        <article class="overview-card interactive-card" data-target="skills" tabindex="0" role="button">
           <div class="card-top-meta">
             <span class="mono-tag accent-tag" data-i18n="home.card2Tag">02 · KOMPETENZEN</span>
             <span class="arrow-circle" aria-hidden="true">→</span>
@@ -223,7 +223,7 @@
           </div>
         </article>
 
-        <article class="overview-card interactive-card" data-target="werdegang" tabindex="0" role="button">
+        <article class="overview-card interactive-card" data-target="background" tabindex="0" role="button">
           <div class="card-top-meta">
             <span class="mono-tag accent-tag" data-i18n="home.card3Tag">03 · WERDEGANG</span>
             <span class="arrow-circle" aria-hidden="true">→</span>
@@ -243,7 +243,7 @@
           <span class="mono-tag accent-tag" data-i18n="home.ctaMeta">REGION ZÜRICH · 8127 FORCH · SCHUTZSTATUS S</span>
           <p class="cta-bar-text" data-i18n="home.ctaText">Offen für IT 1st Level Support, Hardware-Rollout, Technik &amp; Montage, 3D-CAD sowie Lehrstelle Informatiker EFZ.</p>
         </div>
-        <button class="btn btn-primary btn-lg" data-target="kontakt">
+        <button class="btn btn-primary btn-lg" data-target="contact">
           <span data-i18n="home.ctaBtn">Direkt kontaktieren</span>
           <span aria-hidden="true">→</span>
         </button>
@@ -251,7 +251,7 @@
     </section>
 
     <!-- PAGE 1: PROJEKTE -->
-    <section class="page" id="page-projekte" data-route="projekte" data-index="1">
+    <section class="page" id="page-projects" data-route="projects" data-index="1">
       <div class="page-header">
         <div>
           <span class="mono-tag accent-tag" data-i18n="projects.eyebrow">AUSGEWÄHLTE ARBEITEN · 01 - 05</span>
@@ -333,7 +333,7 @@
         <!-- Card 2 (Featured Large): Real Hardware Screenshots -->
         <article class="project-card span-3 interactive-card">
           <div class="media-frame hw-gallery-frame">
-            <img id="hw-preview-img" src="assets/shot-hardware-curve.webp" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" />
+            <img id="hw-preview-img" src="assets/shot-hardware-curve.webp" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" loading="lazy" decoding="async" />
             <div class="viewer-hud-top">
               <div class="model-switcher glass-pill" role="group" aria-label="Hardware Screenshot wählen">
                 <button type="button" class="hw-tab active" data-hw-src="assets/shot-hardware-curve.webp" data-hw-fit="cover">VF-Curve (950 mV)</button>
@@ -372,7 +372,7 @@
         <!-- Card 3: GitHub Fork (Real Repo & Release Screenshots) -->
         <article class="project-card span-2 interactive-card">
           <div class="media-frame gh-gallery-frame">
-            <img id="gh-preview-img" src="assets/shot-github.webp" alt="kami-koto/flea-tooltip-fork GitHub Repository" class="img-top-cover" />
+            <img id="gh-preview-img" src="assets/shot-github.webp" alt="kami-koto/flea-tooltip-fork GitHub Repository" class="img-top-cover" loading="lazy" decoding="async" />
             <div class="viewer-hud-top">
               <div class="model-switcher glass-pill" role="group" aria-label="GitHub Ansicht wählen">
                 <button type="button" class="gh-tab active" data-gh-src="assets/shot-github.webp" data-gh-cap="GitHub Repo · kami-koto/flea-tooltip-fork">Repo</button>
@@ -405,7 +405,7 @@
         <!-- Card 4: Obsidian & 300 GB Audio Archive (Real Dataview Table Screenshot) -->
         <article class="project-card span-2 interactive-card">
           <div class="media-frame obs-gallery-frame">
-            <img id="obs-preview-img" src="assets/shot-obsidian.webp" alt="Obsidian Dataview Games Database (295 entries)" class="img-top-cover" />
+            <img id="obs-preview-img" src="assets/shot-obsidian.webp" alt="Obsidian Dataview Games Database (295 entries)" class="img-top-cover" loading="lazy" decoding="async" />
             <div class="viewer-hud-top">
               <span class="hud-chip glass-pill">Obsidian · 295 Entries</span>
               <button type="button" class="hud-btn glass-pill" id="btn-zoom-obs" data-i18n="viewer.zoom">Zoom ⤢</button>
@@ -450,7 +450,6 @@
                 <span class="hud-chip glass-pill">OLLAMA</span>
               </div>
             </div>
-            <img src="assets/shot-ai.png" alt="Lokale LLM Inferenz mit llama.cpp" onerror="this.style.display='none'" />
           </div>
           <div class="card-body">
             <span class="card-tag" data-i18n="p5.tag">Lokale KI · GPU-Inferenz · Workflows</span>
@@ -472,14 +471,14 @@
         <button class="btn btn-secondary btn-md glass-btn" data-target="home">
           <span>←</span><span data-i18n="nav.home">Übersicht</span>
         </button>
-        <button class="btn btn-primary btn-md" data-target="kompetenzen">
+        <button class="btn btn-primary btn-md" data-target="skills">
           <span data-i18n="pager.toSkills">Weiter: Kompetenzen</span><span>→</span>
         </button>
       </div>
     </section>
 
     <!-- PAGE 2: KOMPETENZEN -->
-    <section class="page" id="page-kompetenzen" data-route="kompetenzen" data-index="2">
+    <section class="page" id="page-skills" data-route="skills" data-index="2">
       <div class="page-header">
         <div>
           <span class="mono-tag accent-tag" data-i18n="skills.eyebrow">TECHNISCHES PROFIL</span>
@@ -553,17 +552,17 @@
       </div>
 
       <div class="page-pager">
-        <button class="btn btn-secondary btn-md glass-btn" data-target="projekte">
+        <button class="btn btn-secondary btn-md glass-btn" data-target="projects">
           <span>←</span><span data-i18n="nav.projects">Projekte</span>
         </button>
-        <button class="btn btn-primary btn-md" data-target="werdegang">
+        <button class="btn btn-primary btn-md" data-target="background">
           <span data-i18n="pager.toTimeline">Weiter: Werdegang</span><span>→</span>
         </button>
       </div>
     </section>
 
     <!-- PAGE 3: WERDEGANG -->
-    <section class="page" id="page-werdegang" data-route="werdegang" data-index="3">
+    <section class="page" id="page-background" data-route="background" data-index="3">
       <div class="page-header">
         <div>
           <span class="mono-tag accent-tag" data-i18n="timeline.eyebrow">AUSBILDUNG &amp; SCHNUPPERTAGE</span>
@@ -661,24 +660,24 @@
           <h3 data-i18n="dossier.title">Vollständiges Bewerbungsdossier verfügbar</h3>
           <p data-i18n="dossier.desc">Zeugnisse und Berichte (EB Zürich Q4/2025, BWS Uster, übersetzte ukrainische Schulzeugnisse), Zertifikat Futurecoders, Teilnahmebestätigungen UBS &amp; PwC, Schnupperbericht IDEEL AG sowie Referenz der Klassenlehrperson (EB Zürich).</p>
         </div>
-        <button class="btn btn-secondary btn-md glass-btn" data-target="kontakt">
+        <button class="btn btn-secondary btn-md glass-btn" data-target="contact">
           <span data-i18n="dossier.btn">Dossier anfragen</span>
           <span aria-hidden="true">→</span>
         </button>
       </div>
 
       <div class="page-pager">
-        <button class="btn btn-secondary btn-md glass-btn" data-target="kompetenzen">
+        <button class="btn btn-secondary btn-md glass-btn" data-target="skills">
           <span>←</span><span data-i18n="nav.skills">Kompetenzen</span>
         </button>
-        <button class="btn btn-primary btn-md" data-target="kontakt">
+        <button class="btn btn-primary btn-md" data-target="contact">
           <span data-i18n="pager.toContact">Weiter: Kontakt</span><span>→</span>
         </button>
       </div>
     </section>
 
     <!-- PAGE 4: KONTAKT -->
-    <section class="page" id="page-kontakt" data-route="kontakt" data-index="4">
+    <section class="page" id="page-contact" data-route="contact" data-index="4">
       <div class="page-header">
         <div>
           <span class="mono-tag accent-tag" data-i18n="contact.eyebrow">DIREKTKONTAKT &amp; DOSSIER</span>
@@ -749,7 +748,7 @@
       </div>
 
       <div class="page-pager">
-        <button class="btn btn-secondary btn-md glass-btn" data-target="werdegang">
+        <button class="btn btn-secondary btn-md glass-btn" data-target="background">
           <span>←</span><span data-i18n="nav.timeline">Werdegang</span>
         </button>
         <button class="btn btn-ghost btn-md" data-target="home">
@@ -792,7 +791,7 @@
       <span class="nav-text" data-i18n="nav.home">Übersicht</span>
     </button>
 
-    <button class="nav-btn" data-target="projekte" data-index="1">
+    <button class="nav-btn" data-target="projects" data-index="1">
       <span class="nav-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
@@ -803,7 +802,7 @@
       <span class="nav-text" data-i18n="nav.projects">Projekte</span>
     </button>
 
-    <button class="nav-btn" data-target="kompetenzen" data-index="2">
+    <button class="nav-btn" data-target="skills" data-index="2">
       <span class="nav-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="4" width="16" height="16" rx="2"></rect>
@@ -814,7 +813,7 @@
       <span class="nav-text" data-i18n="nav.skills">Kompetenzen</span>
     </button>
 
-    <button class="nav-btn" data-target="werdegang" data-index="3">
+    <button class="nav-btn" data-target="background" data-index="3">
       <span class="nav-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"></circle>
@@ -824,7 +823,7 @@
       <span class="nav-text" data-i18n="nav.timeline">Werdegang</span>
     </button>
 
-    <button class="nav-btn" data-target="kontakt" data-index="4">
+    <button class="nav-btn" data-target="contact" data-index="4">
       <span class="nav-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
@@ -882,7 +881,7 @@
       </div>
       <div class="qr-modal-body">
         <div class="qr-card-frame">
-          <img id="tg-qr-img" src="assets/telegram-qr-dark.webp" alt="Telegram QR Code" />
+          <img id="tg-qr-img" src="assets/telegram-qr-dark.webp" alt="Telegram QR Code" loading="lazy" decoding="async" />
         </div>
         <h3 class="qr-title" data-i18n="tg.title">Telegram Direktkontakt</h3>
         <p class="qr-hint" data-i18n="tg.hint">QR-Code mit dem Smartphone scannen oder direkt im Messenger öffnen.</p>

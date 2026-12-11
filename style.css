@@ -35,11 +35,8 @@
   --text-dim: #85796b;
   --accent: #8c6d59;
   --accent-strong: #c9a182;
-  --accent-hover: #a17f69;
   --accent-text: #faf6ee;
   --accent-soft: rgba(199, 158, 128, 0.14);
-  --spotlight: rgba(206, 164, 132, 0.14);
-  --shimmer-color: rgba(245, 224, 202, 0.22);
   --crack-stroke: rgba(245, 236, 224, 0.88);
   --crack-glow: rgba(201, 161, 130, 0.6);
   --orb-1: rgba(154, 118, 94, 0.21);
@@ -96,11 +93,8 @@
   --text-dim: #7b6959;
   --accent: #8c6d59;
   --accent-strong: #745542;
-  --accent-hover: #725543;
   --accent-text: #fbf8f0;
   --accent-soft: rgba(140, 109, 89, 0.14);
-  --spotlight: rgba(140, 109, 89, 0.14);
-  --shimmer-color: rgba(140, 109, 89, 0.22);
   --crack-stroke: rgba(84, 61, 46, 0.8);
   --crack-glow: rgba(255, 250, 240, 0.85);
   --orb-1: rgba(140, 109, 89, 0.15);
@@ -2282,7 +2276,11 @@ body.modal-open {
   .glass-crack-block,
   .glass-crack-page,
   .kirby-projectile,
-  .kirby-impact-ring {
+  .kirby-impact-ring,
+  .footer-links,
+  .viewer-loader,
+  .zoom-kirby-easter,
+  .cad-webgl-fallback {
     display: none !important;
   }
 
@@ -2685,12 +2683,6 @@ body.modal-open {
   background: var(--surface-glass-strong);
 }
 
-@media print {
-  .footer-links,
-  .viewer-loader {
-    display: none !important;
-  }
-}
 
 
 /* =========================================================
@@ -2749,11 +2741,6 @@ body.modal-open {
   text-align: center;
 }
 
-@media print {
-  .zoom-kirby-easter {
-    display: none !important;
-  }
-}
 
 
 /* =========================================================
@@ -2801,8 +2788,3 @@ body.modal-open {
   margin-top: 6px;
 }
 
-@media print {
-  .cad-webgl-fallback {
-    display: none !important;
-  }
-}
