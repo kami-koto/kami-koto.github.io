@@ -65,6 +65,8 @@
       "viewer.close": "Schliessen",
       "viewer.download": "↓ .GLB",
       "viewer.loading": "Lade 3D...",
+      "viewer.noWebglTitle": "3D-Vorschau ohne WebGL nicht verfügbar",
+      "viewer.noWebglDesc": "Direkter Download der originalen Fusion-360-Meshes (.GLB):",
       "p1.tag": "3D-CAD · Prototyping · FDM-Druck",
       "p1.title": "Parametrische 3D-Konstruktion (Autodesk Fusion 360)",
       "p1.desc": "Funktionale Bauteile von Grund auf konstruiert (Monitor-Halterung für Elgato Stream Deck MK.2, 142×125×41 mm, sowie passgenaue Maus-Komponenten). Parametrische Historie, FDM-Toleranzen und Slicing für Bambu Lab.",
@@ -217,6 +219,8 @@
       "viewer.close": "Close",
       "viewer.download": "↓ .GLB",
       "viewer.loading": "Loading 3D...",
+      "viewer.noWebglTitle": "3D Preview unavailable without WebGL",
+      "viewer.noWebglDesc": "Direct download of the original Fusion 360 meshes (.GLB):",
       "p1.tag": "3D CAD · Prototyping · FDM Printing",
       "p1.title": "Parametric 3D CAD Design (Autodesk Fusion 360)",
       "p1.desc": "Functional parts designed from scratch (monitor mount for Elgato Stream Deck MK.2, 142×125×41 mm, and custom mouse components). Parametric history, FDM tolerances, and Bambu Lab slicing.",
@@ -369,6 +373,8 @@
       "viewer.close": "Закрити",
       "viewer.download": "↓ .GLB",
       "viewer.loading": "Завантаження 3D...",
+      "viewer.noWebglTitle": "3D-перегляд недоступний без WebGL",
+      "viewer.noWebglDesc": "Пряме завантаження оригінальних моделей із Fusion 360 (.GLB):",
       "p1.tag": "3D-CAD · Прототипування · FDM-друк",
       "p1.title": "Параметричне 3D-моделювання (Autodesk Fusion 360)",
       "p1.desc": "Функціональні деталі спроєктовані з нуля (кріплення на монітор для Elgato Stream Deck MK.2, 142×125×41 мм, та елементи миші). Параметрична історія, допуски під FDM і слайсинг для Bambu Lab.",
@@ -582,8 +588,8 @@
           { metric: "3DMark Steel Nomad (20 Loops)", stock: "Pass ≥ 97.0%", custom: "98.8% Score", delta: "✓ Stabil" }
         ],
         gallery: [
-          { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
-          { src: "assets/shot-hardware-afterburner.png", caption: "MSI Afterburner Profil - RTX 5080 (+1450 MHz VRAM)" }
+          { src: "assets/shot-hardware-curve.webp", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
+          { src: "assets/shot-hardware-afterburner.webp", caption: "MSI Afterburner Profil - RTX 5080 (+1450 MHz VRAM)" }
         ]
       },
       en: {
@@ -613,8 +619,8 @@
           { metric: "3DMark Steel Nomad (20 Loops)", stock: "Pass ≥ 97.0%", custom: "98.8% Score", delta: "✓ Stable" }
         ],
         gallery: [
-          { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
-          { src: "assets/shot-hardware-afterburner.png", caption: "MSI Afterburner Profile - RTX 5080 (+1450 MHz VRAM)" }
+          { src: "assets/shot-hardware-curve.webp", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
+          { src: "assets/shot-hardware-afterburner.webp", caption: "MSI Afterburner Profile - RTX 5080 (+1450 MHz VRAM)" }
         ]
       },
       uk: {
@@ -644,8 +650,8 @@
           { metric: "3DMark Steel Nomad (20 циклів)", stock: "Поріг ≥ 97.0%", custom: "98.8% Score", delta: "✓ Стабільно" }
         ],
         gallery: [
-          { src: "assets/shot-hardware-curve.png", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
-          { src: "assets/shot-hardware-afterburner.png", caption: "Профіль MSI Afterburner - RTX 5080 (+1450 MHz VRAM)" }
+          { src: "assets/shot-hardware-curve.webp", caption: "MSI Afterburner Curve Editor - 3007 MHz @ 950 mV" },
+          { src: "assets/shot-hardware-afterburner.webp", caption: "Профіль MSI Afterburner - RTX 5080 (+1450 MHz VRAM)" }
         ]
       }
     },
@@ -670,8 +676,8 @@
         ],
         stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
         gallery: [
-          { src: "assets/shot-github.png", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
-          { src: "assets/shot-github-release.png", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
+          { src: "assets/shot-github.webp", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.webp", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
         ],
         action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Repository öffnen ↗" },
         secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Release v1.4.0-fork.1 ↗" }
@@ -696,8 +702,8 @@
         ],
         stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
         gallery: [
-          { src: "assets/shot-github.png", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
-          { src: "assets/shot-github-release.png", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
+          { src: "assets/shot-github.webp", caption: "GitHub Repository · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.webp", caption: "Release v1.4.0-fork.1 · Assets & SHA256 Checksum" }
         ],
         action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Open Repository ↗" },
         secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Release v1.4.0-fork.1 ↗" }
@@ -722,8 +728,8 @@
         ],
         stack: ["C++17", "Tesseract OCR", "vcpkg / MSVC", "PowerShell", "TypeScript / Electron", "Git / GitHub Releases", "SHA256"],
         gallery: [
-          { src: "assets/shot-github.png", caption: "Репозиторій GitHub · kami-koto/flea-tooltip-fork" },
-          { src: "assets/shot-github-release.png", caption: "Реліз v1.4.0-fork.1 · Assets та SHA256" }
+          { src: "assets/shot-github.webp", caption: "Репозиторій GitHub · kami-koto/flea-tooltip-fork" },
+          { src: "assets/shot-github-release.webp", caption: "Реліз v1.4.0-fork.1 · Assets та SHA256" }
         ],
         action: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork", label: "Відкрити репозиторій ↗" },
         secondaryAction: { type: "link", url: "https://github.com/kami-koto/flea-tooltip-fork/releases/tag/v1.4.0-fork.1", label: "Реліз v1.4.0-fork.1 ↗" }
@@ -750,7 +756,7 @@
         ],
         stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
         gallery: [
-          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · Games Database (295 Einträge, Custom CSS)" }
+          { src: "assets/shot-obsidian.webp", caption: "Obsidian Dataview · Games Database (295 Einträge, Custom CSS)" }
         ],
         codeFile: "mega_exporter.py",
         codeSnippet: MEGA_EXPORTER_CODE
@@ -775,7 +781,7 @@
         ],
         stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
         gallery: [
-          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · Games Database (295 Entries, Custom CSS)" }
+          { src: "assets/shot-obsidian.webp", caption: "Obsidian Dataview · Games Database (295 Entries, Custom CSS)" }
         ],
         codeFile: "mega_exporter.py",
         codeSnippet: MEGA_EXPORTER_CODE
@@ -800,7 +806,7 @@
         ],
         stack: ["Obsidian", "YAML / Dataview", "Python", "PowerShell", "foobar2000", "Mp3tag", "FLAC / Opus", "Google Drive Sync"],
         gallery: [
-          { src: "assets/shot-obsidian.png", caption: "Obsidian Dataview · База Games (295 записів, кастомний CSS)" }
+          { src: "assets/shot-obsidian.webp", caption: "Obsidian Dataview · База Games (295 записів, кастомний CSS)" }
         ],
         codeFile: "mega_exporter.py",
         codeSnippet: MEGA_EXPORTER_CODE
@@ -870,8 +876,22 @@
     }
   };
 
-  let currentLang = localStorage.getItem("portfolio_lang") || "de";
-  if (!i18n[currentLang]) currentLang = "de";
+  function detectInitialLang() {
+    const saved = localStorage.getItem("portfolio_lang");
+    if (saved && i18n[saved]) return saved;
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (const raw of langs) {
+      const code = String(raw || "").toLowerCase();
+      if (code.startsWith("uk") || code.startsWith("ru")) return "uk";
+      if (code.startsWith("en")) return "en";
+      if (code.startsWith("de")) return "de";
+    }
+    return "de";
+  }
+
+  let currentLang = detectInitialLang();
 
   const savedTheme = localStorage.getItem("portfolio_theme");
   const systemLightMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -898,7 +918,7 @@
   const themeLabel = document.getElementById("theme-label");
 
   // -------------------------------------------------------
-  // Two-Layer 1:1 GPU Cursor Light (Backlight Behind + Soft Top Glow Over Cards)
+  // Two-Layer 1:1 GPU Cursor Light (Compact + Smooth Idle Cool-Down + Sensor Dead-Zone)
   // -------------------------------------------------------
   function initCursorLightSystem() {
     const backGlow = document.getElementById("cursor-backlight");
@@ -906,12 +926,18 @@
     if (!backGlow && !topGlow) return;
     if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
 
-    const backHalf = 340; // 680px / 2
-    const topHalf = 190;  // 380px / 2
+    const backHalf = 220; // 440px / 2
+    const topHalf = 120;  // 240px / 2
+    const IDLE_DELAY_MS = 950;
+    const WAKE_DEADZONE_PX = 5;
+
     let px = -999;
     let py = -999;
+    let sleepX = -999;
+    let sleepY = -999;
     let rafPending = false;
     let isVisible = false;
+    let idleTimer = null;
 
     function flush() {
       rafPending = false;
@@ -923,30 +949,47 @@
       }
     }
 
+    function fadeOutGlow() {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+      isVisible = false;
+      sleepX = px;
+      sleepY = py;
+      if (backGlow) backGlow.classList.remove("visible");
+      if (topGlow) topGlow.classList.remove("visible");
+    }
+
     window.addEventListener(
       "pointermove",
       (e) => {
         if (e.pointerType === "touch") return;
-        px = e.clientX;
-        py = e.clientY;
+        const nx = e.clientX;
+        const ny = e.clientY;
+
         if (!isVisible) {
+          if (sleepX !== -999 && Math.hypot(nx - sleepX, ny - sleepY) < WAKE_DEADZONE_PX) {
+            return;
+          }
           isVisible = true;
           if (backGlow) backGlow.classList.add("visible");
           if (topGlow) topGlow.classList.add("visible");
         }
+
+        px = nx;
+        py = ny;
         if (!rafPending) {
           rafPending = true;
           requestAnimationFrame(flush);
         }
+
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(fadeOutGlow, IDLE_DELAY_MS);
       },
       { passive: true }
     );
 
-    document.documentElement.addEventListener("pointerleave", () => {
-      isVisible = false;
-      if (backGlow) backGlow.classList.remove("visible");
-      if (topGlow) topGlow.classList.remove("visible");
-    });
+    document.documentElement.addEventListener("pointerleave", fadeOutGlow);
+    window.addEventListener("blur", fadeOutGlow);
   }
 
   // -------------------------------------------------------
@@ -1651,7 +1694,7 @@
       metaThemeColor.setAttribute("content", theme === "paper" ? "#ebe4d1" : "#0f0d0b");
     }
     if (tgQrImg) {
-      tgQrImg.src = theme === "paper" ? "assets/telegram-qr-paper.png" : "assets/telegram-qr-dark.png";
+      tgQrImg.src = theme === "paper" ? "assets/telegram-qr-paper.webp" : "assets/telegram-qr-dark.webp";
     }
     updateThemeLabel();
     if (window.__updateCadTheme) window.__updateCadTheme(theme);
@@ -1671,10 +1714,12 @@
     themeLabel.textContent = currentTheme === "dark" ? dict["theme.toPaper"] : dict["theme.toDark"];
   }
 
-  function applyLanguage(lang) {
+  function applyLanguage(lang, persist = false) {
     if (!i18n[lang]) return;
     currentLang = lang;
-    localStorage.setItem("portfolio_lang", lang);
+    if (persist) {
+      localStorage.setItem("portfolio_lang", lang);
+    }
     document.documentElement.lang = lang === "de" ? "de-CH" : lang;
     const dict = i18n[lang];
     document.title = dict.docTitle;
@@ -1741,7 +1786,7 @@
       if (btn.dataset.lang === currentLang) {
         triggerLangNudge(btn);
       } else {
-        applyLanguage(btn.dataset.lang);
+        applyLanguage(btn.dataset.lang, true);
       }
     });
   });
@@ -1800,7 +1845,7 @@
           updateLangIndicator(false);
           triggerLangNudge(langHovered);
         } else {
-          applyLanguage(langHovered.dataset.lang);
+          applyLanguage(langHovered.dataset.lang, true);
         }
       } else if (langMoved) {
         langButtons.forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
@@ -2102,6 +2147,53 @@
     document.body.classList.toggle("modal-open", anyOpen);
   }
 
+  // Browser History integration so Mobile/Desktop Back closes modals cleanly
+  let modalHistoryDepth = 0;
+  let suppressPopCount = 0;
+  let closeCadModalExternal = null;
+
+  function pushModalHistory(modalId) {
+    modalHistoryDepth += 1;
+    try {
+      history.pushState(
+        { portfolioModal: modalId, depth: modalHistoryDepth },
+        "",
+        window.location.hash || `#${routes[currentIndex]}`
+      );
+    } catch {}
+  }
+
+  function popModalHistory() {
+    if (modalHistoryDepth <= 0) return;
+    modalHistoryDepth -= 1;
+    suppressPopCount += 1;
+    try {
+      history.back();
+    } catch {
+      suppressPopCount = Math.max(0, suppressPopCount - 1);
+    }
+  }
+
+  window.addEventListener("popstate", () => {
+    if (suppressPopCount > 0) {
+      suppressPopCount -= 1;
+      return;
+    }
+    if (modalHistoryDepth <= 0) return;
+    modalHistoryDepth -= 1;
+
+    // Close the topmost open modal without popping history again
+    if (tgModal && tgModal.classList.contains("open")) {
+      closeTgModal(true);
+    } else if (lightboxModal && lightboxModal.classList.contains("open")) {
+      closeLightbox(true);
+    } else if (detailModal && detailModal.classList.contains("open")) {
+      closeDetailModal(true);
+    } else if (closeCadModalExternal) {
+      closeCadModalExternal(true);
+    }
+  });
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -2111,21 +2203,24 @@
 
   function openLightbox(src, caption) {
     if (!lightboxModal || !lightboxImg) return;
+    const wasOpen = lightboxModal.classList.contains("open");
     lightboxImg.src = src;
     if (lightboxCaption) lightboxCaption.textContent = caption || "SCREENSHOT";
     lightboxModal.classList.add("open");
     lightboxModal.setAttribute("aria-hidden", "false");
     syncModalBodyLock();
+    if (!wasOpen) pushModalHistory("lightbox");
   }
 
-  function closeLightbox() {
-    if (!lightboxModal) return;
+  function closeLightbox(skipHistory = false) {
+    if (!lightboxModal || !lightboxModal.classList.contains("open")) return;
     lightboxModal.classList.remove("open");
     lightboxModal.setAttribute("aria-hidden", "true");
     syncModalBodyLock();
+    if (!skipHistory) popModalHistory();
   }
 
-  if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
+  if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", () => closeLightbox(false));
   if (lightboxModal) {
     lightboxModal.addEventListener("click", (e) => {
       if (e.target === lightboxModal) closeLightbox();
@@ -2217,11 +2312,12 @@
   const detailBody = document.getElementById("detail-body");
   const closeDetailBtn = document.getElementById("btn-close-detail");
 
-  function closeDetailModal() {
-    if (!detailModal) return;
+  function closeDetailModal(skipHistory = false) {
+    if (!detailModal || !detailModal.classList.contains("open")) return;
     detailModal.classList.remove("open");
     detailModal.setAttribute("aria-hidden", "true");
     syncModalBodyLock();
+    if (!skipHistory) popModalHistory();
   }
 
   function openProjectDetail(projectKey) {
@@ -2365,14 +2461,17 @@
     const launch3dBtn = detailBody.querySelector("#detail-launch-3d");
     if (launch3dBtn) {
       launch3dBtn.addEventListener("click", () => {
-        closeDetailModal();
-        if (window.__openCadModal) window.__openCadModal();
+        // Reuse current modal history entry when transitioning directly from Detail -> 3D Inspector
+        closeDetailModal(true);
+        if (window.__openCadModal) window.__openCadModal(true);
       });
     }
 
+    const wasOpen = detailModal.classList.contains("open");
     detailModal.classList.add("open");
     detailModal.setAttribute("aria-hidden", "false");
     syncModalBodyLock();
+    if (!wasOpen) pushModalHistory("detail");
   }
 
   document.querySelectorAll("[data-project-detail]").forEach((btn) => {
@@ -2382,7 +2481,7 @@
     });
   });
 
-  if (closeDetailBtn) closeDetailBtn.addEventListener("click", closeDetailModal);
+  if (closeDetailBtn) closeDetailBtn.addEventListener("click", () => closeDetailModal(false));
   if (detailModal) {
     detailModal.addEventListener("click", (e) => {
       if (e.target === detailModal) closeDetailModal();
@@ -2480,29 +2579,48 @@
 
   function openTgModal() {
     if (!tgModal) return;
+    const wasOpen = tgModal.classList.contains("open");
     if (tgQrImg) {
-      tgQrImg.src = currentTheme === "paper" ? "assets/telegram-qr-paper.png" : "assets/telegram-qr-dark.png";
+      tgQrImg.src = currentTheme === "paper" ? "assets/telegram-qr-paper.webp" : "assets/telegram-qr-dark.webp";
     }
     tgModal.classList.add("open");
     tgModal.setAttribute("aria-hidden", "false");
     syncModalBodyLock();
+    if (!wasOpen) pushModalHistory("telegram");
   }
 
-  function closeTgModal() {
-    if (!tgModal) return;
+  function closeTgModal(skipHistory = false) {
+    if (!tgModal || !tgModal.classList.contains("open")) return;
     tgModal.classList.remove("open");
     tgModal.setAttribute("aria-hidden", "true");
     syncModalBodyLock();
+    if (!skipHistory) popModalHistory();
   }
 
   if (openTgBtn) openTgBtn.addEventListener("click", (e) => { e.stopPropagation(); openTgModal(); });
   if (footerTgBtn) footerTgBtn.addEventListener("click", (e) => { e.stopPropagation(); openTgModal(); });
-  if (closeTgBtn) closeTgBtn.addEventListener("click", closeTgModal);
+  if (closeTgBtn) closeTgBtn.addEventListener("click", () => closeTgModal(false));
   if (tgModal) {
     tgModal.addEventListener("click", (e) => {
-      if (e.target === tgModal) closeTgModal();
+      if (e.target === tgModal) closeTgModal(false);
     });
   }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (isKirbyRampage && cancelKirbyRampageNow) {
+        cancelKirbyRampageNow();
+      } else if (tgModal && tgModal.classList.contains("open")) {
+        closeTgModal(false);
+      } else if (lightboxModal && lightboxModal.classList.contains("open")) {
+        closeLightbox(false);
+      } else if (detailModal && detailModal.classList.contains("open")) {
+        closeDetailModal(false);
+      } else if (closeCadModalExternal) {
+        closeCadModalExternal(false);
+      }
+    }
+  });
 
   // -------------------------------------------------------
   // Interactive 3D CAD Viewer (Real Models + Direct Download + Smart GPU Pause)
@@ -2520,13 +2638,43 @@
     const downloadBtn = document.getElementById("btn-download-glb");
     const dimsChip = document.getElementById("viewer-dims");
     const viewerLoader = document.getElementById("viewer-loader");
+    const webglFallback = document.getElementById("cad-webgl-fallback");
+    const viewerHint = document.getElementById("viewer-hint");
     const modelTabs = Array.from(document.querySelectorAll(".model-tab"));
 
-    if (!canvas || !viewerFrame || typeof THREE === "undefined") return;
+    if (!canvas || !viewerFrame) return;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
+    function activateWebglFallback() {
+      if (viewerLoader) viewerLoader.classList.add("hidden");
+      canvas.style.display = "none";
+      if (dimsChip) dimsChip.style.display = "none";
+      if (viewerHint) viewerHint.style.display = "none";
+      if (wireframeBtn) wireframeBtn.style.display = "none";
+      if (resetBtn) resetBtn.style.display = "none";
+      if (expandBtn) expandBtn.style.display = "none";
+      if (webglFallback) webglFallback.hidden = false;
+      viewerFrame.style.cursor = "default";
+    }
+
+    if (typeof THREE === "undefined") {
+      activateWebglFallback();
+      return;
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+    } catch {
+      activateWebglFallback();
+      return;
+    }
+
+    canvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      activateWebglFallback();
+    });
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 16 / 10, 0.1, 100);
@@ -2849,8 +2997,9 @@
     let isExpanded = false;
     let closeReparentTimer = null;
 
-    function setModalOpen(open) {
+    function setModalOpen(open, skipHistory = false) {
       if (!modal || !modalSlot || !cardParent) return;
+      if (open === isExpanded) return;
       clearTimeout(closeReparentTimer);
       isExpanded = open;
 
@@ -2859,6 +3008,7 @@
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         syncModalBodyLock();
+        if (!skipHistory) pushModalHistory("cad");
         if (expandBtn) expandBtn.style.display = "none";
         syncRenderState();
         requestAnimationFrame(resize);
@@ -2866,6 +3016,7 @@
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         syncModalBodyLock();
+        if (!skipHistory) popModalHistory();
         closeReparentTimer = setTimeout(() => {
           cardParent.insertBefore(viewerFrame, cardParent.firstChild);
           if (expandBtn) expandBtn.style.display = "";
@@ -2875,35 +3026,25 @@
       }
     }
 
+    closeCadModalExternal = (skipHistory) => {
+      if (isExpanded) setModalOpen(false, skipHistory);
+    };
+
     if (expandBtn) {
       expandBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        setModalOpen(true);
+        setModalOpen(true, false);
       });
     }
 
-    if (closeModalBtn) closeModalBtn.addEventListener("click", () => setModalOpen(false));
+    if (closeModalBtn) closeModalBtn.addEventListener("click", () => setModalOpen(false, false));
     if (modal) {
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) setModalOpen(false);
+        if (e.target === modal) setModalOpen(false, false);
       });
     }
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (isKirbyRampage && cancelKirbyRampageNow) {
-          cancelKirbyRampageNow();
-        } else if (tgModal && tgModal.classList.contains("open")) {
-          closeTgModal();
-        } else if (lightboxModal && lightboxModal.classList.contains("open")) {
-          closeLightbox();
-        } else if (detailModal && detailModal.classList.contains("open")) {
-          closeDetailModal();
-        } else if (isExpanded) {
-          setModalOpen(false);
-        }
-      }
-    });
+
 
     let cadRafId = null;
 
@@ -2932,7 +3073,7 @@
     document.addEventListener("visibilitychange", syncRenderState);
 
     window.__resizeCadViewer = resize;
-    window.__openCadModal = () => setModalOpen(true);
+    window.__openCadModal = (reuseHistory = false) => setModalOpen(true, reuseHistory);
     window.__syncCadRenderState = syncRenderState;
     window.__updateCadTheme = (theme) => {
       rebuildGrid(theme);

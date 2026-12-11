@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Daniil Anhurets - Systemtechnik, 3D-CAD &amp; Daten-Workflows" />
   <meta name="twitter:description" content="Technisches Portfolio (Region Zürich): 3D-CAD (Fusion 360), PC-Systemtechnik, C++17/OCR Fork &amp; Daten-Workflows." />
   <meta name="twitter:image" content="https://kami-koto.github.io/assets/og-preview.png" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
   <!-- Hidden SVG Liquid Glass Optical Bevel Lens Filters (Chromium only) -->
@@ -281,6 +281,19 @@
               <span data-i18n="viewer.loading">Lade 3D...</span>
             </div>
 
+            <div class="cad-webgl-fallback" id="cad-webgl-fallback" hidden>
+              <svg class="cad-fb-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"></path>
+                <path d="m3 7 9 5 9-5M12 12v10"></path>
+              </svg>
+              <strong data-i18n="viewer.noWebglTitle">3D-Vorschau ohne WebGL nicht verfügbar</strong>
+              <p data-i18n="viewer.noWebglDesc">Direkter Download der originalen Fusion-360-Meshes (.GLB):</p>
+              <div class="cad-fb-links">
+                <a class="hud-btn glass-pill" href="assets/streamdeck.glb" download="StreamDeck_Mk2.glb">↓ Stream Deck MK.2 (142×125×41 mm)</a>
+                <a class="hud-btn glass-pill" href="assets/maus.glb" download="Maus_0.4.glb">↓ Maus_0.4 (27.1×26.8×24.3 mm)</a>
+              </div>
+            </div>
+
             <div class="print-cad-fallback" aria-hidden="true">
               <strong data-i18n="print.cadTitle">3D-CAD-Modelle (Interaktiv auf kami-koto.github.io)</strong>
               <span data-i18n="print.cadDeck">StreamDeck_Mk2.3mf · 142 × 125 × 41 mm · 17'706 Dreiecke</span>
@@ -320,11 +333,11 @@
         <!-- Card 2 (Featured Large): Real Hardware Screenshots -->
         <article class="project-card span-3 interactive-card">
           <div class="media-frame hw-gallery-frame">
-            <img id="hw-preview-img" src="assets/shot-hardware-curve.png" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" />
+            <img id="hw-preview-img" src="assets/shot-hardware-curve.webp" alt="RTX 5080 Voltage/Frequency Curve 3007 MHz at 950 mV" class="hw-img-fit-cover" />
             <div class="viewer-hud-top">
               <div class="model-switcher glass-pill" role="group" aria-label="Hardware Screenshot wählen">
-                <button type="button" class="hw-tab active" data-hw-src="assets/shot-hardware-curve.png" data-hw-fit="cover">VF-Curve (950 mV)</button>
-                <button type="button" class="hw-tab" data-hw-src="assets/shot-hardware-afterburner.png" data-hw-fit="contain">MSI Afterburner</button>
+                <button type="button" class="hw-tab active" data-hw-src="assets/shot-hardware-curve.webp" data-hw-fit="cover">VF-Curve (950 mV)</button>
+                <button type="button" class="hw-tab" data-hw-src="assets/shot-hardware-afterburner.webp" data-hw-fit="contain">MSI Afterburner</button>
               </div>
               <button type="button" class="hud-btn glass-pill" id="btn-zoom-hw" data-i18n="viewer.zoom">Zoom ⤢</button>
             </div>
@@ -359,11 +372,11 @@
         <!-- Card 3: GitHub Fork (Real Repo & Release Screenshots) -->
         <article class="project-card span-2 interactive-card">
           <div class="media-frame gh-gallery-frame">
-            <img id="gh-preview-img" src="assets/shot-github.png" alt="kami-koto/flea-tooltip-fork GitHub Repository" class="img-top-cover" />
+            <img id="gh-preview-img" src="assets/shot-github.webp" alt="kami-koto/flea-tooltip-fork GitHub Repository" class="img-top-cover" />
             <div class="viewer-hud-top">
               <div class="model-switcher glass-pill" role="group" aria-label="GitHub Ansicht wählen">
-                <button type="button" class="gh-tab active" data-gh-src="assets/shot-github.png" data-gh-cap="GitHub Repo · kami-koto/flea-tooltip-fork">Repo</button>
-                <button type="button" class="gh-tab" data-gh-src="assets/shot-github-release.png" data-gh-cap="GitHub Release · v1.4.0-fork.1 (SHA256)">v1.4.0-fork.1</button>
+                <button type="button" class="gh-tab active" data-gh-src="assets/shot-github.webp" data-gh-cap="GitHub Repo · kami-koto/flea-tooltip-fork">Repo</button>
+                <button type="button" class="gh-tab" data-gh-src="assets/shot-github-release.webp" data-gh-cap="GitHub Release · v1.4.0-fork.1 (SHA256)">v1.4.0-fork.1</button>
               </div>
               <button type="button" class="hud-btn glass-pill" id="btn-zoom-gh" data-i18n="viewer.zoom">Zoom ⤢</button>
             </div>
@@ -392,7 +405,7 @@
         <!-- Card 4: Obsidian & 300 GB Audio Archive (Real Dataview Table Screenshot) -->
         <article class="project-card span-2 interactive-card">
           <div class="media-frame obs-gallery-frame">
-            <img id="obs-preview-img" src="assets/shot-obsidian.png" alt="Obsidian Dataview Games Database (295 entries)" class="img-top-cover" />
+            <img id="obs-preview-img" src="assets/shot-obsidian.webp" alt="Obsidian Dataview Games Database (295 entries)" class="img-top-cover" />
             <div class="viewer-hud-top">
               <span class="hud-chip glass-pill">Obsidian · 295 Entries</span>
               <button type="button" class="hud-btn glass-pill" id="btn-zoom-obs" data-i18n="viewer.zoom">Zoom ⤢</button>
@@ -869,7 +882,7 @@
       </div>
       <div class="qr-modal-body">
         <div class="qr-card-frame">
-          <img id="tg-qr-img" src="assets/telegram-qr-dark.png" alt="Telegram QR Code" />
+          <img id="tg-qr-img" src="assets/telegram-qr-dark.webp" alt="Telegram QR Code" />
         </div>
         <h3 class="qr-title" data-i18n="tg.title">Telegram Direktkontakt</h3>
         <p class="qr-hint" data-i18n="tg.hint">QR-Code mit dem Smartphone scannen oder direkt im Messenger öffnen.</p>
@@ -882,6 +895,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

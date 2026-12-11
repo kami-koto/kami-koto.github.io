@@ -4,10 +4,10 @@
   --bg-elevated: #171411;
   --surface-top: rgba(29, 24, 20, 0.82);
   --surface-bottom: rgba(19, 16, 13, 0.88);
-  --cursor-glow-inner: rgba(214, 172, 138, 0.22);
-  --cursor-glow-mid: rgba(140, 109, 89, 0.09);
-  --topglow-inner: rgba(218, 178, 144, 0.13);
-  --topglow-mid: rgba(164, 126, 98, 0.045);
+  --cursor-glow-inner: rgba(214, 172, 138, 0.13);
+  --cursor-glow-mid: rgba(140, 109, 89, 0.045);
+  --topglow-inner: rgba(218, 178, 144, 0.065);
+  --topglow-mid: rgba(164, 126, 98, 0.02);
   --topglow-blend: screen;
   --ambient-sheen: rgba(245, 224, 202, 0.055);
   --surface-solid: #181411;
@@ -65,10 +65,10 @@
   --bg-elevated: #f3ede0;
   --surface-top: rgba(251, 247, 238, 0.84);
   --surface-bottom: rgba(240, 233, 217, 0.9);
-  --cursor-glow-inner: rgba(140, 109, 89, 0.28);
-  --cursor-glow-mid: rgba(186, 152, 118, 0.13);
-  --topglow-inner: rgba(148, 112, 84, 0.13);
-  --topglow-mid: rgba(186, 152, 118, 0.05);
+  --cursor-glow-inner: rgba(140, 109, 89, 0.17);
+  --cursor-glow-mid: rgba(186, 152, 118, 0.065);
+  --topglow-inner: rgba(148, 112, 84, 0.085);
+  --topglow-mid: rgba(186, 152, 118, 0.03);
   --topglow-blend: multiply;
   --ambient-sheen: rgba(255, 253, 248, 0.44);
   --surface-solid: #f4eedf;
@@ -187,39 +187,40 @@ body.modal-open {
   background: radial-gradient(ellipse at center, var(--orb-2) 0%, rgba(199, 158, 128, 0.03) 45%, transparent 72%);
 }
 
-/* Global GPU-Composited Cursor Backlight (Zero Lag, Shines Behind & Between Cards) */
+/* Global GPU-Composited Cursor Backlight (Compact + Smooth Idle Cool-Down) */
 .cursor-backlight {
   position: fixed;
   top: 0;
   left: 0;
-  width: 680px;
-  height: 680px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
     var(--cursor-glow-inner) 0%,
-    var(--cursor-glow-mid) 36%,
+    var(--cursor-glow-mid) 38%,
     transparent 70%
   );
   pointer-events: none;
   z-index: 0;
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
-  transition: opacity 0.28s ease;
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform, opacity;
 }
 
 .cursor-backlight.visible {
   opacity: 1;
+  transition: opacity 0.2s ease-out;
 }
 
-/* Second GPU Light Layer: Soft Pass-Through Over Card Surfaces (Below Header/Modals) */
+/* Second GPU Light Layer: Subtle Pass-Through Over Card Surfaces (Below Header/Modals) */
 .cursor-topglow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 380px;
-  height: 380px;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
@@ -232,12 +233,13 @@ body.modal-open {
   z-index: 40;
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
-  transition: opacity 0.24s ease;
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform, opacity;
 }
 
 .cursor-topglow.visible {
   opacity: 1;
+  transition: opacity 0.2s ease-out;
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
@@ -2749,6 +2751,58 @@ body.modal-open {
 
 @media print {
   .zoom-kirby-easter {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   V10 ADDITIONS: WEBGL FALLBACK PANEL FOR CORPORATE VDI / NO-GPU ENVIRONMENTS
+   ========================================================= */
+.cad-webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+  gap: 8px;
+  z-index: 4;
+}
+
+.cad-webgl-fallback[hidden] {
+  display: none !important;
+}
+
+.cad-fb-ico {
+  color: var(--accent-strong);
+  margin-bottom: 2px;
+}
+
+.cad-webgl-fallback strong {
+  font-family: 'Bitter', Georgia, serif;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.cad-webgl-fallback p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 340px;
+}
+
+.cad-fb-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@media print {
+  .cad-webgl-fallback {
     display: none !important;
   }
 }
